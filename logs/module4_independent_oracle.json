@@ -1,0 +1,92 @@
+{
+  "cases": 14,
+  "passed": 14,
+  "source_sha256_unchanged": "0ff3c4304a95d03dd1016f83912dc857a65f6c25b20e98a8f7f2d7a3d50623b2",
+  "interior_endpoint_checks": 702,
+  "records": [
+    {
+      "cell_path": "root",
+      "seconds": 0.0535,
+      "independent_fraction_match": true,
+      "interior_checks": 0
+    },
+    {
+      "cell_path": "R0",
+      "seconds": 0.0594,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    },
+    {
+      "cell_path": "R1",
+      "seconds": 0.0619,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    },
+    {
+      "cell_path": "R2",
+      "seconds": 0.0626,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    },
+    {
+      "cell_path": "R3",
+      "seconds": 0.061,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    },
+    {
+      "cell_path": "T3,R0,R2,T7",
+      "seconds": 0.0662,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    },
+    {
+      "cell_path": "T3,R1,R3,T7",
+      "seconds": 0.0718,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    },
+    {
+      "cell_path": "T3,R2,R4,T7",
+      "seconds": 0.0716,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    },
+    {
+      "cell_path": "T3,R3,R5,T7",
+      "seconds": 0.0665,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    },
+    {
+      "cell_path": "R0,R0,R6,R1,T1,T4",
+      "seconds": 0.0819,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    },
+    {
+      "cell_path": "R1,R0,R6,R2,T1,T4",
+      "seconds": 0.1124,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    },
+    {
+      "cell_path": "R2,R0,R6,R3,T1,T4",
+      "seconds": 0.1094,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    },
+    {
+      "cell_path": "R3,R0,R6,R4,T1,T4",
+      "seconds": 0.1138,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    },
+    {
+      "cell_path": "R2,R0,R1,R2,R3,R4,R5,R6,R7,R0,R1,R2,R3",
+      "seconds": 2.5094,
+      "independent_fraction_match": true,
+      "interior_checks": 54
+    }
+  ]
+}

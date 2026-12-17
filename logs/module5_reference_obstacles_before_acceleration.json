@@ -1,0 +1,181 @@
+[
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json",
+    "input_sha256": "7ebdf09d06948e975312c853cfe8d365cb90f49bfcd7ce1f4ce2607563a3b1bf",
+    "exit_code": 0,
+    "seconds": 2.3511,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 76,
+      "closed_solids": 2,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.2.json",
+    "input_sha256": "c9c34e35a922d747c08b1e65bf63ddd75762298eebe61c534a5a4233e16fe0a5",
+    "exit_code": 0,
+    "seconds": 2.2757,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 76,
+      "closed_solids": 2,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.3.json",
+    "input_sha256": "5f527670fb8718b6dc45bfc13ec4dbc315b0956d20264a6aaa4a1e7e15d37fea",
+    "exit_code": 0,
+    "seconds": 2.2975,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 76,
+      "closed_solids": 2,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.4.json",
+    "input_sha256": "d736a9332c357fc08df458772e9aea8ec43db6f449a9f8a3df70fe52dad8c0bc",
+    "exit_code": 0,
+    "seconds": 2.3144,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 76,
+      "closed_solids": 2,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json",
+    "input_sha256": "32c186da246103180e3999e6b0bff7a06b54c15a89826a9f94413811817766bb",
+    "exit_code": 0,
+    "seconds": 5.6043,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 190,
+      "closed_solids": 5,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json",
+    "input_sha256": "9d9bf0f08df716790e0d61572fefcea0907d8f79a94268365e6f62cf0a4ccdac",
+    "exit_code": 0,
+    "seconds": 6.8969,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 228,
+      "closed_solids": 6,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.2.json",
+    "input_sha256": "8978a45efc1637d7b0765edbc0ae68ce9a31f90fc4fe7384f507a5297cc58a16",
+    "exit_code": 0,
+    "seconds": 7.0031,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 228,
+      "closed_solids": 6,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.4.json",
+    "input_sha256": "e060d6fcf289fa591b02dbabacf3ca998015fe7b5d79953c174f78ad038eab0f",
+    "exit_code": 0,
+    "seconds": 7.1263,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 228,
+      "closed_solids": 6,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.1.json",
+    "input_sha256": "0de125a6c75980457e3ea4bbc55d00e325a418a687072dcada33c549fbf6ae8a",
+    "exit_code": 0,
+    "seconds": 7.1072,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 228,
+      "closed_solids": 6,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.2.json",
+    "input_sha256": "57856dc787c3c2247c14fb4fae98946dac1d41285870fe55f50d72a7264a8efe",
+    "exit_code": 0,
+    "seconds": 6.9848,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 228,
+      "closed_solids": 6,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.4.json",
+    "input_sha256": "315e511bcc0e556fe10f3fd8d20032a84587e8e0ce88cd9de81cea007de5cb66",
+    "exit_code": 0,
+    "seconds": 6.772,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 228,
+      "closed_solids": 6,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.1.json",
+    "exit_code": "TIMEOUT",
+    "seconds": 30
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.2.json",
+    "exit_code": "TIMEOUT",
+    "seconds": 30
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.4.json",
+    "exit_code": "TIMEOUT",
+    "seconds": 30
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.1.json",
+    "exit_code": "TIMEOUT",
+    "seconds": 30
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.2.json",
+    "exit_code": "TIMEOUT",
+    "seconds": 30
+  }
+]

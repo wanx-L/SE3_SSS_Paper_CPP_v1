@@ -1,0 +1,15 @@
+CMake is re-running because D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc/CMakeFiles/generate.stamp is out-of-date.
+  the file 'D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/CMakeLists.txt'
+  is newer than 'D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc/CMakeFiles/generate.stamp.depend'
+  result='-1'
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
+-- Configuring done (0.2s)
+-- Generating done (1.1s)
+-- Build files have been written to: D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc
+适用于 .NET Framework MSBuild 版本 18.11.1-1.26513.3+940033be3
+
+  paper_sss_project.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Release\paper_sss_project.lib
+  main.cpp
+  planner.cpp
+  正在生成代码...
+  diagnose_E1_soft.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Release\diagnose_E1_soft.exe

@@ -1,0 +1,118 @@
+{
+  "CMakeLists.txt": {
+    "bytes": 9215,
+    "sha256": "6dd6a8f0d941755bdcea2dc642600ba71d003eb02333aee0c56bf4caff638651"
+  },
+  "CMakeUserPresets.json": {
+    "bytes": 937,
+    "sha256": "ff930b8d2bf771995b2efc30eba94c479fc0d2ff501558e89dddf4fff8df9018"
+  },
+  "src/exact_decimal.cpp": {
+    "bytes": 7229,
+    "sha256": "f34e2850c6ceec701276294492a8389fbdec9989ad420b540cd0f4c33bbe707e"
+  },
+  "include/paper_sss/detail/big_unsigned.hpp": {
+    "bytes": 3428,
+    "sha256": "cbaf0dce6ebc69558d858323c41b23194eed90dc840189faa469892166bcb6e0"
+  },
+  "include/paper_sss/detail/computation_control.hpp": {
+    "bytes": 710,
+    "sha256": "476e3438246749a5b6a8c58512abfe49a64a2be6215147f0f6b009aef147b133"
+  },
+  "include/paper_sss/configuration.hpp": {
+    "bytes": 650,
+    "sha256": "50aae79c816384318002fdb7f32f2fb6aec1dad737820ff9f5c61e7cb1bb6144"
+  },
+  "src/configuration.cpp": {
+    "bytes": 5320,
+    "sha256": "1ee4aec943d3191c8f5623e3b19f0452d4af547fcf73c58a31078cf1103640ca"
+  },
+  "include/paper_sss/planner.hpp": {
+    "bytes": 3347,
+    "sha256": "4488c644d7f70fbe3f64437a2beb6485538a1620ea1cb076a572b8f50d9fefa8"
+  },
+  "src/planner.cpp": {
+    "bytes": 19432,
+    "sha256": "e800d61366e61dc7fc4ee44df01614bca12efc0d89f745fcb751e4c4229540bc"
+  },
+  "include/paper_sss/viewer_model.hpp": {
+    "bytes": 951,
+    "sha256": "01218272fdbd6a32eeee267e99f6cb5818672071a8c22a760c3629ffe8236dc9"
+  },
+  "src/viewer_model.cpp": {
+    "bytes": 9038,
+    "sha256": "e53e34ff587df5a9e1ea7957c07f42057611cf95fe3439052c18716fdcf4f9da"
+  },
+  "src/native_gl.hpp": {
+    "bytes": 12315,
+    "sha256": "a4a4ded91df9b7b87ae121573dd8147723849c078e4542d49f3f31ed94e78f98"
+  },
+  "src/native_viewer.cpp": {
+    "bytes": 42858,
+    "sha256": "4939f8afeb89f5c901c51b70fedc88fcf704f3a57c060af6a8d2dee86ca2e8ba"
+  },
+  "src/main.cpp": {
+    "bytes": 6788,
+    "sha256": "71ba37b5741f16e980b5f11a8eb6e83f1bab6e21e22c6b00dedb819fd128c0ca"
+  },
+  "src/project_info.cpp": {
+    "bytes": 2553,
+    "sha256": "af01ca201139cd6b002723d56244e590143b5c54b8c6f5403b2c920b69a93e63"
+  },
+  "include/paper_sss/project_info.hpp": {
+    "bytes": 497,
+    "sha256": "ad0ac005e4654a7accfdb27f3e66081f99ffc6d0b3231ecb6a6ac26a0d1d559c"
+  },
+  "src/scene_input.cpp": {
+    "bytes": 15108,
+    "sha256": "1b9535af9123f0704bb1be2de4fa9244973e358889132399b3c11af9d6399dfc"
+  },
+  "src/soft_predicate.cpp": {
+    "bytes": 4323,
+    "sha256": "2237bd5cbf18328a3bc86fa494ccc65703cb6b757c76449a53bdae0818a2b106"
+  },
+  "include/paper_sss/soft_predicate.hpp": {
+    "bytes": 1432,
+    "sha256": "48dd4b94bac96299463cbadc2830b4fcc5806015e939b688f7507f80658561de"
+  },
+  "src/obstacle_geometry.cpp": {
+    "bytes": 10177,
+    "sha256": "82f70fdbb5f5a811c1cac1039070258dc5ee9ab932ab5eea9ee7dd99f0a2a901"
+  },
+  "tests/test_planner.cpp": {
+    "bytes": 4276,
+    "sha256": "bb7434b1f5e71476fd4529319dd8b818aacb7639c1281cff635fac5139c1e1d5"
+  },
+  "tests/test_viewer_model.cpp": {
+    "bytes": 3291,
+    "sha256": "3d5cb687a4f323f71643a07b82d63489e7823a625c418fa078570a62dc86e352"
+  },
+  "tests/fixtures/big_unsigned_oracle.tsv": {
+    "bytes": 185129,
+    "sha256": "65d7da6dd7f74d8db5b350862e6956c5f87293036e0fdfda03058af4c1640d7c"
+  },
+  "tests/run_reproducibility.py": {
+    "bytes": 3534,
+    "sha256": "f9fd8dbc84d2c64b086ce344010e65ee15cf99618659cc40b8494afc6c873619"
+  },
+  "docs/模块6至8实现与验收.txt": {
+    "bytes": 16818,
+    "sha256": "b3c56b50da4c50e1ade8aa10b25d538017016b4f2f1b6399f34def49d000d924"
+  },
+  "docs/可视化使用说明.txt": {
+    "bytes": 6486,
+    "sha256": "546a955e31122b41586635262bd84d42f7b889f0625493128ea99dfa8cee3e1a"
+  },
+  "data/demo_empty.json": {
+    "bytes": 484,
+    "sha256": "9cdb9c887cbab998d196375169bac9271a84f605efff486e200a6274c7ac8b44"
+  },
+  "data/demo_detour.json": {
+    "bytes": 1929,
+    "sha256": "e1ff57dcd399d5d2a00e4c0e0cc0eb91f0eec67f98284c231bf8757e8847d656"
+  },
+  "启动可视化.cmd": {
+    "bytes": 182,
+    "sha256": "a92f4f27dbabf281d2fe314436e138312034cd9416076d8cfb06d2fc01ca33f9"
+  }
+}

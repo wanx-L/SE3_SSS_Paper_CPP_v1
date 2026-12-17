@@ -1,0 +1,18 @@
+16:27:27 native viewer started
+16:27:27 selected_R3 Tdepth=3 center=-35e-1, -35e-1, -35e-1
+16:27:27 loaded D:\刘严烁\keyanxunlian\6DOF_Robot-main/Input/E4r0.2.json epsilon=2e-1 faces=48
+16:27:28 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+16:27:45 selected_R3 Tdepth=3 center=-25e-1, -25e-1, -25e-1
+16:27:45 loaded D:\刘严烁\keyanxunlian\6DOF_Robot-main\Input\E1e0.1.json epsilon=1e-1 faces=24
+16:27:45 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+16:27:50 SSS_start epsilon=1e-1 max_nodes=40000 max_seconds=30.000000 heuristic=frontier_depth2_goal_chord_fair32
+16:28:20 SSS_finished status=TIME_BUDGET_EXHAUSTED nodes=1977 seconds=30.000305
+16:28:20 result certificate=0
+16:28:20 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+16:28:54 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+16:28:58 SSS_start epsilon=1e-1 max_nodes=400000 max_seconds=30.000000 heuristic=frontier_depth2_goal_chord_fair32
+16:29:28 user_cancel
+16:29:28 SSS_finished status=CANCELLED nodes=1849 seconds=29.633156
+16:29:28 result certificate=0
+16:29:28 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+16:32:03 user_cancel

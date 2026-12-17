@@ -1,0 +1,67 @@
+Test project D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc
+      Start  1: scaffold_status
+ 1/31 Test  #1: scaffold_status .....................   Passed    0.09 sec
+      Start  2: dependency_report
+ 2/31 Test  #2: dependency_report ...................   Passed    0.02 sec
+      Start  3: reject_unimplemented_scene_option
+ 3/31 Test  #3: reject_unimplemented_scene_option ...   Passed    0.02 sec
+      Start  4: input_decimal_oracle
+ 4/31 Test  #4: input_decimal_oracle ................   Passed    0.09 sec
+      Start  5: input_decimal
+ 5/31 Test  #5: input_decimal .......................   Passed    0.02 sec
+      Start  6: input_integer
+ 6/31 Test  #6: input_integer .......................   Passed    0.02 sec
+      Start  7: input_triangle
+ 7/31 Test  #7: input_triangle ......................   Passed    0.02 sec
+      Start  8: input_tiny_triangle
+ 8/31 Test  #8: input_tiny_triangle .................   Passed    0.02 sec
+      Start  9: input_noff
+ 9/31 Test  #9: input_noff ..........................   Passed    0.02 sec
+      Start 10: input_cube
+10/31 Test #10: input_cube ..........................   Passed    0.02 sec
+      Start 11: input_exact_json
+11/31 Test #11: input_exact_json ....................   Passed    0.02 sec
+      Start 12: input_huge_json
+12/31 Test #12: input_huge_json .....................   Passed    0.01 sec
+      Start 13: input_override
+13/31 Test #13: input_override ......................   Passed    0.01 sec
+      Start 14: input_features
+14/31 Test #14: input_features ......................   Passed    0.02 sec
+      Start 15: input_zero.off
+15/31 Test #15: input_zero.off ......................   Passed    0.02 sec
+      Start 16: input_bad_index.off
+16/31 Test #16: input_bad_index.off .................   Passed    0.02 sec
+      Start 17: input_duplicate.off
+17/31 Test #17: input_duplicate.off .................   Passed    0.02 sec
+      Start 18: input_polygon.off
+18/31 Test #18: input_polygon.off ...................   Passed    0.02 sec
+      Start 19: input_fan.off
+19/31 Test #19: input_fan.off .......................   Passed    0.02 sec
+      Start 20: input_nonmanifold.off
+20/31 Test #20: input_nonmanifold.off ...............   Passed    0.02 sec
+      Start 21: input_degenerate.cube
+21/31 Test #21: input_degenerate.cube ...............   Passed    0.01 sec
+      Start 22: input_cube_trailing.cube
+22/31 Test #22: input_cube_trailing.cube ............   Passed    0.02 sec
+      Start 23: input_unknown_point.json
+23/31 Test #23: input_unknown_point.json ............   Passed    0.02 sec
+      Start 24: input_duplicate_key.json
+24/31 Test #24: input_duplicate_key.json ............   Passed    0.02 sec
+      Start 25: input_malformed.json
+25/31 Test #25: input_malformed.json ................   Passed    0.01 sec
+      Start 26: input_trailing.json
+26/31 Test #26: input_trailing.json .................   Passed    0.01 sec
+      Start 27: input_tag_string.json
+27/31 Test #27: input_tag_string.json ...............   Passed    0.01 sec
+      Start 28: input_zero_quaternion.json
+28/31 Test #28: input_zero_quaternion.json ..........   Passed    0.02 sec
+      Start 29: input_outside.json
+29/31 Test #29: input_outside.json ..................   Passed    0.02 sec
+      Start 30: input_bad_budget.json
+30/31 Test #30: input_bad_budget.json ...............   Passed    0.02 sec
+      Start 31: input_leading_zero.json
+31/31 Test #31: input_leading_zero.json .............   Passed    0.02 sec
+
+100% tests passed out of 31
+
+Total Test time (real) =   0.78 sec

@@ -1,0 +1,13 @@
+{
+  "include/paper_sss/footprint.hpp": "928196de72b8c8972fd5db3786a782ba9b457ce7e936a954998fb68afd3cc9de",
+  "src/footprint.cpp": "f385630f1febb9b89e47accf350d9c2b48334d3e6784869ea5084cc862415aba",
+  "src/main.cpp": "f95669e359af84dcbdbf62069928d63855684b5a88bf4ba828f4aa250fc80a2d",
+  "include/paper_sss/project_info.hpp": "84c005f8371caefdad8f303da43b1cb0243c96295cda31de9dda88307f9f824d",
+  "src/project_info.cpp": "04d87eb536f0f8279e968c41363cd91bd8a7965ff64f892e2355a2fa9589938f",
+  "CMakeLists.txt": "51bba3d011f1b5b79cd7a0dee7e6449641ec51f43397eb1dbb0db6ccedcab803",
+  "tests/test_footprint.cpp": "455182e87640c8e50356ceb446070bca662e2fb9f541796302fa4c99aeed1954",
+  "tests/verify_footprint_oracle.py": "f5477af6d9ed2097bb2816966d323b49f1ed65bf5ae172c3ddbaf14e4affb8a7",
+  "tests/verify_reference_footprints.py": "793fcc9f6ccb9ea4ffc62f34182f61086af419bfeb201362916c45886ad443c2",
+  "docs/模块4开工契约.txt": "7c806297574d1c82810632e24333479ee8c2fe7b1d20175762742268757d4b2c",
+  "docs/模块4方法与验证.txt": "a283029721758592707663400da8b90a1eb47105be5a6704e681a95ff8fe66c7"
+}

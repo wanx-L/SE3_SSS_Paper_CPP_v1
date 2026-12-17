@@ -1,0 +1,6 @@
+2026-11-27 可视化依赖独立配置检查
+命令：cmake --preset local-msvc -B build/viewer-dependency-check -DPAPER_SSS_ENABLE_VIEWER_DEPS=ON
+实测退出码：1（预期失败）
+报错位置：cmake/ViewerDependencies.cmake:4
+Native viewer dependencies NOT validated: provide the complete local libigl v2.5.0 source via PAPER_SSS_LIBIGL_SOURCE_DIR. A libigl.cmake download shim is insufficient. No automatic download is performed.
+含义：缺少完整libigl源码，尚未检验GLFW/OpenGL编译和窗口。不能把核心骨架构建成功记为可视化成功。

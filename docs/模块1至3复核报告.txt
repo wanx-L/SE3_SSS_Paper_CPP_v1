@@ -1,0 +1,33 @@
+后续状态更新（2026-11-27）：模块3拓扑和可靠旋转区间现已实现，具体方法与验证见模块3方法与验证.txt。以下“尚未实现/未最终实现”均为当时的历史状态，不能作为当前状态。
+
+模块1至3复核报告（2026-11-27；因用户指出参考代码有错而复核）
+
+一、撤回前一轮不充分的判断
+前一轮把AllNeighbor的叶子入口情形称为论文遗漏，并请求授权“补全”，结论过强，现撤回。
+复核论文6.2.3（印刷72页/PDF84页）principal d-neighbor定义：每个叶子d-neighbor要么就是principal neighbor，要么属于其子树。这已经包含principal neighbor本身为叶子的情况。6.2.3给出的sibling/cousin流程及Lemma6.2.7也必须一起用于解释6.2.4的AllNeighbor。
+6.2.4印刷75页/PDF87页的伪代码片段确实在pop后写For each child；仅孤立逐行执行会遇到叶子没有孩子的问题，但不能据此否定论文完整定义，也不能拿参考代码某一分支当作论文的修订依据。
+后续实现依据论文定义收集叶子principal neighbor及其子树中的facet邻居，不把这称为新增算法；用同父叶邻居、粗细不同邻居、跨图册接缝的独立几何真值验证。模块3尚未写这些算法，原先的待授权“修订论文”门槛取消。
+
+二、参考代码依赖审计
+逐项查看新CMake编译源文件、include与link列表：现有目标仅编译project_info.cpp、exact_decimal.cpp、mesh_input.cpp、scene_input.cpp以及命令行；未链接或include参考工程的SSS、SE3Box、WtFp、Solid，也没有调用旧Python或roadmap。
+真正原样复制的只有third_party/nlohmann/json.hpp，是参考工程携带的nlohmann/json 3.9.1第三方MIT库（保留许可），不是作者的SSS或碰撞实现。构建方式和文件字段参考原工程，不将其算法正确性作为依据。
+已发现参考SE3Box.cpp含与论文TR规则不同的0.125和r0缩放，还含不完整的条件/注释代码；这些未被引入新工程。模块3将以论文节号、公式及定义核对，不照搬该文件。
+
+三、发现并已修复的模块2问题（我自行引入，不能归咎参考代码）
+1. 原validate_topology会把封闭分量都翻到正有向体积，并将翻面后的triangles作为读入结果。尽管原字节有保存，这仍改变了供后续算法使用的面朝向；没有证明这对有空腔或多壳输入语义无影响。
+复现：新增inward_tetra.off，输入首面(0,1,2)。修复前input_preserve_input_orientation测试失败，说明读取器确实改了原面方向。
+修复：保留original_triangles；定向BFS及有向体积只在临时诊断副本中进行，返回前恢复输入三角面。Topology新增input_orientation_consistent、diagnostic_orientation_changes；reoriented_faces固定为实际改动数0。scene_report明确input_faces_preserved=true和solid_semantics_verified=false。
+当前限制：这没有解决几何自相交、嵌套壳内外和空腔的实体语义。模块5使用前必须确定论文所需前提；不能把diagnostic_orientation_changes当作可直接应用的修复建议。历史模块2“自动向外翻转”说明已被本复核取代。
+2. 自包含JSON的vertices/faces此前仅迭代内容，没有先要求数组。nlohmann允许迭代对象的值，因此某些错误对象结构可能被接受。
+修复：两个字段都必须is_array，且各不超过2000000项；不再把对象值当顶点/面序列。新增vertices_object.json、faces_object.json拒绝测试；同时补nested_duplicate.json验证嵌套重复键拒绝。
+
+四、其他审计结论与边界
+ExactDecimal与读取器并不是论文碰撞谓词的复现；精确十进制加减乘通过测试也不意味着已解决三角函数、代数数或所有可靠符号判定。
+模块2对零面积面、非三角OFF、非流形拓扑等的拒绝是明确的输入支持策略，而非声称论文要求拒绝所有这些几何。兼容NOFF和//注释亦为输入工程规则，均有warning。
+模块1的Eigen/CMake构建复用不构成参考搜索算法复用。完整libigl仍未验证。模块3/4/5/6算法尚未实现，不能因模块1/2检查通过就对论文一致性下结论。
+
+五、验证证据
+修复前的新增面朝向保持测试实际失败；修复后该测试通过（首面顺序不变、reoriented_faces=0、诊断翻面数为4）。
+最终MSVC Debug构建成功，35/35 CTest通过；logs/audit_build.txt、logs/audit_ctest.txt为实际输出。
+原Input26个JSON的读取复核由tests/verify_reference_inputs.py执行，报告保存在logs/module2_reference_inputs.json；不运行任何寻路。
+本轮第一次从Codex工作目录调用cmake --preset失败（该目录无presets）；改在新项目目录执行后成功。该失败只是命令工作目录，不是编译/算法失败。

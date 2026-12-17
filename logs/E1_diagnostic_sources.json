@@ -1,0 +1,90 @@
+{
+  "CMakeLists.txt": {
+    "bytes": 10376,
+    "sha256": "f977abee6b16fd85c459e9741f5e1eeb5d2f0a3c9820070399ca2ad20879af1e"
+  },
+  "include/paper_sss/planner.hpp": {
+    "bytes": 4488,
+    "sha256": "966804b9a3731673f5ad721dd48bfcd67e7165c49c71540cd0e9d9fc420a4786"
+  },
+  "src/planner.cpp": {
+    "bytes": 25708,
+    "sha256": "d4c28dd982433e7a8b3eb891472dc400a193543fee6180db511b04e8740ff5bf"
+  },
+  "include/paper_sss/detail/query_profile.hpp": {
+    "bytes": 1058,
+    "sha256": "617d083cf4a1ef875937771334c4e56a9b0a3ca4ecb410541087b25995d9bce1"
+  },
+  "src/footprint.cpp": {
+    "bytes": 9072,
+    "sha256": "530e0fba80450746a6ea27d8baef6728f0a8a5d8b8f53ff7b67ce8894e813fb9"
+  },
+  "src/pyramid_query.cpp": {
+    "bytes": 9111,
+    "sha256": "8555f0976ca22b98a486c4a322ec1f1dbb573f2dbae875fc3023d645abd9fe8d"
+  },
+  "tests/diagnose_E1.cpp": {
+    "bytes": 6182,
+    "sha256": "cf9bd575c1994becd77f4836702d33cba2ff2c4c0a816a84810c99a156310fd0"
+  },
+  "experiments/E1_soft_priority/planner.cpp": {
+    "bytes": 25816,
+    "sha256": "eb702d63a6e36a7445c6fe08905ed955a00fd2cbb394643589038ea985d413ff"
+  },
+  "experiments/E1_soft_priority/说明.txt": {
+    "bytes": 374,
+    "sha256": "7f824175e964adc74144cdf2e28696176597e4ea33d94c2a770afd089c5a1e6c"
+  },
+  "docs/E1e0.1诊断报告.txt": {
+    "bytes": 10448,
+    "sha256": "e9b7e9e720558f90b814806515ee21764ee9a4375ab9351b11fc0b7636c55e66"
+  },
+  "logs/E1e0.1_diagnostic_30s.json": {
+    "bytes": 10179,
+    "sha256": "9dbee675d6f14229a75cfb5d36ca6e2103cfe87f54a156135223399f9882ba16"
+  },
+  "logs/E1e0.1_diagnostic_40000nodes.json": {
+    "bytes": 10182,
+    "sha256": "0e04775d67cbdafece611ffd0d9fe947df2f133ce880c0f82800fa0b00a37a06"
+  },
+  "logs/E1e0.1_queryprofile_30s.json": {
+    "bytes": 12687,
+    "sha256": "2c3840b011579c90ab24c7266ef42f7e3b607ab4e5eebc52120bb15a6158395b"
+  },
+  "logs/E1e0.1_queryprofile_120s.json": {
+    "bytes": 13256,
+    "sha256": "166144c39bb7aa53b07907272d7d99ea36297940ea8fd788bdaf8da1f841d6e0"
+  },
+  "logs/E1e0.1_soft_priority_30s.json": {
+    "bytes": 12890,
+    "sha256": "6a3cca92be54eb5602b53ab7be8a290b60b22956cac24ed81c3e52a6e27f2d65"
+  },
+  "logs/E1e0.1_feasible_witness.json": {
+    "bytes": 861,
+    "sha256": "0a2f2631f78cf89aa838a26f14364cef4513717f90d5a393a197ffa0090d73a2"
+  },
+  "logs/E1e0.1_pose_witness_current.json": {
+    "bytes": 956,
+    "sha256": "088ca07afc1f5011aab43510debc58ec62441b06b686b68a92f070ee5f8caec6"
+  },
+  "logs/E1_soft_priority_diff.txt": {
+    "bytes": 6826,
+    "sha256": "0be36e754c25cf6a0c16da3140b2e3aa104298b80d905a6a92b28e78fc70d780"
+  },
+  "logs/E1_all_ctest.txt": {
+    "bytes": 7003,
+    "sha256": "02cf00eb33b3dec0c053eac755d9176270bc97823d3991ad8a0518fb1d812e7f"
+  },
+  "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json": {
+    "bytes": 684,
+    "sha256": "7ebdf09d06948e975312c853cfe8d365cb90f49bfcd7ce1f4ce2607563a3b1bf"
+  },
+  "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall1.off": {
+    "bytes": 190,
+    "sha256": "8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0"
+  },
+  "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall5.off": {
+    "bytes": 171,
+    "sha256": "2be2a83c17c187dba26ca9ab8d5d277033478f63d075f38921c539d0f30ea6be"
+  }
+}

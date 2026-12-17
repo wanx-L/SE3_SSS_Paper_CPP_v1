@@ -1,0 +1,62 @@
+[
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_empty.json",
+    "input_sha256": "9cdb9c887cbab998d196375169bac9271a84f605efff486e200a6274c7ac8b44",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_empty.json",
+      "--max-seconds",
+      "15",
+      "--output",
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\logs\\reproducibility\\demo_empty.json"
+    ],
+    "returncode": 0,
+    "status": "PATH",
+    "total_nodes": 1,
+    "expansions": 0,
+    "seconds": 0.0009513,
+    "path_certificate_valid": true,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_empty.json": "9cdb9c887cbab998d196375169bac9271a84f605efff486e200a6274c7ac8b44"
+    },
+    "wall_seconds_including_input_and_output": 0.09399999998277053
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json",
+    "input_sha256": "e1ff57dcd399d5d2a00e4c0e0cc0eb91f0eec67f98284c231bf8757e8847d656",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json",
+      "--max-seconds",
+      "15",
+      "--output",
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\logs\\reproducibility\\demo_detour.json"
+    ],
+    "returncode": 0,
+    "status": "PATH",
+    "total_nodes": 41,
+    "expansions": 5,
+    "seconds": 1.0918778,
+    "path_certificate_valid": true,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json": "e1ff57dcd399d5d2a00e4c0e0cc0eb91f0eec67f98284c231bf8757e8847d656"
+    },
+    "wall_seconds_including_input_and_output": 1.2179999999934807
+  }
+]

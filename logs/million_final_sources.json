@@ -1,0 +1,98 @@
+{
+  "CMakeLists.txt": {
+    "bytes": 9759,
+    "sha256": "2432d9fe6e06f9938902fb4b51b90aacb0eccdb1ebbbd71d79c2aebccde89232"
+  },
+  "include/paper_sss/detail/tree_storage.hpp": {
+    "bytes": 6287,
+    "sha256": "710790086a96e2391d7f8bb1ed8d3dba5546fb29edad5f6b331f2ba8d7a35802"
+  },
+  "include/paper_sss/subdivision.hpp": {
+    "bytes": 3921,
+    "sha256": "62d8bc9a996e57b4a7b7b3e760611967358183335a1df05d7d2b1b6d3dc0e95f"
+  },
+  "src/subdivision.cpp": {
+    "bytes": 12127,
+    "sha256": "dbd0988459a050537657d470fe6c000b1af5b415ea0c7df385e0c0eaea51f2e8"
+  },
+  "include/paper_sss/footprint.hpp": {
+    "bytes": 2759,
+    "sha256": "a010176781d84d7e0910c704b48d3c5d64410564ed8894f84e2a10f9eba44cb4"
+  },
+  "src/footprint.cpp": {
+    "bytes": 8964,
+    "sha256": "b29ff1750637d9a56905cd6bd378602c3499fa90064de2468472b171eaf33755"
+  },
+  "include/paper_sss/soft_predicate.hpp": {
+    "bytes": 1667,
+    "sha256": "2362377c138e41c2582acf6fee42e1e904656bd17b716422969be0e446126139"
+  },
+  "src/soft_predicate.cpp": {
+    "bytes": 4341,
+    "sha256": "ebd565799eacadf84ceb81165f18b620717df63f761f20519280e953877338d7"
+  },
+  "include/paper_sss/planner.hpp": {
+    "bytes": 3623,
+    "sha256": "a22b94b587b7b5411f1940f97c40637213ebd20d1ae7264f818e6a68f93ed130"
+  },
+  "src/planner.cpp": {
+    "bytes": 21394,
+    "sha256": "c7ee425b907ea18bc99a17c4b414653ee40afa5ce8271b7e291bd6011ce7fc22"
+  },
+  "include/paper_sss/viewer_model.hpp": {
+    "bytes": 1671,
+    "sha256": "3f72ece086b80435558b499798e695a38c09ca4047b7db4add64f929ae971567"
+  },
+  "src/viewer_model.cpp": {
+    "bytes": 8933,
+    "sha256": "8ef2f10b9b7ddc3c2eb9f7f0b6fa91fa6fc10d642352e2e8495abdd0536adf1f"
+  },
+  "src/instanced_boxes.hpp": {
+    "bytes": 5232,
+    "sha256": "e95d57ed2bd0633716a8e0c95865626dfe602592831ac28a67fa5b9546c84461"
+  },
+  "src/native_gl.hpp": {
+    "bytes": 13587,
+    "sha256": "2507c56f30af4aa5a7d7a1869f2bd893f8d309f3614afa9c3ce2efd4d2b077ae"
+  },
+  "src/native_viewer.cpp": {
+    "bytes": 44321,
+    "sha256": "9fc504e1d247953b6093f27c20828957e4facb24814c9905374bd9c6a017ac92"
+  },
+  "tests/benchmark_million.cpp": {
+    "bytes": 8301,
+    "sha256": "2521c644afe91609fc990850f1fc1b5eda8f1df3e2ca1dca69c1c3bca51b5916"
+  },
+  "tests/test_viewer_model.cpp": {
+    "bytes": 4467,
+    "sha256": "a18a9bb4b26ab508535cfd1a812a3c679de200a28973363a6e3899c8e526733a"
+  },
+  "tests/test_deep_predicate.cpp": {
+    "bytes": 1436,
+    "sha256": "3f6b3351ebdf72543ced385fc6d827f248d670a28b7212436349e658908dcac9"
+  },
+  "docs/百万级规模适配与实测.txt": {
+    "bytes": 14020,
+    "sha256": "dcbf0b557f9026e89d7755f7786692a218b59a11466e4cbb5d2cd18f713a2d1a"
+  },
+  "README.txt": {
+    "bytes": 6883,
+    "sha256": "3f15ffbb0d618087b90e36341ce4bff1caba0cc02ea6496cda62d007f4a026eb"
+  },
+  "docs/可视化使用说明.txt": {
+    "bytes": 6908,
+    "sha256": "a2f6b764b3ad9c52cf28d9642a84479a147234f67a2f46eba988b6d302b97358"
+  },
+  "build/local-msvc/Release/paper_sss.exe": {
+    "bytes": 727552,
+    "sha256": "799a7625edf1dfe9a60a3a42e759fcc3fe558c212a23f1909c3f25af99a44279"
+  },
+  "build/local-msvc/Release/paper_sss_viewer.exe": {
+    "bytes": 916992,
+    "sha256": "0314c5d125f1bec4b3a53ba28cd65327adf9e8f399efb2b3ce7dc68a11c0837d"
+  },
+  "build/local-msvc/Release/benchmark_million.exe": {
+    "bytes": 375808,
+    "sha256": "8ddc3bdea9fba3d77fefdc0859b4410d6df56be14b94a43c4bb5f1c1a5e6f686"
+  }
+}

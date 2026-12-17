@@ -1,0 +1,7 @@
+{
+  "cases": 28,
+  "statuses": {
+    "PATH": 2,
+    "TIME_BUDGET_EXHAUSTED": 26
+  }
+}

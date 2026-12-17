@@ -1,0 +1,28 @@
+适用于 .NET Framework MSBuild 版本 18.11.1-1.26513.3+940033be3
+
+  footprint.cpp
+  planner.cpp
+  pyramid_query.cpp
+  viewer_model.cpp
+  正在生成代码...
+  paper_sss_project.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Release\paper_sss_project.lib
+  main.cpp
+  paper_sss.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Release\paper_sss.exe
+适用于 .NET Framework MSBuild 版本 18.11.1-1.26513.3+940033be3
+
+  paper_sss_project.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Release\paper_sss_project.lib
+  test_planner.cpp
+  test_planner.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Release\test_planner.exe
+适用于 .NET Framework MSBuild 版本 18.11.1-1.26513.3+940033be3
+
+  paper_sss_project.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Release\paper_sss_project.lib
+  test_viewer_model.cpp
+  test_viewer_model.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Release\test_viewer_model.exe
+适用于 .NET Framework MSBuild 版本 18.11.1-1.26513.3+940033be3
+
+  paper_sss_project.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Release\paper_sss_project.lib
+  test_soft_predicate.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Release\test_soft_predicate.exe
+适用于 .NET Framework MSBuild 版本 18.11.1-1.26513.3+940033be3
+
+  paper_sss_project.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Release\paper_sss_project.lib
+  test_deep_predicate.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Release\test_deep_predicate.exe

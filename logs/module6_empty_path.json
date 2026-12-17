@@ -1,0 +1,103 @@
+{
+  "budget_metric": "total materialized SE3 nodes including internal nodes and root",
+  "channel": [
+    0
+  ],
+  "endpoint_semantics": "endpoint_reference uses the original input orientation; preview quaternion is an enclosed display value; interiors and portals are exact finite decimals",
+  "epsilon_exact": "123456789012345678901234567890123456789e-39",
+  "expansions": 0,
+  "heuristic": {
+    "fairness": "every 32nd pop from eligible FIFO",
+    "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+    "name": "frontier_goal_chord_fair32",
+    "score": "squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+    "tie_break": "insertion order"
+  },
+  "method": "paper_SSS_TR_exact_soft_predicates",
+  "original_goal": {
+    "orientation_encoding": "RAW_QUATERNION",
+    "orientation_exact": [
+      "0",
+      "0",
+      "0",
+      "1"
+    ]
+  },
+  "original_start": {
+    "orientation_encoding": "RAW_QUATERNION",
+    "orientation_exact": [
+      "1",
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "path_certificate_valid": true,
+  "reason": "canonical path certified by FREE-cell channel and exact shared-facet portals",
+  "seconds": 0.0002653,
+  "segments": [
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 0,
+      "from": 0,
+      "to": 1
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 0,
+      "from": 1,
+      "to": 2
+    }
+  ],
+  "status": "PATH",
+  "total_nodes": 1,
+  "waypoints": [
+    {
+      "chart": 0,
+      "endpoint_reference": 0,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "chart": 3,
+      "endpoint_reference": 1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "0",
+        "0",
+        "0",
+        "-1"
+      ],
+      "translation_exact": [
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ]
+}

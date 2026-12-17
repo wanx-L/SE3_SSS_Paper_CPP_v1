@@ -1,0 +1,1184 @@
+2026-11-27 模块1：工程与实现规范（详细开发日志）
+授权：用户确认“开始”；只授权模块1，未获得模块2..8的编写确认。
+项目目录：D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1
+论文文件：D:\刘严烁\keyanxunlian\An Explicit Certified Method for Path Planning Problem of an SE(3) Robot.pdf
+论文SHA256：bda8dffb9f6f189c0e5deb3944c159bbc092d5dc99a102d190abc3567c75222f
+参考工程：D:\刘严烁\keyanxunlian\6DOF_Robot-main
+参考构建：main/CMakeLists.txt使用CMake>=3.24、Eigen3 3.3与多子目录；ViewerControl使用igl::glfw；libigl/libigl.cmake声明v2.5.0。
+本机实际工具：MSVC 19.51.36260.0、Windows SDK 10.0.26100.0、Eigen 3.4.0；核心构建Debug/x64。
+数值算法：本模块无几何运算、碰撞谓词、SSS、启发式；heuristic尚未选定，模块6前另行确认。
+
+文件：CMakeLists.txt
+具体改动/方法：建立C++17工程、Eigen依赖、可选viewer依赖检查、paper_sss_project静态库、paper_sss命令行以及3个CTest检查。仅编译project_info.cpp/main.cpp；没有链接旧规划器。MSVC启用/W4 /permissive- /utf-8 /Zc:__cplusplus。
+行数：49
+SHA256：c8dbb7c11eba84ad562f0e3be2acfbb0c88f180ec3161089c69d9f12ee551a94
+
+文件：CMakePresets.json
+具体改动/方法：区分MSVC多配置与Ninja Debug配置；默认BUILD_TESTING=ON、viewer依赖检查OFF。只验证了local-msvc，不宣称Ninja成功。
+行数：51
+SHA256：c85731ca1788e5de06815b4a354ef3b2a45fb78fce6380c2d75e7ef3b5f8da5a
+
+文件：CMakeUserPresets.json
+具体改动/方法：保存本机Visual Studio x64构建目录及D:/eigen-3.4.0路径；不写全局环境，迁移电脑需调整。
+行数：30
+SHA256：632624f9a85b79800a8e692609799a4bd84db8bd45dbc765b895311b9be1b690
+
+文件：cmake/ViewerDependencies.cmake
+具体改动/方法：检查完整libigl本地源码及Viewer.h，拒绝仅下载脚本；显式启用时禁止自动下载，要求igl::glfw目标。未实现绘图。
+行数：19
+SHA256：460c31cc842447e12995e6778279065a24d3cb6c51d3263ad70f035dda3dfda6
+
+文件：cmake/build_config.hpp.in
+具体改动/方法：生成版本、编译器和viewer依赖状态宏，不含算法开关或假结果。
+行数：4
+SHA256：b806687f41d3476117f490e197f9d3fb42c9d10b617a2c5cc83d1e8efa43bf3c
+
+文件：include/paper_sss/project_info.hpp
+具体改动/方法：只定义8个模块的状态元数据接口；未提前实现模块2数值或几何结构。
+行数：11
+SHA256：47238afcf8a991ad71a6ae983138ce872af5a11ccb6b527d5d3b78eabbbb66a7
+
+文件：src/project_info.cpp
+具体改动/方法：真实使用Eigen头文件报告3.4.0；注册模块1骨架与模块2..8未实现状态；C++17 static_assert。
+行数：36
+SHA256：fa0f292e9d2d8f82d4e19e1162f44d06cf12d457722425f63631044b2f965528
+
+文件：src/main.cpp
+具体改动/方法：--status/--check-dependencies/--help；拒绝--scene等未实现参数并返回2；不返回路径。
+行数：18
+SHA256：63a80bbc54200fca61516df31908ab3805618bb6f27c819f0539de07e61eb3cf
+
+文件：.gitignore
+具体改动/方法：忽略build、VS缓存与本机预设，保留源码/日志；未执行git初始化。
+行数：3
+SHA256：2fc4b28b160ee2714355f2ec2bec8c43aa5f709bea6fe81cea0f3c642b0be052
+
+文件：README.txt
+具体改动/方法：记录本机命令、实际依赖与未实现边界。
+行数：22
+SHA256：a977f6b2c3484f0788ba9b8c316cbd4ec47ecd9a1ddde3505aa0e5001954484e
+
+文件：docs/实现规范.txt
+具体改动/方法：逐条限定论文符合性、接口边界、数值待确认、可视化数据来源、heuristic待确认与日志字段；未把旧简化方法当论文方法。
+行数：36
+SHA256：d445b42bc2f81f6cce92c0911c1bda790a210b13150a05e5289576e831765635
+
+文件：docs/论文对应清单.tsv
+具体改动/方法：逐模块建立论文节号、计划代码、验收事项及NOT_IMPLEMENTED状态，尚非公式逐项审计结果。
+行数：9
+SHA256：494dd6e7513f38b7c4ba28628a7e19392c4cf79d6853632b33da15c460051a0d
+
+文件：data/README.txt
+具体改动/方法：说明场景读取与复制属于模块2，本模块无输入导入。
+行数：1
+SHA256：b28324bba0015a93ed72df1165c4e46c2cc04182a204c4aca040842e33dbfd52
+
+文件：tests/README.txt
+具体改动/方法：说明当前仅构建状态检查，不代表算法测试。
+行数：1
+SHA256：f00c2a37b04994d05a8c47444a5d0d8dc0398d19f206d0c542f6262469a39133
+
+实际验证：
+1. cmake --preset local-msvc：最终成功配置并生成MSVC工程。
+2. cmake --build --preset local-msvc-debug：成功生成build/local-msvc/Debug/paper_sss.exe与静态库；输出见logs/module1_build.txt。
+3. ctest --preset local-msvc-debug：3/3通过。scaffold_status检查Planner: NOT_IMPLEMENTED；dependency_report检查实际Eigen报告；reject_unimplemented_scene_option检查未实现--scene返回非零。完整结果见logs/module1_ctest.txt。
+4. paper_sss.exe --check-dependencies：MSVC 19.51.36260.0；C++ standard=201703；Eigen=3.4.0；viewer=NOT_VALIDATED。
+5. paper_sss.exe --status：模块1=SCAFFOLD_READY；2..8=NOT_IMPLEMENTED；明确不产生PATH或NO_PATH。
+6. 显式启用viewer依赖检查：配置失败（预期），因为未提供完整libigl源码；未运行窗口。
+失败记录：见logs/module1_initial_failures.txt；包括目录权限、Eigen5不兼容、一次脚本工作目录错误、MSVC宏报告修正及viewer缺失。
+验收范围：只完成C++核心工程骨架和规范；尚未实现或验证论文算法。
+下一步停止点：等待用户确认模块2范围和数值处理方案后再写。
+
+
+2026-11-27 模块2：输入、基础几何、精确十进制与参数溯源（详细记录）
+授权：用户在模块1交付并提出模块2范围后回复“继续”；本轮只实现模块2。模块3..8未开始。
+
+文件：include/paper_sss/exact_decimal.hpp
+具体改动及方法：新增ExactDecimal有限十进制数类型；提供parse/str/zero/sign/unsigned_integer及精确+/-/*/比较。
+数值/边界/副作用：符号＋十进制系数串＋scale；不提供除法、sqrt、sin/cos，不把double当后续谓词数值类型。
+行数：29
+SHA256：92390eeada6504088905ec5dca2a99090d6affdae97098a4f33909a391481959
+
+文件：src/exact_decimal.cpp
+具体改动及方法：parse逐字符识别符号、小数与指数；normalize移前导/尾随零；加减对齐scale后进位/借位；乘法系数逐位累加；比较按精确差符号。
+数值/边界/副作用：系数16384位、scale/指数±4096、token20000字符；超限异常，不近似舍入。uint64转换逐位检查溢出。
+行数：33
+SHA256：55f3085586f19c93ac2930688db76a62dedd70dc8a303f51f0a099b63c037bee
+
+文件：include/paper_sss/scene.hpp
+具体改动及方法：新增精确Vec3、Triangle、MeshEdge、Mesh、Topology、NamedPoint/Edge/Face、PoseInput、SourceRecord、ParameterTrace、InputOptions、Scene。
+数值/边界/副作用：保存真实edge faces、vertex faces；姿态只保存原始角度或未归一化四元数；规划参数允许缺省以表示纯几何输入。
+行数：41
+SHA256：57f2e099a5e6e50ab720ac4a5691f0a695566dbe85bdbf2a489ee736fe080266
+
+文件：src/mesh_input.cpp
+具体改动及方法：subtract/cross/dot全用ExactDecimal；read_off/read_cube读取并保存原字节；validate_topology执行索引/面积/重复面/边次数/顶点link连通/面定向检查。
+数值/边界/副作用：面定向以BFS翻转约束求一致朝向；封闭分量用精确有向体积符号统一向外；不检查几何自交或壳嵌套。CUBE按四个向量定义生成8点12面，拒绝零行列式；不替换斜几何。
+行数：44
+SHA256：eaa26f9810add802be65499cb743d6108cfecdc99ea285c69f015f9cd7ca25b8
+
+文件：src/scene_input.cpp
+具体改动及方法：exact_json把数字和原字符串分别标成N:/S:字符串后交给nlohmann解析结构，保证1e500和长小数不经过浮点；拒绝重复键/非法token/尾随值；兼容//并告警。environment读取命名特征及关联OFF/CUBE；load_input读取原工程或自包含场景，应用CLI覆盖并验证参数。scene_report输出实际精确值、拓扑、源路径/长度/FNV及逐字段trace。
+数值/边界/副作用：UTF8 BOM与中文路径；单文件64MiB，JSON深度128；非三角面拒绝；标准NOFF法线仅读取，非标准NOFF明确告警。空环境不补起终态；Qtype仅元数据、heuristic_implemented=false。
+行数：82
+SHA256：5c552618207aa26d1e1abcbcb745f0449de9110041c3bff4674ab5011d574fa5
+
+文件：src/main.cpp
+具体改动及方法：新增--inspect-input FILE [--epsilon DECIMAL] [--max-boxes INTEGER]；支持Unicode命令行；保留--status/--check-dependencies；错误统一返回2。
+数值/边界/副作用：Windows采用wmain转UTF8路径；不启用--scene规划入口；输入报告始终planner_available/collision_available=false。
+行数：20
+SHA256：dc7e68830aa555af66c498831270cd606498ed2539ae61a6dadda77db33df45b
+
+文件：include/paper_sss/project_info.hpp
+具体改动及方法：ModuleState新增InputReady枚举。
+数值/边界/副作用：仅状态元数据，非算法状态。
+行数：11
+SHA256：5fdd2e292fe545f334122bab9b9c14172b83eb11e018cf46bcd4213e30bca60f
+
+文件：src/project_info.cpp
+具体改动及方法：模块2状态改INPUT_READY，模块3..8保持NOT_IMPLEMENTED；state_name新增分支。
+数值/边界/副作用：规划器和碰撞检测仍明确未实现。
+行数：38
+SHA256：2ef967f86d9e5e6c512a0eefc9a9987b7a266d54dcccf59b3f24221b7d31a2b5
+
+文件：CMakeLists.txt
+具体改动及方法：静态库新增exact_decimal/mesh_input/scene_input源文件，SYSTEM PRIVATE引用third_party；CTest增加test_input及28项输入检查。
+数值/边界/副作用：仍C++17/MSVC/Eigen3.4.0；没有新增网络下载、Python运行时依赖或规划实现。
+行数：61
+SHA256：7c94adecf79668921f4ed4a3de2f7d26fb230064e0ba1462f8c66f657ded86ff
+
+文件：third_party/nlohmann/json.hpp
+具体改动及方法：从参考工程JSON/json.hpp原样复制nlohmann/json 3.9.1单头文件；保留完整MIT许可。
+数值/边界/副作用：只作结构解析，不让其转换几何数字。复制文件SHA256与参考源逐字节相同。
+行数：25447
+SHA256：7804b38146921d03374549c9e2a5e3acda097814c43caf2b96a0278e58df26e0
+
+文件：tests/test_input.cpp
+具体改动及方法：直接调用本次C++实现执行精确运算、网格、输入错误拒绝与参数覆盖测试。
+数值/边界/副作用：27项基础输入测试加1项200对数值真值校验；连同模块1共31项CTest。不是碰撞/SSS测试。
+行数：32
+SHA256：5004fc7a34e94ab6ca24e61a4cc4b7ce72b36d92949c665d09f49e44c671489f
+
+文件：tests/verify_reference_inputs.py
+具体改动及方法：仅测试辅助：逐个启动C++可执行文件读取原Input根目录26个JSON，并用Python Decimal独立比对epsilon及ExpandLimit。
+数值/边界/副作用：保存输入SHA256、退出码、耗时、实际网格/源文件数及完整报告。Python不参与C++读取器实现或将来的算法。
+行数：14
+SHA256：3d9aa7f15883e78e0beb0fa766ba8cd02aa0a380ddc9ddc3b57014b236b20d29
+
+文件：docs/模块2方法与限制.txt
+具体改动及方法：逐步骤说明十进制精确运算、JSON类型隔离、OFF/CUBE和拓扑规则、来源与参数覆盖。
+数值/边界/副作用：列明非完整有理/代数数、自交和空腔未验证、旋转转换与碰撞/SSS尚未实现。
+行数：46
+SHA256：eb4358de42fd918b6a6a0038364a91b429a7460fea261a909a500f0e4b966963
+
+文件：docs/论文对应清单.tsv
+具体改动及方法：模块2计划代码位置替换为实际文件，状态改INPUT_READY并标注不是碰撞算法。
+数值/边界/副作用：其余模块没有提前标为完成。
+行数：9
+SHA256：04b192889aadcfd2643d0f893cfaed9b24e94314ae31a5fcfa4a4938d2f5ac60
+
+文件：README.txt
+具体改动及方法：追加模块2实际CLI用法、报告位置、旧模块1描述的历史说明。
+数值/边界/副作用：不开启旧Python工程，不改旧Input。
+行数：30
+SHA256：84f967284370ca9a57037359fea41cff6195fb30ebac53765afcee19761015c2
+
+文件：tests/README.txt
+具体改动及方法：更新测试种类、精确真值数据来源与测试辅助脚本用途。
+数值/边界/副作用：明确通过输入测试不等于通过算法验证。
+行数：5
+SHA256：d2b94399261759a63dab8bb2f8a8c224f6a414e6a7aeade33ef438d73528eaf5
+
+文件：data/README.txt
+具体改动及方法：说明引用输入而非复制修改旧实验文件，区分输入与规划。
+数值/边界/副作用：测试fixture仅在新项目内。
+行数：1
+SHA256：ac63c320233f230c4eb544698131ba19e87cabc65203bb400db1cd75a503b2da
+
+测试fixture逐文件记录（预期输入行为）：
+bad_budget.json：拒绝输入并返回错误；SHA256=c085ffc7026db05a2a018af8cc046ca43b92e84ad44287b630b7d355e704affe
+bad_index.off：拒绝输入并返回错误；SHA256=3ed7766018c3bb2e26c02da9fd7f1ee6f7daf9f09e4230899688866f0c5cf79a
+cube_trailing.cube：拒绝输入并返回错误；SHA256=1c980d17e9a2727f462b8865bf344974430a58831a79f7adc0cab9dd31685562
+decimal_oracle.tsv：200对固定种子2702输入，Python Decimal精度500生成加减乘比较预期；C++逐行精确相等；SHA256=b4bcfbb8bf44b77e06c75e5b23a60599df86cc344261604717d8bb468aac0847
+degenerate.cube：拒绝输入并返回错误；SHA256=6142a486f23183c6041a0077bceadbf9850db8df7865683c123b394dd2477e81
+duplicate.off：拒绝输入并返回错误；SHA256=f44779bb6de78136fdf423182bfbcd091aacee62708fcd7dd6fcc8eda8928c6e
+duplicate_key.json：拒绝输入并返回错误；SHA256=2f0a812af19256c0b04411b4fa07743be07b3903a3624d87f1bdec7682e285ba
+exact.json：接受并校验精确值/拓扑/警告；SHA256=0ff3c4304a95d03dd1016f83912dc857a65f6c25b20e98a8f7f2d7a3d50623b2
+fan.off：拒绝输入并返回错误；SHA256=bab9f01519e1b964bc5aa8dab61aba689e6386f0624a0e67176421daa9a2b72c
+features.json：接受并校验精确值/拓扑/警告；SHA256=792f2a3e5499ace139c0a61ee25fb541a3868de8eb7ba55769cc75e2784ee325
+huge.json：接受并校验精确值/拓扑/警告；SHA256=6833c02e09c8d7f86beb68fd55bace1e8a98e480c028548c8db565100dc5f9ce
+leading_zero.json：拒绝输入并返回错误；SHA256=de6837c9b19e4d7f963aae375d4decd6fc0ee349e3266492721222344438d526
+legacy_noff.off：接受并校验精确值/拓扑/警告；SHA256=2bd46479b5caca6fdcf2562da8cee6201a6d73046b1aa1c45be48fa3aca1ecba
+malformed.json：拒绝输入并返回错误；SHA256=87eadccfa1f8ad76554c28871537810f480141d68d8f95c989f129945615b785
+nonmanifold.off：拒绝输入并返回错误；SHA256=a847eb4ded49db89e9416d9a1a0ae04f8f55d8aa9764e8a0d0f0746c8800f3ca
+normal_noff.off：接受并校验精确值/拓扑/警告；SHA256=b3f085893724028c1bebe761eb992a63aeadc40b144b1136399ade00bc96d6e7
+outside.json：拒绝输入并返回错误；SHA256=7b10181465c6f6f7ebd5eb1356755f10dbf36a25e9ef24c5a9a482b684d96863
+polygon.off：拒绝输入并返回错误；SHA256=589cde06ad20928de8739bb3f9ab6d5500ff5caed7bf21d42f042e45336cc3c6
+skew.cube：接受并校验精确值/拓扑/警告；SHA256=c678515433bd0f34c11d5800ccc3961be5f2154091c3c69a4f72607f3886ef94
+tag_string.json：拒绝输入并返回错误；SHA256=8551f1a704ceeb6f8e7db02e97b7663093f4c7e5b560f2223e16393b6384f48e
+tiny_triangle.off：接受并校验精确值/拓扑/警告；SHA256=e6a2a711785b696cca5561bc224b1aeabb7c9100ecb861c73a6b4c2019466030
+trailing.json：拒绝输入并返回错误；SHA256=13d961571ee7079877c4cc2939ad3662f8aaf88435ca0f4987d408c92c87957b
+triangle.off：接受并校验精确值/拓扑/警告；SHA256=fd50170ad7515ab9f263057a24230824611e5eda5e29f4fe1eec700b1d55a99c
+unknown_point.json：拒绝输入并返回错误；SHA256=7579db65e01e151ef972bb5e5e0b55755afb5caf85d4fbea66baf8a7384dabb4
+zero.off：拒绝输入并返回错误；SHA256=4d788cebe8f3a2cf922c0709d78e1a8f25a2340e28414c49890476c608c58610
+zero_quaternion.json：拒绝输入并返回错误；SHA256=c430e9427e565717e87273b07aa6628cf3c7779affec3973ea5873b552fb7f00
+
+构建/验证的实际步骤与结果：
+1. cmake --preset local-msvc：配置成功；模块1的本机Eigen路径仍为D:/eigen-3.4.0，不修改全局依赖。
+2. cmake --build --preset local-msvc-debug：MSVC19.51成功编译本次C++实现和test_input.exe，完整输出logs/module2_build.txt。
+3. ctest --preset local-msvc-debug：31/31通过；完整逐项结果logs/module2_ctest.txt。
+4. 200对精确数值oracle覆盖正负号、30位系数、指数[-35,35]、加减消去/乘法/比较；额外测试0.1+0.2=0.3、1e150+1-1e150=1、1e-500*1e-500=1e-1000、uint64边界和非法输入。没有通过浮点近似容差比较结果。
+5. 26个原工程Input根目录JSON全部读取成功；逐个报告精确epsilon和预算与原文件一致。包含E1e0.2的100000000预算，以及E4r0.2；没有偷偷截断预算或改成另一个epsilon。原输入SHA256在logs/module2_reference_inputs.json。
+6. 实际E3场景的NOFF无normal标头获得兼容warning；环境关联源一起记录。独立点/边/面保留而非省略。
+7. 拒绝测试覆盖：零面积、非法索引、重复面、多边形面、断裂顶点fan、非流形边、退化CUBE、尾随token、未知点、重复JSON键、尾逗号、双JSON值、伪数字字符串、零四元数、越界起点、小数预算、非法前导零。
+8. 修正/迭代记录：初版只保存拓扑计数，补存真实边-面/顶点-面邻接；初版trace仅覆盖epsilon/leg/budget，补齐域与起终态逐分量；补扩展名大小写与Unicode环境引用。最终31测试及26实际输入检查使用修正后的二进制。
+9. 构建中无编译错误；31项最终测试全部通过。辅助文档生成脚本出现一次Python非raw Windows字符串转义SyntaxWarning，未影响生成与验证；该临时脚本不是C++运行时组成部分。
+重要未完成项：三角函数/四元数转换、通用有理或代数数运算、网格自相交、多个封闭壳嵌套/空腔语义、论文碰撞谓词、SSS、heuristic、可视化均未实现。拓扑closed仅指边界/定向关系，不能作为这些后续性质已验证的声明。
+下一确认点：模块3的SO(3)图册与细分拓扑；开始前需提交角度/四元数的数值表示、接缝与细分规则，再等用户确认。
+
+
+模块3开工前论文核对记录（2026-11-27；算法尚未编写）
+
+本轮授权：用户同意开始模块3，要求先核对旋转数值方案，再按论文实现四图册/细分/邻居。
+已读取：论文3.1、6.1.1、6.1.2、6.2.1..6.2.4；渲染PDF85..87页，直接查看第87页AllNeighbor原文，避免文本提取丢掉负号/上划线。
+
+A. 已确定、无需替换的方法
+1. 图册：正文印刷64..65页，Cw/Cx/Cy/Cz分别固定w/x/y/z=-1，其余三坐标[-1,1]。采用论文的负面代表；q与-q识别。不能把旧Python的正面坐标原样搬入后宣称与论文坐标约定一致。
+2. 模板：T平移树八分；R旋转总根首次分为4个subroots，之后每个subroot按八分树；乘积节点引用共享模板节点，T-split或R-split只扩展一侧模板。
+3. TR规则：正文印刷67页：w(T)>1/4先T；否则w(R)>1/4先R；否则w(T)>=w(R)则T；其余R。参考SE3Box.cpp的0.125、r0缩放以及另一段varepsilon条件与论文不相同，不能直接当作论文规则复制。
+4. 邻居：按facet即余维1邻接，而非只接触顶点/边；跨图册方向反转和指标翻转按6.2核对。后续使用principal-neighbor＋AllNeighbor，不以扫全体叶盒作为正式算法；可使用独立穷举邻接只做测试真值。
+
+B. 需要用户确认的最小实现补全
+位置：论文印刷75页（PDF87页）Find all neighbors ... AllNeighbor(B)。原文先Q.insert(princ_d(B))，然后弹出B1，直接For each child B2 of B1...；没有在弹出后处理B1已经是叶子的情况。
+最小反例：模板根[0,1]^3作一次八分。B=[0,1/2]×[0,1/2]×[0,1/2]，B'=[1/2,1]×[0,1/2]×[0,1/2]。它们是同父相邻叶子，princ_{+x}(B)=B'。按印刷伪代码，B'入队后无children可遍历，因此漏掉B'。
+拟补全：弹出B1后先判断叶子；若是叶且满足指定方向的邻接关系，加入集合；若非叶，再按论文方法遍历接触面的孩子。原有principal-neighbor策略、方向映射和facet邻接定义不变。
+参考：SE3Box.cpp约1663行adj_neighbors中有else if(B->Leaf()) push_back(B)的类似叶子处理，但参考文件相关代码存在注释/不完整标识，只作对照，不视为可直接编译复用的权威实现。
+状态：等待用户确认该补全；未编写atlas/subdivision/neighbor C++算法，未改变模块注册状态。
+
+C. 数值方案核对边界（未最终实现）
+1. dyadic细分端点可继续使用模块2的ExactDecimal加法与乘0.5，不需要浮点容差。
+2. 原始四元数向负图册映射需要分式；规范化生成单位四元数还涉及sqrt。计划优先使用齐次四元数及精确分式，R(q)可以写成二次多项式除以sum(q_i^2)，避免只为旋转矩阵引入sqrt。
+3. legacy度数转换不能用stod/sin/cos近似后假称精确。对当前Input26场景逐项检查，出现的角度集合为{-135,0,45,180}；这些值可用代数表示处理。但不能因为样例只有这些值就未经确认限制一般输入或宣称任意角度转换已完成。
+4. 任意legacy角度的精确/可靠表示以及临界符号判定仍需形成实际方案；在它被落实前不能把模块3标为全部完成。模块4/5仍需各自确认其数值与退化策略。
+
+D. 当前状态与后续门槛
+本轮仅新增核对记录及工作日志；没有新算法测试，也没有声称模块3实现完成。
+等待用户对B项最小补全的确认。之后继续模块3，不启动footprint/碰撞/SSS模块。
+
+论文SHA256：bda8dffb9f6f189c0e5deb3944c159bbc092d5dc99a102d190abc3567c75222f
+参考SE3Box.cpp SHA256：56fe3155963bc7a9b85a5be7fed55d29e7efc85a3a8fa918df48edd5fabda431
+
+
+模块1至3复核报告（2026-11-27；因用户指出参考代码有错而复核）
+
+一、撤回前一轮不充分的判断
+前一轮把AllNeighbor的叶子入口情形称为论文遗漏，并请求授权“补全”，结论过强，现撤回。
+复核论文6.2.3（印刷72页/PDF84页）principal d-neighbor定义：每个叶子d-neighbor要么就是principal neighbor，要么属于其子树。这已经包含principal neighbor本身为叶子的情况。6.2.3给出的sibling/cousin流程及Lemma6.2.7也必须一起用于解释6.2.4的AllNeighbor。
+6.2.4印刷75页/PDF87页的伪代码片段确实在pop后写For each child；仅孤立逐行执行会遇到叶子没有孩子的问题，但不能据此否定论文完整定义，也不能拿参考代码某一分支当作论文的修订依据。
+后续实现依据论文定义收集叶子principal neighbor及其子树中的facet邻居，不把这称为新增算法；用同父叶邻居、粗细不同邻居、跨图册接缝的独立几何真值验证。模块3尚未写这些算法，原先的待授权“修订论文”门槛取消。
+
+二、参考代码依赖审计
+逐项查看新CMake编译源文件、include与link列表：现有目标仅编译project_info.cpp、exact_decimal.cpp、mesh_input.cpp、scene_input.cpp以及命令行；未链接或include参考工程的SSS、SE3Box、WtFp、Solid，也没有调用旧Python或roadmap。
+真正原样复制的只有third_party/nlohmann/json.hpp，是参考工程携带的nlohmann/json 3.9.1第三方MIT库（保留许可），不是作者的SSS或碰撞实现。构建方式和文件字段参考原工程，不将其算法正确性作为依据。
+已发现参考SE3Box.cpp含与论文TR规则不同的0.125和r0缩放，还含不完整的条件/注释代码；这些未被引入新工程。模块3将以论文节号、公式及定义核对，不照搬该文件。
+
+三、发现并已修复的模块2问题（我自行引入，不能归咎参考代码）
+1. 原validate_topology会把封闭分量都翻到正有向体积，并将翻面后的triangles作为读入结果。尽管原字节有保存，这仍改变了供后续算法使用的面朝向；没有证明这对有空腔或多壳输入语义无影响。
+复现：新增inward_tetra.off，输入首面(0,1,2)。修复前input_preserve_input_orientation测试失败，说明读取器确实改了原面方向。
+修复：保留original_triangles；定向BFS及有向体积只在临时诊断副本中进行，返回前恢复输入三角面。Topology新增input_orientation_consistent、diagnostic_orientation_changes；reoriented_faces固定为实际改动数0。scene_report明确input_faces_preserved=true和solid_semantics_verified=false。
+当前限制：这没有解决几何自相交、嵌套壳内外和空腔的实体语义。模块5使用前必须确定论文所需前提；不能把diagnostic_orientation_changes当作可直接应用的修复建议。历史模块2“自动向外翻转”说明已被本复核取代。
+2. 自包含JSON的vertices/faces此前仅迭代内容，没有先要求数组。nlohmann允许迭代对象的值，因此某些错误对象结构可能被接受。
+修复：两个字段都必须is_array，且各不超过2000000项；不再把对象值当顶点/面序列。新增vertices_object.json、faces_object.json拒绝测试；同时补nested_duplicate.json验证嵌套重复键拒绝。
+
+四、其他审计结论与边界
+ExactDecimal与读取器并不是论文碰撞谓词的复现；精确十进制加减乘通过测试也不意味着已解决三角函数、代数数或所有可靠符号判定。
+模块2对零面积面、非三角OFF、非流形拓扑等的拒绝是明确的输入支持策略，而非声称论文要求拒绝所有这些几何。兼容NOFF和//注释亦为输入工程规则，均有warning。
+模块1的Eigen/CMake构建复用不构成参考搜索算法复用。完整libigl仍未验证。模块3/4/5/6算法尚未实现，不能因模块1/2检查通过就对论文一致性下结论。
+
+五、验证证据
+修复前的新增面朝向保持测试实际失败；修复后该测试通过（首面顺序不变、reoriented_faces=0、诊断翻面数为4）。
+最终MSVC Debug构建成功，35/35 CTest通过；logs/audit_build.txt、logs/audit_ctest.txt为实际输出。
+原Input26个JSON的读取复核由tests/verify_reference_inputs.py执行，报告保存在logs/module2_reference_inputs.json；不运行任何寻路。
+本轮第一次从Codex工作目录调用cmake --preset失败（该目录无presets）；改在新项目目录执行后成功。该失败只是命令工作目录，不是编译/算法失败。
+
+本轮改动文件：include/paper_sss/scene.hpp（诊断字段）；src/mesh_input.cpp（原始面保留）；src/scene_input.cpp（报告语义、JSON数组与数量检查）；tests/test_input.cpp/CMakeLists.txt（4个新增审计用例）；tests/fixtures/inward_tetra.off、vertices_object.json、faces_object.json、nested_duplicate.json；docs/模块3开工核对与待确认事项.txt（历史结论置顶更正）。
+include/paper_sss/scene.hpp SHA256=acd56d4bee83cf9603b07af160b21cecbf3f6b53e568adf7e25d1ae36a5102e1
+src/mesh_input.cpp SHA256=2b95de27906f0a6ea039829069d44f18cdaa11adfe123dd80326d9c54ca99aa4
+src/scene_input.cpp SHA256=308211df44c57150a2d26c2ccda33efad19d8b8d725fad113f3d29955fc0481c
+tests/test_input.cpp SHA256=abf6e0636e8af6540d08eae5ac8fee78bc25e8646de6a0580caf66f2f54e285f
+CMakeLists.txt SHA256=8038ab01f627342fd447095265a57bb243f18121a69db1f0c46e0f5123760fa3
+
+
+模块3交付记录（2026-11-27）
+模块3实现说明（2026-11-27）
+
+一、授权与身份
+用户“继续”授权完成模块3。模块4近似footprint、模块5碰撞软谓词、模块6 SSS、模块7窗口和模块8实验仍未实现。本模块的TOPOLOGY_READY指图册、树和邻居拓扑可用，不代表论文认证规划器已完成。
+未复制、include或链接参考工程SO3.cpp、SE3Box.cpp等算法文件；新工程的第三方json.hpp来源不变。参考SO3三角度定义仅用于解释原Input文件字段，下面独立推导其等价旋转，未复用其矩阵转四元数分支。
+
+二、精确图册及姿态（include/paper_sss/subdivision.hpp；src/subdivision.cpp）
+依据论文3.1、6.1（正文64..65页/PDF76..77页）：四图册Cw、Cx、Cy、Cz依次固定第0、1、2、3分量=-1，其他分量属于[-1,1]；q与-q为相同旋转。exact_atlas输入非零齐次四元数，找出全部最大绝对值分量c，返回每个图册中的坐标h_j=-q_j/q_c。并列最大值保留全部图册；不选择任意一个、不用double容差打破并列。
+Ratio保存两个ExactDecimal，分母统一为正；四则运算和比较通过交叉乘法完成，未做浮点除法、sqrt或近似归一化。exact_rotation_matrix使用标准齐次四元数二次式除以n=sum(q_i^2)，例如R00=(w²+x²-y²-z²)/n、R01=2(xy-wz)/n；零四元数拒绝。未约分的分式有资源开销；超过ExactDecimal资源限制时抛错，不降级为double。
+
+三、模板树和乘积树
+TemplateTree(domain)建立3维平移根；split按各活动坐标中点(lo+hi)*0.5划分8个孩子。旋转TemplateTree()有单独总根，首次split创建4个图册subroots，此后每个图册按3个活动坐标八分。图册固定轴始终=-1。child_code按活动坐标递增顺序分配3个二进制位。端点均为精确十进制；不设置旧版深度8上限，实际可达深度受内存及明确的数值资源限制约束。
+ProductTree每个节点保存共享T节点和R节点索引；T/R split只扩展相应模板，已存在的模板孩子直接复用，再生成实际乘积孩子。对已细分的乘积节点再次split会拒绝。没有创建整棵笛卡尔积，也不把所有模板叶子的任意组合视作实际配置盒。
+TR规则严格用论文6.1（正文67页）的1/4：w(T)>1/4则T；否则w(R)>1/4则R；否则w(T)>=w(R)则T；否则R。初始平移域须为正边长立方体；不自动扩展或缩放输入。宽度取活动轴边长；构造器拒绝非立方体乘积域，避免把论文立方体前提隐式替换。未使用参考代码0.125、r0缩放。该规则只选择细分侧，不是搜索优先级或heuristic。
+
+四、接缝、主邻居和AllNeighbor
+依据6.2（正文68..75页/PDF80..87页）。相同图册内沿d轴移动一盒宽度得到同层邻居地址；其他轴有严格正长度交叠才算facet相邻。只接触边或点不算邻居。
+源图册Ci在q_j=s（s=±1）跨向Cj；目标代表q'=-s*q。因此目标固定j=-1、旧固定轴i在s侧，其他坐标在s=-1时保持、s=+1时翻转并交换区间端点。跨图册rev_Ci(s e_j)=s e_i；图册内部反向为-d。
+模板principal：根返回空；subroot取得其他图册的cousin；查询已存在同层地址（含sibling和cousin）；若无则递归父节点principal。采用现有模板树地址查找而非复制参考代码的childId表。缓存以模板分裂代数为有效期，避免后续细分仍使用旧principal。
+乘积principal：利用模板候选与保持不变的另一侧索引构造实际乘积节点键(t,r)，在materialized索引中查找；如果候选不是已物化的方向邻居，则递归实际乘积父节点。实际节点缓存以乘积节点数量为有效期。返回实际树节点，不返回隐式笛卡尔积的虚拟组合。未采用初稿的包络盒从根定位方案，该初稿未作为最终结果交付。
+AllNeighbor遍历±7个坐标方向，跳过图册固定轴及不存在方向；队列从该方向principal出发，按facet判定剪枝，叶子直接入集合，内部节点继续访问孩子。集合去重；从不在正式查询中扫全部叶盒。总根不是普通图册盒；R总根只用于旋转全集重叠。
+乘积邻接为(T facet且R有3维交叠)或(T有3维交叠且R facet)。叶子principal本身被收集，依据6.2.3完整定义，不称为修改论文。测试中的全叶扫描仅用于独立验证。
+
+五、旧格式角度的可靠转换（rotation_bounds.hpp/.cpp；exact_decimal.hpp/.cpp）
+原三角度(phi,theta,xi)对应主动旋转Rx(theta)*Rz(phi)*Rx(xi)，不是XYZ欧拉角。可以独立乘矩阵验证：首列=(cos(phi),sin(phi)cos(theta),sin(phi)sin(theta))，另外两列也与原字段几何定义一致。实现先构造三个轴的半角四元数，再用Hamilton乘积按上述顺序相乘；不调用参考矩阵转四元数算法。
+decimal_quotient_bounds采用十进制字符串长除法，对a/b返回10^-p网格上的floor和ceil，负数正确反向。区间乘法取四端点乘积极值，除以正标量时分别向外舍入。通用除法精度0..512，旋转接口precision=12..128，默认32，内部额外16位。
+角度通过精确floor除法模360规约到(-180,180]。半角为0或±90度时直接用精确sin/cos=0或±1。其余半角用x=degree*pi/360。
+pi通过Machin公式16atan(1/5)-4atan(1/239)计算；atan展开p+8项，余项绝对值界为下一项。sin/cos在|x|<=pi/2上展开p+8次递推；从该截断点起项绝对值递减，余项用下一项区间最大绝对值包围。所有舍入误差包含在区间运算中；不调用std::sin/cos或Eigen浮点旋转作为判据。该数值实现是工程后端选择，不声称论文指定了Machin/Taylor实现。
+返回齐次四元数分量区间、possible_charts、certified_charts和membership_resolved。若某c的绝对值上界小于其他分量下界，可排除；若c的绝对值下界>=其他所有上界且严格>0，可认证属于Cc。候选不等于认证。精度不足或三角函数恰好并列时保留未决，可用更高precision重算；不会强行分配图册或据此判断无路。原始精确四元数的并列能保留全部认证图册。
+限制：未实现任意三角代数恒等式的完全判定。90度单轴的半角sqrt(2)/2并列例会返回两个候选且未决；从89.99999999999999999999度的12位未决可在32位认证w图册。后续模块必须传播未决状态，不能把possible图册当已认证盒定位；这不等于碰撞分类或全套精确实数后端。
+
+六、可执行接口和状态
+src/main.cpp新增--inspect-rotation FILE，输出start/goal四元数区间和图册候选/认证，图册编号0=w、1=x、2=y、3=z。输入仍由模块2读取，不修改原文件。--inspect-input行为保持。--status中模块3为TOPOLOGY_READY；Planner和Collision仍NOT_IMPLEMENTED，不能输出PATH/NO_PATH。project_info.hpp/.cpp新增相应状态，CMakeLists.txt编译新源及测试。
+没有搜索heuristic；requested_heuristic仍为原输入元数据，不执行它。没有碰撞容差，没有仿造可用的窗口或路径播放。
+
+七、验证设计与实际发现
+1. tests/test_subdivision.cpp：独立oracle按区间交集的维数计算邻接；跨图册先做齐次接缝转换。oracle不调用生产代码facet_neighbor、principal或overlaps。对所有叶子对穷举，再和正式查询比较。覆盖模板八分、四图册、所有图册对及正负接缝、粗细不同的多层树、方向反向互易、缓存刷新；4棵随机种子42817的混合T/R树各22次细分并在中途与末尾验证。额外检查TR的1/4边界、精确并列、旋转总根4分、矩阵精确正交和det=1、反足不变性、零四元数拒绝。
+2. tests/generate_rotation_oracle.py与fixtures/rotation_oracle.txt：独立Python Decimal160位，固定高精度pi，直接标量半角公式；19组姿态，含巨大角度、临界两侧、原输入角度和固定随机样本。C++ test_rotation.cpp在12/32/64位检查区间包住参考值且宽度<=2*10^-p；参考数自身比较容许1e-145，仅用于测试，绝不进入正式判定。再检查精确象限、精确四元数多图册、真实三角并列未决、提高精度解决近接缝和有符号长除法不等式。
+3. 开发中失败如实记录：测试生成器初次保留Decimal零的超大负指数，超过输入资源限制；改为规范零。独立标量oracle的y项初写成相反符号；用Hamilton乘积和矩阵推导核对后更正为sin(phi/2)*(cos(theta/2)sin(xi/2)-sin(theta/2)cos(xi/2))。另一次负180度的半角代表与实现相差全局负号；将oracle角度规约统一到(-180,180]。这些是测试生成器问题，未通过放宽生产容差绕过。重跑生成脚本一度重复追加CMake目标，修复重复注册后重新构建。
+4. logs/module3_build.txt、module3_ctest.txt保存实际构建和CTest输出。tests/verify_rotation_inputs.py逐个读取参考Input的26个JSON，验证52个起终点报告及输入SHA256未改变，保存logs/module3_reference_rotations.json；全部默认32位已认证图册归属。该检查没有运行寻路或碰撞。
+5. 小规模拓扑oracle通过不构成全部规模的形式证明；本模块未做40万盒性能测量。cache代数失效可能有重算成本，分式未约分也有数值成本；不据本次结果承诺旧卡顿问题已经解决。
+
+八、下一模块边界
+模块4拟依据论文4.1、4.2逐式构造approximate footprint：先列几何组成、参数与退化分支，再实现并验证包围性质。须用户单独确认后开始。模块3完成不会自动授权模块4、碰撞或SSS实现。
+
+修改/新增算法与验证文件SHA256：
+include/paper_sss/subdivision.hpp SHA256=70589fdb605cf5d6c81c7a5c5306c40a0a2695cef11008ee09763cbe94d8c120
+src/subdivision.cpp SHA256=312c340117f9eba52c343e13fc601c47f0df57becb2b4ddd1b05eeee0224dda9
+include/paper_sss/rotation_bounds.hpp SHA256=913f0faba8b89b59b5e1a7bed7011377d1d78b89d06753db5ac8734f856e7663
+src/rotation_bounds.cpp SHA256=89a35f297546d61526162ce043a6446bd898217c04090fe47c677af935252a73
+include/paper_sss/exact_decimal.hpp SHA256=76455bc4f651fd05f2d672fce7ac1941d0ab3b19dc309649df1ed8a80c90826e
+src/exact_decimal.cpp SHA256=32460f18d78a7bf419cf03c650dae350099c0861ac67f07c1dd8589bcf4cd86f
+src/main.cpp SHA256=a33fb93a6853d539b104844fa88e5501d02ed43288f757b399dc2759f24186ba
+include/paper_sss/project_info.hpp SHA256=1b1d020da829e54f0e21351b4cdaaa107d76981bf1cd17f1cc90426e4b999d89
+src/project_info.cpp SHA256=85ef3d3b147e9f8436223276363558d8600e9a0d164832b0a481337121965302
+CMakeLists.txt SHA256=668658fb4976039b2b99d87682d72367fa4827eda41164affc5487a3443f9095
+tests/test_subdivision.cpp SHA256=5a0144b727914ccd37bf6d209ee0853233de36c377d832781283ddecccabd1bc
+tests/test_rotation.cpp SHA256=7fd03bbb46ce895477dab5584639bcbea19a03b7a44369f1685f6d5869416a76
+tests/generate_rotation_oracle.py SHA256=7d3ca102dcfe12669be0d22f5963f781c9891280e8a0001847537c7607626536
+tests/fixtures/rotation_oracle.txt SHA256=da40e915b2246d66da62a7c4badb8791f06eeeb153fb5c2c1cfa2415ba6df3d8
+tests/verify_rotation_inputs.py SHA256=5e3f033e30f0ec2cab3e7248ad1e3fa5c0584f8019a2a456b3288f7a76e3388f
+
+模块3最终实测补记（2026-11-27）
+MSVC Debug构建成功；CTest 38/38通过，总耗时40.31秒。拓扑独立oracle耗时20.35秒，可靠旋转区间测试耗时19.05秒。输出详见logs/module3_build.txt与module3_ctest.txt。
+26/26原始JSON的旋转检查通过，共52个起终点，在默认32位区间精度下全部图册归属已认证；源JSON前后SHA256一致。E4r0.2的旋转报告另存logs/module3_E4r0.2_rotation.json；这不是E4可达性或无路结论。
+日志脚本曾因Windows Python默认GBK读取UTF-8的README失败；显式指定UTF-8后完成写入，没有修改几何或算法。最终模块3状态TOPOLOGY_READY；模块4..8及Planner/Collision仍为NOT_IMPLEMENTED。下一模块须用户确认。
+
+
+模块4开工契约（2026-11-27；用户已确认）
+论文4.1式(4.1)及Remark4.1.4：机器人为腿长lambda>0的填充直角等腰三角形，单姿态顶点O=t、A=t+lambda R(q)e1、B=t+lambda R(q)e2。q为非零齐次四元数，无需近似单位化。
+论文4.2.1（正文43..44页）：由Br8个角点得到两个cluster，mA/mB各为8点均值；d²=max16个点距各自均值的平方。共用d，不为两个cluster选各自半径。旋转总根另为Ball(0,lambda)，整图册由相同构造得到该球。旋转部分为Chull{Ball(mA,sqrt(d²)),Ball(mB,sqrt(d²)),0}。
+论文4.2.2/Theorem4.2.1（正文44..45页）：mT=(lo+hi)/2、rT²=sum(hi-lo)²/4；输出Chull{Ball(mT+mA,sqrt(d²)+sqrt(rT²)),Ball(mT+mB,sqrt(d²)+sqrt(rT²)),Ball(mT,sqrt(rT²))}。根、相同球及O被包含时只作精确等价标识，不依靠容差删除球。
+输出保留有理数球心和两个非负有理数被开方数；不以显示区间替代几何实体。球面、圆柱、圆锥截台、金字塔的Sigma2分解及feature相交/软分类均属于模块5，本次不写。支持函数仅用于包围验证与显示范围，不作碰撞算法。
+数值：继承ExactDecimal与Ratio。原始几何不作sqrt；提供向外舍入平方根区间给报告和支持函数，用整数长开方与精确比较保证端点。超资源明确抛错。禁止浮点容差与采样替代包围证明。
+验证：独立Fraction构造真值、精确角点/退化检查、单位和缩放、各图册及深层细分，支持函数抽样只作回归补充；不能据抽样通过宣称论文证明已机器验证。日志将明确数值和理论边界。没有heuristic、寻路或窗口。
+
+
+模块4最终交付记录
+模块4方法与验证（2026-11-27）
+
+一、授权、范围、实际状态
+用户在模块3交付后回复“继续”，授权模块4。修改在D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1；原6DOF_Robot-main及旧Python工程没有改动。开工契约先于footprint算法写入docs/模块4开工契约.txt和工作日志.txt。
+本次实现机器人单姿态、原始approximate footprint与附录E.1的符号求交结构。模块状态FOOTPRINT_READY表示几何表达可供后续使用，不等于完整论文认证规划器已经可用。碰撞/SSS/窗口模块5..8仍未实现。本次未选择或执行任何搜索heuristic；TR细分侧规则未改变。
+
+二、阅读和核对的依据
+重新读论文4.1/4.2（正文38..47页，PDF50..59页），并渲染查看PDF56/57页的公式、定义和退化图。核对式(4.1)、Remark4.1.4、4.2.1的8角点/两cluster/共用半径构造、Theorem4.2.1的三个球凸包。衔接时还核对6.1.2（正文65..66页）及附录E.1（正文121页/PDF133页）。不是从参考工程WtFp或Solid复制实现。
+论文4.1的单位机器人为填充直角等腰三角形△OAB；O=0、A=e1、B=e2。腿长lambda>0按Remark4.1.4统一缩放两条腿；精确姿态的顶点为t、t+lambda*R(q)e1、t+lambda*R(q)e2。机器人不是线框、长方体或仅两个采样端点；用这三个顶点定义其填充凸包。单姿态函数未输出三角形内每一点的离散样本。
+
+三、逐文件和函数的实现
+1. 新增include/paper_sss/footprint.hpp
+RationalPoint为3个Ratio；ExactRadius用两个非负有理数a,b表达sqrt(a)+sqrt(b)，不是把两个平方半径直接相加后开根。ExactBall为有理数球心和上述根式半径。
+RotationFootprint保存两个8点cluster、各自均值和共用半径平方；whole_rotation_space区分旋转总根。ApproximateFootprint保存乘积/T/R节点索引、腿长、旋转几何、平移球心与半径平方、按A/B/O顺序的三个球，以及只在能够精确证明时置true的single_ball和origin_ball_redundant标志。
+ReducedFootprint保存从根到选定盒的ancestor_hulls，集合语义为所有原始凸包的交集。它是精确符号集合表达，并非已算好的边界网格；不能对其沿用单个原始凸包的支持函数结果。
+FootprintBuilder引用共享ProductTree，以R节点ID缓存RotationFootprint；腿长在builder创建时固定。树节点区间创建后不改变，后续split只增加节点，因而缓存不随细分失效。builder必须比所引用的tree先销毁。cached_rotations提供复用检查。
+
+2. 新增src/footprint.cpp
+exact_robot_triangle(t,q,lambda)：检查lambda>0；使用模块3的精确齐次四元数旋转矩阵；直接构造O/A/B。不规范化到浮点单位四元数，不添加三角形厚度或容差。
+rotation_footprint(node,lambda)：旋转总根返回Ball(0,lambda)，即shared_radius_squared=lambda²、两均值为0、whole_rotation_space=true。普通图册要求固定轴上下界=-1，其他坐标位于[-1,1]、lo<=hi；因此允许退化零宽区间作数学检查，但不会把坏索引或错误图册当正常输入。
+普通图册按活动轴递增、三位child code遍历8角点，计算A_i=lambda*R(q_i)e1与B_i=lambda*R(q_i)e2。mA=sum(A_i)/8，mB=sum(B_i)/8，分母8用精确十进制0.125实现。然后遍历全部16点，d²=max{||A_i-mA||²,||B_i-mB||²}；这里使用同一个最大值，不是分别给两组独立半径，不是最小包围球，也不是盒中心姿态加经验旋转误差。
+FootprintBuilder::build(id)：平移球心mT_k=(lo_k+hi_k)/2；rT²=sum_k((hi_k-lo_k)/2)²，即半对角线平方，而非半边长。输出三个球：SA=(mT+mA,sqrt(d²)+sqrt(rT²))，SB=(mT+mB,sqrt(d²)+sqrt(rT²))，SO=(mT,sqrt(rT²))。返回几何集合为Chull{SA,SB,SO}，不是三个球的并集，也不是仅三个球心的三角形。
+当mA=mB=0时，两个大球同心且包含SO，single_ball=true；旋转总根和四个完整图册精确落入此情形，且旋转球半径为lambda。依然保留三个球记录，后续可按标志作等价展示。当||mA||²<=d²或||mB||²<=d²时，SO在对应大球内，origin_ball_redundant=true。这个标志只认证“被其中一个大球包含”的充分条件；false不证明SO在三球凸包中不可删除。没有为退化情况除以球心距离，也未用epsilon区分共点或共线。
+FootprintBuilder::build_reduced(id)：沿实际乘积父指针回溯到根，再按根到叶顺序调用build，保存完整祖先凸包链；不只保存直接父节点，不擅自把多个凸包的交集简化为当前三球凸包。旋转部分仍走相同缓存。
+
+3. 平方根与报告数值
+sqrt_ratio_bounds(x,p)：拒绝负数和p>128；先精确长除取floor(x*10^(2p))，再采用十进制逐两位的整数长开方算法。每步选择最大数字z使(20*root+z)*z<=remainder，然后更新remainder与root。由floor(sqrt(x)*10^p)=isqrt(floor(x*10^(2p)))得到下界；若下界平方精确等于x，上界相同，否则上界=下界+10^-p。没有调用sqrt(double)，也不是靠反复浮点二分猜端点。
+radius_bounds对两个根式分别向外包围后加端点，默认32位。正式集合仍保存根式和有理数，不用这些区间代替它。ExactDecimal的既有资源限制仍有效，超限抛错，不退回double。Ratio未约分，深层和巨大坐标时分子分母可能膨胀；本次不据小测试承诺40万盒性能。
+footprint_support_bounds(f,v,p)：原始凸包的支持函数为max_i{c_i·v+sqrt(a_i*||v||²)+sqrt(b_i*||v||²)}，用精确有理数和向外平方根界计算。零方向得到精确0。用途是显示范围及验证，不查询障碍物，也不是模块5碰撞检测。不能把它当ReducedFootprint交集的精确支持函数。
+footprint_report：输出方法标签、节点索引、腿长、共用旋转半径平方、平移半径平方、三个球及两cluster；所有正式有理数量用numerator/denominator十进制字符串保存，半径保持sum_of_two_square_roots结构。radius_bounds_32为辅助数值端点；外部若要保留该界保证，读取这些JSON数值须使用Decimal或等效精确解析，不可经过binary64再当原界。旋转总根没有8角点，clusters返回空数组。
+报告明确planner_available=false、collision_available=false、raw_hulls_nested_assumed=false；没有FREE、STUCK、PATH、NO_PATH等未实现结果。
+
+4. src/main.cpp
+新增--inspect-footprint FILE [--cell T0,R2,R5,...]。未提供cell时检查根盒；T0..T7按平移八分孩子索引，第一次R仅0..3为w/x/y/z图册，此后R0..R7按图册活动轴八分。中间空步、尾逗号、非法字符和第五图册均拒绝。每步只细分当前实际乘积节点，再选择孩子，不创建不存在的笛卡尔组合。
+这个手动选盒接口用于研究和验证，可任意指定T/R侧；它不是SSS搜索，不声称是TR规则生成的规划轨迹。场景必须包含domain和robot_leg；ProductTree仍要求立方体域，不静默改场景。CLI使用已有读取器，未改OFF/JSON解析或原输入面朝向。--help同步说明当前接口。
+示例：.\build\local-msvc\Debug\paper_sss.exe --inspect-footprint "..\6DOF_Robot-main\Input\E4r0.2.json" --cell T0,R0,R5,T3。
+E4r0.2该盒的报告已保存logs/module4_E4r0.2_cell.json；这个报告不能回答该样例是否有路。
+
+5. include/paper_sss/project_info.hpp、src/project_info.cpp、CMakeLists.txt
+新增FOOTPRINT_READY模块状态，模块4使用该状态；模块5..8及Planner/Collision保留NOT_IMPLEMENTED。CMake把footprint.cpp加入同一C++库，新增test_footprint目标和4项CTest；没有增加核心Python依赖。Python仅运行独立外部验证。
+
+四、父子包含与论文依据的边界
+论文6.1.2已说明w(Br)=1或2时原始包围体的继承关系有例外，小盒单调性以Conjecture6.1.1表述，不能把它当已证明定理。正文提出粗层扩大为更大球，但未在该段给出唯一具体半径。本模块不自行发明半径覆盖论文4.2构造，而采用附录E.1明确给出的reduced footprint符号定义：Fhat(root)=Ftilde(root)，Fhat(B)=Ftilde(B)∩Fhat(parent(B))。
+集合保守性的条件推导是：若每层Ftilde包住该层真实Fp，则对任意祖先A有Fp(B)⊆Fp(A)⊆Ftilde(A)，所以Fp(B)包含于这些祖先凸包的交集。交集按定义逐层嵌套，无需先证明原始三球凸包单调。测试还精确证实存在原始子盒凸包伸出根旋转Ball(1)的方向，因此不能忽略这个问题。
+本次只提供求交表达。如何对障碍特征与整个交集作查询、如何解释仅从父特征集筛选的语义、如何作FREE/STUCK判断，须在模块5核对，不将“同一特征分别与各层相交”直接宣称为“它与整交集相交”。没有在这里写一个未经核对的feature继承或碰撞算法。
+论文Theorem4.2.2的sigma=32D0是原论文对应条件下的结论；本次没有机器证明其全部前提、也没有为任意腿长lambda宣称相同常数。腿长缩放准确实现，Remark4.1.4的Lipschitz常数应为max(1,lambda)，后续分辨率常数必须相应核对。
+
+五、验证用例、实际结果及开发中失败
+1. tests/test_footprint.cpp（CTest footprint_exact_geometry）：精确检查旋转全集的lambda²、平移半对角线平方、四个完整图册同一球；同一R在8个T孩子中只缓存一次；四图册各连续三层细分的16点到均值距离不超过共用半径，且最大值恰好相等；lambda从1变2时均值乘2、半径平方乘4；零方向支持函数；两个带正负分量方向的支持上界包住精确角点机器人端点；0/1/2/1/9/1e-100/大整数/5/7在0、12、32位开方的平方不等式与宽度；拒绝负被开方数和非正腿长；零体积旋转区间精确半径0；恒等姿态及绕z半周的单姿态顶点。附录E.1链测试检查根/图册/子盒三层完整保留，并确认原始子盒不一定在旋转根球内。
+2. CTest另3项：CLI根报告存在根式结构；R4拒绝；R0,,T0拒绝。加上前38项回归，最终42/42通过，耗时40.80秒。footprint_exact_geometry为0.88秒。MSVC Debug构建成功，实际输出logs/module4_build.txt与module4_ctest.txt。
+3. tests/verify_footprint_oracle.py：使用独立Python Fraction及不同形式的旋转矩阵公式重新构造真值，不调用生产几何函数。角点枚举顺序不同，按集合比较。14个盒覆盖总根、全部四图册、混合T/R、各图册更深盒及12层R细分；逐项比较16角点、三球球心、共用d²、rT²和根式被开方数；使用平方两次的不等式精确检查报告半径上下界，而不是浮点sqrt。特意要求至少一个例子A/B单独最大半径不同，验证确实用了共同最大值。另作702次有理数内点端点检查：各活动轴取1/4、1/2、3/4，检查旋转后的A/B都在相应cluster球内。全部通过，详见logs/module4_independent_oracle.json。有限内点检查只是回归证据，不替代对全部连续姿态的论文论证。
+4. tests/verify_reference_footprints.py：读取原Input的26个JSON，各检查根和T0,R0,R5,T3研究盒，共52/52成功；确认3球结构、状态声明、源JSON SHA256前后相同。详见logs/module4_reference_footprints.json。没有调用寻路、旧Python程序或碰撞分类。
+5. 开发中一次独立oracle报告半径界检查失败，原因是Python json.loads默认把数值端点转成binary64，丢掉第32位边界。将验证读取明确设为parse_float=Decimal后，全部精确不等式通过；没有修改生产几何半径或放宽容差。另曾读取不存在的exact_json.json用于查找fixture，确认真实文件为exact.json；没有据此更改输入读取器。
+6. 初步探索曾对32个第一层图册孩子各抽200个浮点内点，未发现越界；这只是scratch研究，未作为认证依据。正式结果以上述独立Fraction和C++精确检查为准。
+7. PDF渲染工具对本机中文路径中的Poppler附属nameToUnicode文件发出警告；所需56/57页PNG实际生成，已人工视觉核对主要公式。没有修改论文或渲染文件作为论文替代品。
+
+六、剩余工作与下一模块确认范围
+模块4不包含Sigma2分解的圆柱、两截台、金字塔约束，也不包含分离查询、边界归约、求根/符号或自相交/多壳实体语义。这些仍是模块5待实现内容。
+模块5拟先列出论文5.1、5.2、5.3及附录D中每个几何原语、参数化分离查询和退化分支；明确可靠代数数比较及feature继承/ReducedFootprint语义；再逐项实现。不能以采样、AABB碰撞、固定double容差或旧参考实现替代。须用户确认模块5范围后开始，不提前写模块5算法。
+
+本模块文件SHA256：
+include/paper_sss/footprint.hpp SHA256=928196de72b8c8972fd5db3786a782ba9b457ce7e936a954998fb68afd3cc9de
+src/footprint.cpp SHA256=f385630f1febb9b89e47accf350d9c2b48334d3e6784869ea5084cc862415aba
+src/main.cpp SHA256=f95669e359af84dcbdbf62069928d63855684b5a88bf4ba828f4aa250fc80a2d
+include/paper_sss/project_info.hpp SHA256=84c005f8371caefdad8f303da43b1cb0243c96295cda31de9dda88307f9f824d
+src/project_info.cpp SHA256=04d87eb536f0f8279e968c41363cd91bd8a7965ff64f892e2355a2fa9589938f
+CMakeLists.txt SHA256=51bba3d011f1b5b79cd7a0dee7e6449641ec51f43397eb1dbb0db6ccedcab803
+tests/test_footprint.cpp SHA256=455182e87640c8e50356ceb446070bca662e2fb9f541796302fa4c99aeed1954
+tests/verify_footprint_oracle.py SHA256=f5477af6d9ed2097bb2816966d323b49f1ed65bf5ae172c3ddbaf14e4affb8a7
+tests/verify_reference_footprints.py SHA256=793fcc9f6ccb9ea4ffc62f34182f61086af419bfeb201362916c45886ad443c2
+docs/模块4开工契约.txt SHA256=7c806297574d1c82810632e24333479ee8c2fe7b1d20175762742268757d4b2c
+docs/模块4方法与验证.txt SHA256=a283029721758592707663400da8b90a1eb47105be5a6704e681a95ff8fe66c7
+
+
+模块5开工与公式复核（2026-11-27）
+授权：用户在模块4交付后回复“继续”。本模块仅碰撞几何与软分类；不开始模块6 SSS或模块7窗口。
+已读：论文5.1、5.2、5.3、附录D.1、D.3；PDF69/70页已渲染并视觉核对，确认以下不是文字提取的符号错误。
+
+待确认的实质公式冲突（Lemma5.3.1，正文57页/PDF69页）：
+原文在h=|v-o|下写r=(R/h)*sqrt(R²-h²)，同时图5.7和定义要求v在球外、圆锥侧面与球相切。
+具体可复核例：v=(0,0,0)，o=(2,0,0)，R=1，因此h=2。原文根式R²-h²=-3，不存在实半径。不能用abs、epsilon或跳过该分支掩盖。
+独立切线推导：令u=(o-v)/h，底面中心c=v+t*u，切点p=c+r*n，n垂直u。由|p-o|²=R²与(p-o)·(p-v)=0，得t=h-R²/h，r²=R²*(h²-R²)/h²。因此r=(R/h)*sqrt(h²-R²)，c=v+(1-R²/h²)*(o-v)。c也等于原文下一页((R²-r²)v+r²o)/R²。
+上述例子给出c=(3/2,0,0)、r²=3/4，切点p=(3/2,sqrt(3)/2,0)满足|p-o|²=1且(p-o)·p=0。正确与印刷式的差别是根式内两项顺序。
+处理边界：h>R时存在非退化切锥；h<=R时v在球内/表面，Chull{v,Ball(o,R)}本身就是该球，不能带入切锥公式除零或开负根。
+该推导按icc的几何定义一致，但它不同于印刷公式，须向用户明确确认，不能悄悄修改后称逐字复现。等待回复时可继续不依赖此冲突的有理数点/线段/三角面距离、根式比较、球/capsule分离及测试。
+
+数值计划：正式几何仍用ExactDecimal/Ratio。有理数基本距离通过点、线段、三角面边界归约求精确平方距离；根式阈值通过符号分支和受控平方比较，不使用double或任意容差。接触距离=阈值属于不分离。真实二次根、切锥内部极值和pyramid需分别落实，不能以GJK、AABB或采样替代论文方法。
+软分类计划：特征为顶点/边/三角面；须先保证有可靠feature相交与障碍实体语义，再允许FREE/STUCK。ReducedFootprint的祖先求交不能由不同交点的分别命中直接冒充整体相交。本次尚未实现任何模块5算法、未变更模块状态。
+
+模块5用户反馈：直接改为对任何情况都适用的。按几何定义修正Lemma5.3.1，h²<=R²统一为球，h²>R²用r²=R²*(h²-R²)/h²；不调用负平方根。开始实现独立有理数距离与根式比较；完整模块5尚未完成。
+
+
+模块5统一参数式路线提案（待用户确认；2026-11-27）
+
+用户已授权修正Lemma5.3.1并处理各类位置关系；这不自动等于同意替换5.3/D.3的实现流程。因此以下只记录推导，不先写其生产查询算法。
+现有两条待选路线：
+A. 保留5.3四项拆分与附录D.3 traffic-cone极值流程，仅按几何定义修正错误公式和处理退化。
+B. 采用5.2极值/边界归约思想，对4.2.1同一个三球凸包使用统一参数式；得到相同的集合相交谓词，但不逐行实现5.3四项拆分。这是工程实现路线变更，必须明确标签与区别，不能称逐行复现。
+
+B的具体数学表达和可复核依据：
+令t=mT、a=mA、b=mB、D=d²、T=rT²。三球凸包等于
+并_{u>=0,v>=0,u+v<=1} Ball(t+u*a+v*b, sqrt(T)+(u+v)*sqrt(D))。
+原因：凸组合三球的球心相应凸组合，球半径为同一组权重下的半径凸组合；球的Minkowski和恰为中心相加、半径相加的球。两大球共用d是该表达简化的关键。
+特征f是点/线段/三角形，其点可写成q(s)=q0+sum_i s_i(qi-q0)，s_i>=0、sum_i s_i<=1。
+f与三球凸包相交，当且仅当参数紧多面体Delta_f×Delta_2上存在
+G(s,u,v)=|q(s)-t-u*a-v*b|² - T - (u+v)²*D - 2*(u+v)*sqrt(D*T) <= 0。
+G是次数2的多项式，系数属于单个二次域Q(sqrt(D*T))。不需要浮点开方、离散旋转、GJK或AABB近似碰撞。
+按5.2的边界归约：枚举两个simplex各自所有非空面，最高为7*7=49个面组合；对每个面的相对内部求驻点（梯度为0的线性方程），再用精确符号判断其参数是否位于该面，以及G的符号；所有边界已经由低维面枚举覆盖。任一可行候选G<=0就是确切交点存在的证据，接触G=0属于不分离。
+为何可跳过奇异驻点系统而不漏掉最小值：若某面上有内部驻点且Hessian奇异，取非零核方向，二次多项式沿该方向恒定；沿它走到该面的边界，得到相同最小值，而该更低维面也在枚举中。若目标恒定，顶点即已足够。退化特征、共线和共面也按此处理，不能遇到奇异就直接当FREE。
+非奇异驻点由精确高斯消元求得；若未来使用此路线，需要检查每一次代数除法的零、每个barycentric参数与0/1的关系，以及所有面是否枚举完整。已有QuadraticNumber提供精确符号和除法基础，尚未据此实现完整求解器。
+
+这一提案的证明目标是与4.2.1集合定义精确一致，不声称它就是论文5.3/D.3的原始四项执行顺序。检测点、线段、三角面三类特征均使用连续参数，并非采样。性能也必须实测，49个面组合的常数开销可能高于论文几何特化流程。
+
+ReducedFootprint另有边界：即使当前原始凸包查询已精确，也不能据此声称特征与所有祖先交集的整体相交已精确。可先把继承筛选明确作为真实特征集的保守上包围，证明不会把接触边界漏成FREE/STUCK；或者实现整交集可行性。这个语义必须在后续完整软分类中另行明确，不能把各层不同交点当同一个交点。
+
+
+模块5阶段记录：精确基础与切锥修正（2026-11-27）
+
+一、当前状态与授权
+本轮用户授权继续模块5；在核对Lemma5.3.1的负根反例后，用户明确要求“直接改为对任何情况都适用的”。该要求用于按icc几何定义修正公式并完整区分球外、球面、球内、重合和零半径情况。
+模块5尚未完成；--status为IN_PROGRESS，完整Collision为INCOMPLETE，Planner为NOT_IMPLEMENTED。本轮没有写完整三球凸包相交、Sigma2四项查询、traffic-cone边界归约或FREE/STUCK/MIXED分类。模块6..8没有开工，没有运行寻路，也没有选择heuristic。
+另一个待确认项：是否允许用统一参数式实现5.2的极值与边界归约，而不逐行执行5.3/D.3拆分。具体推导已写docs/模块5参数式路线提案.txt，选择题已向用户提出，尚未收到该项回答；未先写依赖该选择的生产查询算法。现有基础对两条路线均适用，不能把“球/胶囊体可查询”描述为“整个footprint已经能碰撞检测”。
+
+二、切锥公式：原文、修正、全部位置分支
+已渲染并目视核对论文正文57..58页（PDF69..70页），确认原文r=(R/h)*sqrt(R²-h²)不是提取错误。图5.7和icc定义要求球外顶点与球相切，h>R时原根式为负。例如v=0、o=(2,0,0)、R=1，原根式=-3。
+按几何定义令u=(o-v)/h、c=v+t*u、切点p=c+r*n，n垂直u。由|p-o|²=R²及(p-o)·(p-v)=0，得t=h-R²/h，r²=R²*(h²-R²)/h²，c=v+(1-R²/h²)*(o-v)。该c与原文下一页用r²表示的公式一致。工作日志明确这是获用户授权的印刷公式修正，不声称逐字执行原式。
+新增ice_cream_geometry(v,o,R²)：
+- 拒绝负R²，因其不是有效实球。
+- h²<=R²：顶点已在球内或球面上，Chull{v,Ball(o,R)}就是该球；返回IceCreamKind::Ball。h=0、R=0也在此分支，不除以h。
+- h²>R²且R²=0：返回Segment，即连接v、o的线段，base_center=o、base_radius_squared=0。
+- h²>R²且R²>0：返回TangentConeAndBall，base_center=v+((h²-R²)/h²)*(o-v)，base_radius_squared=R²*(h²-R²)/h²。
+所有量均为有理数/平方量；没有实际开方和double容差。center_distance_squared是|o-v|²，不误称圆锥底面高度平方。仍未实现icc与任意特征的完整分离查询，只有其正确几何参数与退化类型。
+具体例v=0,o=(2,0,0),R²=1返回c=(3/2,0,0)、r²=3/4。测试对多个半径与平移后轴同时验证|c-o|²+r²=R²和(c-o)·(c-v)+r²=0，分别对应切点在球上与母线正交条件，不只是重复比较预写常数。
+
+三、src/collision_geometry.cpp与对应头文件
+Feature保存1..3个RationalPoint，代表闭点、闭线段、填充闭三角面；不合法顶点数量拒绝。退化线段/三角面按其实际低维集合计算，不加入人为厚度。
+feature_distance_squared返回精确平方距离、两端见证点及分支标签。具体分支：
+1. 点-线段：u=b-a，若u·u=0退化为点；否则用(p-a)·u/(u·u)投影，按精确0/1比较选端点或内部。
+2. 点-三角形：先考察3条边；用Gram矩阵uu、uv、vv求平面投影的两个barycentric系数，det=uu*vv-uv²。非奇异且两系数>=0、和<=1时加入面内部候选；奇异时边候选已经覆盖整个退化三角形。
+3. 线段-线段：4个端点到对边候选，加两条直线公垂线对应的2*2驻点；只在两参数均[0,1]时保留。平行或零长度时不除以0，端点/边界候选给出正确最小值。
+4. 线段-面穿越：以精确平面相交参数和barycentric判定确认交点，距离置精确0。平行/共面时由点-面和边-边边界候选覆盖。
+5. 点/线段/三角面任意组合：遍历顶点到对方特征、边-边及适用的边-面穿越，取精确最小值。接口会验证见证点间平方距离与结果一致。这里是线性几何的有限极值/边界计算，不是采样距离。
+compare_squared_to_radius比较sqrt(s)与sqrt(a)+sqrt(b)：令delta=s-a-b；delta<0直接小于，delta=0按ab是否为0区分相等/小于；delta>0再比较delta²与4ab。确保平方前符号条件正确；距离或被开方数为负时拒绝。
+separated_from_ball用特征到球心平方距离与根式半径比较；separated_from_capsule用特征到轴线段的平方距离比较。只有严格大于返回true；相切=0返回false。可处理模块4的sqrt(d²)+sqrt(rT²)，不近似合并为sqrt(d²+rT²)。
+
+四、精确二次域后端与有理数约分
+QuadraticNumber表示a+b*sqrt(D)，a、b、D为Ratio，D>=0。运算要求同一个D；不兼容的域明确抛错，不做隐含浮点转换。
+sign()：先看a、b符号；相反时比较a²与b²D，精确处理相等为0。D=0时b项消失。四则运算按该代数关系；除法通常乘共轭，分母为a²-b²D。若该范数为0但正实嵌入的分母不为0（例如D=4，2+sqrt(4)=4），分母等于2a，走该精确分支而不是误报除0。真正0除数仍拒绝。
+该类型不是“所有代数数已解决”，只解决单个有理二次根扩张，未据此宣称完成论文附录D全部求根。
+模块5表达式需要多次有理数运算，原Ratio不约分会让分子分母无意义增长。因此在ExactDecimal新增reduce_decimal_fraction，并在src/subdivision.cpp的Ratio构造器中调用：把两个有限十进制系数及指数差对齐为整数，用Euclid与十进制长除法求gcd、约去；常见18位以内整数用uint64和std::gcd精确加速，绝不转成double。归一化若会超过既有指数/系数资源限制，则保留原来合法的精确表示，不丢精度；后续运算真超资源仍抛错。
+这改变Ratio内部表示而不改变数值/运算定义。100轮(1/3)*3/3不增长测试，以及已有图册、旋转和footprint回归检验已通过。ExactDecimal本身的加减乘、输入词法和资源限制没有更换成浮点。
+
+五、src/obstacle_geometry.cpp与对应头文件
+ObstacleGeometry一次收集输入特征并检查嵌入。每个mesh三角面、被面使用的顶点、唯一边分别进入特征表，保留mesh名和源索引；未使用顶点不当成实体边界。另解析NamedPoint/NamedEdge/NamedFace并保留来源。三角面0面积、错误索引和边非流形拒绝。
+网格自身相交检查：对每对三角面，先仅用精确坐标区间证明不相交的对可跳过；未证明分离的对继续走几何。这是严格分离的加速证据，不用AABB重叠当作真实碰撞。没有公共顶点时用精确三角面距离是否0；共享一个顶点时检查两边各自不含该点的对边与另一三角面的交；共享一条边且共面时判断两侧第三顶点是否处于边的相同半平面，重叠则拒绝；非共面共享边允许。额外自接触/相交会报mesh与面索引，不把错误实体当成FREE。
+独立统计边关联面数：所有边恰好2面且非空，则作为闭mesh实体；开mesh和独立named features采用零厚度表面障碍语义。闭mesh内部按奇偶规则填充，因此同一个mesh内嵌套壳可表达空腔；多个mesh实体之间取并集。这个输入语义在CLI明确输出，非论文指定的文件编码规则；未重新定向输入面。任意面朝向翻转不改变奇偶结果。
+locate(p)：先检查p是否在任何输入面/独立特征上，返回Boundary；CLI将其准确写作ON_INPUT_SURFACE，不声称这是多个重叠实体并集的拓扑边界。否则逐闭mesh用精确射线奇偶判定内部，任一个内部即Inside，余为Outside。
+射线方向为(1,k,k²)，k递增整数。遇到平行面或击中边/顶点则更换k，不用随机扰动与epsilon。通过面Gram系数判断交点是否严格位于三角面内，只数正向交点；最多8*面数+1次，若仍未成功报数值/退化未决，不返回Outside猜测。面边线对应有限个坏方向，所以该方案避免普通射线穿顶点/沿边的二义性。
+为避免重复检查，点的在面判定只遍历三角面和独立特征；mesh的边/顶点已包含在这些面中。完整特征表仍保留，供后续真实feature方法使用。
+支持非长方体、非凸的有效嵌入三角网格，并非仅用长方体内外范围。对自相交网格不擅自决定实体含义。最坏自相交检查仍O(F²)，当前未实现BVH或大网格性能承诺。
+
+六、可执行接口和状态
+src/main.cpp新增--inspect-obstacles FILE，建立上述几何和实体语义，输出输入特征数、闭实体数、起终点平移锚点的Inside/Outside/OnInputSurface。它不计算整个机器人碰撞，报告complete_collision_available=false；不返回FREE/STUCK或PATH/NO_PATH。起终点位置检查与其旋转无关，不可误读成姿态安全性结论。
+project_info.hpp/.cpp新增IN_PROGRESS并将模块5设为该状态；完整Collision显示INCOMPLETE，模块6..8未实现。CMakeLists.txt加入两个基础源文件与4项新测试；核心仍为C++17，Python只用于独立测试生成/运行。
+
+七、验证与实测
+1. collision_exact_foundations：精确点/线段/面距离及对称性、见证点，穿面/共面/平行/退化特征；球与胶囊体相切不得分离；1e-80真实间隙可以分离；两根式阈值相等及两侧；多个二次域的符号、除法、平方根可约化情形；修正后的切锥、球内/球面/同心/零半径线段、一般切线恒等式；有理数重复运算增长回归。最终该测试0.54秒。
+2. collision_obstacle_semantics：四面体内部/外部/面/顶点；反转全部面朝向仍相同；开网格只有表面；相交三角面拒绝；同mesh嵌套小四面体形成奇偶空腔，空腔外材料仍Inside。最终0.47秒。
+3. collision_distance_fraction_oracle：tests/generate_distance_oracle.py独立使用Python Fraction，枚举两simplex的面并做有理最小二乘，与生产的显式端点/边/面算法不同；固定种子50891，120组点/线段/三角面组合，含奇异情况，由低维面覆盖。生成distance_oracle.tsv；C++逐组精确比较平方距离，120/120通过，1.35秒。没有浮点容差。
+4. collision_obstacle_cli：空障碍场景输出完整碰撞不可用的明确声明。加上前42项回归，最终46/46通过，总耗时46.92秒。实际构建/测试输出为logs/module5_build.txt、module5_ctest.txt。
+5. 原26场景障碍几何及旧footprint Fraction复核还在运行，最终结果另行补记；不能在未结束前写成26/26成功。
+
+八、开发中问题与修复记录
+第一次编译因QuadraticNumber::sign()与文件内同名sign(Ratio)遮蔽导致构造器调用解析错误；构造器明确使用paper_sss::sign后编译通过。未改变几何分支来绕过错误。
+首轮完整46测试在并行检查原样例时耗时55.91秒；随后加入uint64精确gcd、网格分离证据和点定位冗余消除后重跑为46.92秒。运行条件不同，不能把这个差值当严格benchmark。
+首轮原样例检查长时间没有进度输出，已中止该测试进程，未把这轮记为通过；脚本补充逐项输出、进度JSON和每项30秒超时后重跑。超时记录为TIMEOUT，不能计为几何失败或无路。期间尝试读取任务进程信息的CIM接口被环境拒绝，未借此请求更广权限，也未终止用户其他进程。
+
+九、当前剩余内容
+仍缺完整footprint的连续相交查询、选择路线后的所有退化分支、特征继承与ReducedFootprint的准确/保守语义、FREE/STUCK/MIXED软分类及逐分支证明/测试。不会因为基础46项通过就把模块5标为完成。下一步应先处理已提出的实现路线选择；尚不提交模块6开工确认。
+
+阶段源文件SHA256：
+include/paper_sss/collision_geometry.hpp SHA256=902a96c0d4305eea9e94852652590a881e507d60aafcbd23ef621b5c5701e9a1
+src/collision_geometry.cpp SHA256=f49fe248bac3f764e03cf61e72531a7a6f33ac0428112160f5bb2802da819a2e
+include/paper_sss/obstacle_geometry.hpp SHA256=281b76c30426463e5d0815f40c86e07873c79aca9f9565fa2c94391544d7a51c
+src/obstacle_geometry.cpp SHA256=cc0311cd406bebc6734f3efdcbc18a9d4c8dc8c08ef0021baaf3be6bf2253eac
+include/paper_sss/exact_decimal.hpp SHA256=74415ca979218c4937c33b34f00cde8b447eca512ef582204661c8f4341cc46d
+src/exact_decimal.cpp SHA256=e6b7dc0e366092bc1a0ee76106d828e74de92235aac7707d02ea6f3ae2efee56
+src/subdivision.cpp SHA256=c7a4465b3001823004189876074c8175850538d2b727f5f49b7f8c0b6c874f6d
+src/main.cpp SHA256=12187c8ee7737765c12737c6f489211ec6c5d438c56a26ca27bd78d0fe761780
+include/paper_sss/project_info.hpp SHA256=2f4690c81c5410bee1eef0c8445caa47bccf1abc40d69e4da177e9c8a09287fd
+src/project_info.cpp SHA256=c767043b07199acebfb97da9f2da02993e2bc08445fefc8e476d485c95cd9b1d
+CMakeLists.txt SHA256=901dc857fcf543cf82c7e91b69be77c0ff6c66460517010e46f9ea796ece974b
+tests/test_collision_geometry.cpp SHA256=337cb150b9823dba5a58d9529b269484b2e4b0a19aa2b6412c41e186466b153a
+tests/test_obstacle_geometry.cpp SHA256=f33c7c09ad3964a3735cdc2d736eeb598ff82b827b1c271571544065a568fea7
+tests/generate_distance_oracle.py SHA256=ce5f7610d548478ed8396b73b567fbdb08746e9209ba6f6aac65065a7170b0bf
+tests/test_distance_oracle.cpp SHA256=5da77697c2261fa47863b58a40d1c8d4798168219629e753bad48193a9fea2b0
+tests/fixtures/distance_oracle.tsv SHA256=819dd3e3047987a0fc14872a994c98ad684b3291660b6075ef56141b53bf3c15
+tests/verify_reference_obstacles.py SHA256=512c3e260fb0e07b61794279b4ff9f339370c5349efeb4421f96b1054c01d8c6
+docs/模块5开工与公式复核.txt SHA256=69761cc355c8198a0b1b13534b5d064b53038cd23b2702ba29587a84820585f1
+docs/模块5参数式路线提案.txt SHA256=7626987b408af92973a0aa9ddd7b58f6eaa4464a9582a0ee4c06f06f5202b6ea
+docs/模块5基础实现与阶段验证.txt SHA256=ec928da99083b094b1f820977c6222fe42d3954ce199c1eb4633fab4cfdca2a5
+
+
+模块5后续修订与原样例复核（2026-11-27）
+上文关于自相交检查调用完整距离、点在面使用距离、射线使用Gram投影的说明是最初实现。E4原始wall10/wall11含8.88178e-16、-1.11022e-16等真实非零十进制坐标，不能压成0。完整有理投影导致大量长分式运算，首轮某些E4检查超过30秒，后续一版约21秒/例。已在不改输入和容差的前提下替换这些嵌入/在面子步骤：
+1. 先用ExactDecimal平面方向证据：另一三角面除共享索引顶点外严格位于同侧时，不可能发生额外自交，可安全跳过；不满足证据的仍继续判定。
+2. 完整嵌入相交测试采用无除法的精确segment_triangle_intersects：按面法线非零分量选择二维投影；端点在面上时用闭三角形方向测试；两端跨面时，直接比较插值后各边方向的分子（orient(a)*db-orient(b)*da），结合分母符号；共面时用端点在三角面与闭二维线段相交。所有相切和共面仍计算，未使用浮点或任意近零阈值。共享1个顶点时仍检查不含该点的对边；共享2顶点的共面半平面测试也改成ExactDecimal环直接计算。
+3. 点在输入表面通过精确共面和三条有向边侧测试；线段通过共线及投影范围测试；不再为“是否恰在面上”求完整最短距离。
+4. 奇偶射线改为无除法Moller-Trumbore行列式关系：det、uNum、vNum、tNum统一分母符号后，与0及det直接比较。打到边/顶点或平行面时仍更换moment-curve方向，未用随机抖动。
+这些改变只作用于网格输入嵌入验证和点定位；球/胶囊体精确距离查询仍用collision_geometry.cpp。新嵌入谓词增加了与120组独立Fraction真值中全部有效三角面对的交叉验证：距离为0应拒绝无共享索引的相交输入，否则应接受。全部通过。
+最终26/26原Input几何检查通过，源JSON SHA256均保持。logs/module5_reference_obstacles.json保存实际结果；E4e0.1约0.69秒、E4r0.2约0.70秒。前两轮未结束的结果分别保存在module5_reference_obstacles_before_acceleration.json和module5_reference_obstacles_plane_acceleration.json；包括TIMEOUT，不覆盖成成功。不把这些观测当严格性能benchmark，亦不声称已解决40万盒规划性能。
+模块4独立Fraction复核已重跑：14个盒及702次精确内点端点检查全部通过，说明新增Ratio约分没有改变原footprint值。现有logs/module4_independent_oracle.json为这次实测输出。
+完整46项CTest在最后的嵌入算法修改后再次运行，最终耗时见logs/module5_ctest.txt。模块5依然IN_PROGRESS；统一参数式是否替代原四项拆分的选择仍待回答，没有开始模块6。
+
+最后修订后的文件SHA256（覆盖本轮较早哈希状态）：
+include/paper_sss/collision_geometry.hpp SHA256=902a96c0d4305eea9e94852652590a881e507d60aafcbd23ef621b5c5701e9a1
+src/collision_geometry.cpp SHA256=f49fe248bac3f764e03cf61e72531a7a6f33ac0428112160f5bb2802da819a2e
+include/paper_sss/obstacle_geometry.hpp SHA256=281b76c30426463e5d0815f40c86e07873c79aca9f9565fa2c94391544d7a51c
+src/obstacle_geometry.cpp SHA256=4ed45e268fb553f82e862b50809640929da17b6d876c5bcb36aafbf47e0a5815
+include/paper_sss/exact_decimal.hpp SHA256=74415ca979218c4937c33b34f00cde8b447eca512ef582204661c8f4341cc46d
+src/exact_decimal.cpp SHA256=e6b7dc0e366092bc1a0ee76106d828e74de92235aac7707d02ea6f3ae2efee56
+src/subdivision.cpp SHA256=c7a4465b3001823004189876074c8175850538d2b727f5f49b7f8c0b6c874f6d
+src/main.cpp SHA256=12187c8ee7737765c12737c6f489211ec6c5d438c56a26ca27bd78d0fe761780
+include/paper_sss/project_info.hpp SHA256=2f4690c81c5410bee1eef0c8445caa47bccf1abc40d69e4da177e9c8a09287fd
+src/project_info.cpp SHA256=c767043b07199acebfb97da9f2da02993e2bc08445fefc8e476d485c95cd9b1d
+CMakeLists.txt SHA256=901dc857fcf543cf82c7e91b69be77c0ff6c66460517010e46f9ea796ece974b
+tests/test_collision_geometry.cpp SHA256=337cb150b9823dba5a58d9529b269484b2e4b0a19aa2b6412c41e186466b153a
+tests/test_obstacle_geometry.cpp SHA256=f33c7c09ad3964a3735cdc2d736eeb598ff82b827b1c271571544065a568fea7
+tests/generate_distance_oracle.py SHA256=ce5f7610d548478ed8396b73b567fbdb08746e9209ba6f6aac65065a7170b0bf
+tests/test_distance_oracle.cpp SHA256=8163a3f94bf26ac85c7ba476afc32a8ad2f026091f8264b1ce46118a34818eb9
+tests/fixtures/distance_oracle.tsv SHA256=819dd3e3047987a0fc14872a994c98ad684b3291660b6075ef56141b53bf3c15
+tests/verify_reference_obstacles.py SHA256=512c3e260fb0e07b61794279b4ff9f339370c5349efeb4421f96b1054c01d8c6
+docs/模块5开工与公式复核.txt SHA256=69761cc355c8198a0b1b13534b5d064b53038cd23b2702ba29587a84820585f1
+docs/模块5参数式路线提案.txt SHA256=7626987b408af92973a0aa9ddd7b58f6eaa4464a9582a0ee4c06f06f5202b6ea
+docs/模块5基础实现与阶段验证.txt SHA256=f2eb4c92dc186f3f9e038b7c588332598df2fc0358ce7c059984b9c4f412a864
+
+最终一次完整回归补记：最后嵌入谓词修订后，46/46 CTest通过，总实测81.24秒；基础0.89秒、障碍语义0.12秒、独立距离oracle 2.38秒。该轮总耗时受运行环境影响，不与前轮作为严格性能对比。26/26原场景障碍检查及14/14、702次footprint独立复核均已结束且通过。所有本轮测试进程已结束。当前仅实现路线选择仍待回复，模块5维持IN_PROGRESS。
+
+模块5续写开工记录（2026-11-27）
+用户在上轮阶段交付后回复“继续”。不将这解读为批准另一套统一参数生产算法；按最初严格复现要求采用路线A：保留5.3四项拆分、Lemma5.3.2及D.3点/边/面归约，沿用用户已确认的Lemma5.3.1几何修正。原参数式提案保留作历史/独立测试工具，不纳入默认碰撞流程。
+本轮首先实现icc分离：球内/表面退化球、零半径退化线段；非退化分支依次检查顶点、球、traffic-cone侧面、锥体内部。点按轴平面两母线投影；边加入精确穿锥根和法向垂直边的极值母线，处理平行母线；面按D.3.3检查边界并归约轴线相交。所有traffic-cone内部查询均是已通过顶点与球分离前提下的条件查询，不冒充独立闭侧面距离。与孔口/底圆的边界由前述球和顶点查询覆盖。
+新增推导依据：令轴u=o-v，H=|u|²，K=H-R²>0。交通锥侧面的二次式Q(z)=K|z|²-(u·z)²=0，轴向范围0<u·z<K。底母线向量g满足g·u=K且|g|²=K。边方向e的非零距离内部极值还需(K e-u(u·e))·g=0；将该平面与锥二次式相交仅需解一元二次方程。零距离穿面不能由该非零距离极值条件代替，须额外求Q(a+t e)=0。相切=不分离。
+验证采用独立Fraction参数化凸包oracle，仅用于测试同一icc集合的距离阈值，绝不作为生产替换算法。实际结果待写入后续日志。
+
+模块5 Pyramid及软分类衔接说明：Pyramid仍采用D.1.3的三个平行切触线段的6顶点凸包，不用统一三球参数求解器替换。设a=mA、b=mB、w=b-a、n=a×b、h²=|n|²/|w|²、p=a-w(a·w)/|w|²、D=d²、T=rT²、tau=sqrt(DT)。A/B两线段中点为mT+a/b-(D+tau)p/h²，O线段中点为mT-tau*p/h²；若D>0，外根S=D(h²-D)/(h²|n|²)，A/B半线段向量为(1+tau/D)sqrt(S)*n，O为(tau/D)sqrt(S)*n。D=0时单独用sqrt(T/|n|²)*n，避免除D。h²<=D时不存在三球公共切面，中心Pyramid为空；共线中心也无中心Pyramid。对SO已在AB胶囊体内的情形直接按Remark5.3.4查询胶囊体。
+Pyramid是线性凸多面体，线性原语分离用精确分离轴：全部候选面法线、双方边叉积以及低维面/线的补充轴；投影区间严格分离才返回true，等号仍为接触。不是用AABB或GJK近似三球凸包。坐标至多属于Q(sqrt(DT),sqrt(S))，由两个嵌套二次域的精确符号比较实现，允许根之间有依赖关系。
+软分类保持论文从父特征集逐层筛选的操作，但明确把保留集视作祖先交集真实边界特征的保守上包围，不宣称不同层不同交点就是同一个交点。若实际祖先交集碰到边界特征，则同一真实点属于每一层原始凸包，该特征不可能在任何层被删除；因此保留集为空能证明交集不碰输入边界。交集非空且凸，包含当前T中心的机器人原点O；由该锚点精确内外得到FREE/STUCK。保留集非空返回MIXED（允许保守多报），异常/资源限制返回UNRESOLVED并保留全部输入候选，不冒充无路。纯父分类可以因真实配置集合包含关系而传给子盒。
+
+真实细分回归新增：T7连续4层、Cw后R0再R7连续3层，保留身份旋转角点；腿长1，平移中心(.9375,.9375,.9375)，障碍点(1.1875,1.1875,.9375)恰在该身份姿态填充三角形内部。生产原拆分查询及完整祖先筛选均应保留，最终MIXED。首个fixture误用了负平移中心，实际选的是T7正象限；核对真实节点区间后更正测试坐标，未改几何算法迎合测试。更正后未过滤版本通过，实测43.89秒，显示深层大分式代数开销需要处理。
+新增detail/algebraic_filter.hpp为精确符号过滤，不改碰撞算法：用32位向外舍入包住有理数、平方根、二次及双二次表达式；仅区间严格同号或精确退化为0时返回已证明符号，跨0则回原精确范数比较。32位是过滤精度，不是几何容差，不会把1e-80间隙归零。根区间缓存每线程最多64项，逐出只影响速度。小系数分别低于128/256字符成本阈值时直接走原精确式，避免过滤开销。这两个成本阈值不参与几何分类。过滤资源异常也回原精确路径，原路径仍无法完成时由软分类返回UNRESOLVED。测试超时180秒只是CTest进程保护，不是规划预算或几何判定规则。
+
+
+模块5原拆分实现交付记录
+模块5原拆分实现与验证（2026-11-27）
+
+一、实现路线和交付边界
+用户继续后，按最初“严格按论文实现”的要求采用路线A：保留论文Theorem5.3.3四项分离查询，以及Lemma5.3.2、附录D.3点/边/面边界归约。统一三球参数式只用于独立测试生成真值，没有接入生产算法。原提案已置顶标注该决定，不再以提案待确认作为停止理由。
+模块5现在提供原始approximate footprint的精确特征分离、从祖先筛选的软分类、精确齐次四元数的单姿态碰撞API。状态为PREDICATE_READY；模块6 SSS、模块7窗口、模块8大规模实验没有开始。未调用Python规划器、roadmap、A*或参考工程的碰撞实现。没有搜索heuristic，Input里的Qtype仍只是元数据。epsilon未被当成碰撞容差；它的规划停止用途仍留待模块6。
+这不是“完整论文认证规划器已完成”的声明。代数运算有明确资源限制，不能完成时返回UNRESOLVED或抛出供上层处理的错误，不给出假FREE/NO_PATH。
+
+二、保留的集合分解与生产调用顺序
+论文5.1把三球凸包分成SO、SA、SB、Cylinder、FrustumA、FrustumB、Pyramid。生产采用5.3.3的重组：
+(1) Sep(f,icc(mT,mA+mT,d)) > rT；
+(2) Sep(f,icc(mT,mB+mT,d)) > rT；
+(3) Sep(f,segment(mA+mT,mB+mT)) > d+rT；
+(4) Sep(f,Pyramid(B)) > 0。
+四项均严格分离才判该特征不接触原始footprint；等号始终为接触。没有运行通用CAD双循环，也没有用统一三球参数二次优化替换该顺序。
+若两旋转均值都是0，原体退化同心单球，直接查询半径sqrt(D)+sqrt(T)的球。若原点到旋转均值连线段的平方距离<=D（D=d²），SO被AB胶囊体包含，按Remark5.3.4只查询AB胶囊体；该条件按实际线段而非无限直线检查。
+FootprintCollisionQuery在构造时保存当前盒的几何、退化标志、两个icc参数，Pyramid在前三项通过后才生成并缓存。同一盒筛多个特征时复用这些数据；free函数separated_from_footprint为该类的单次包装。
+
+三、ice_cream_query.hpp/.cpp：Lemma5.3.2和D.3
+接口separated_from_ice_cream(feature,geometry,s²,trace)判定Sep(f,icc)>sqrt(s²)。首先重新按apex、ball_center、R²生成合法几何，避免外部手填kind或底面参数不一致造成错误。负阈值拒绝。球内/球面/重合顶点返回球查询；零半径的球外顶点返回线段查询。沿用获用户批准的切线公式修正，不重新开负根。
+非退化时按论文顺序：顶点分离、相切球分离、traffic-cone侧面条件查询、任意特征点是否落在锥内部。前两步失败立即返回不分离；它们也保证侧面的顶点和底圆边界已离特征超过阈值，因为底圆包含于相切球。
+局部traffic-cone查询是带上述前提的内部函数，不导出成无前提的独立开侧面距离。开侧面极值落在端点时，前述顶点/球已经负责，避免把“未取到内部驻点”误当无条件分离。
+不作浮点等距坐标变换。令u=o-v、H=|u|²、K=H-R²>0，侧面二次式为Q(z)=K|z|²-(u·z)²=0，轴向范围0<u·z<K。底母线g满足g·u=K且|g|²=K。所有系数先用有理数构造。
+点查询：把z分成alpha*u+w，w垂直u。w!=0时取两个底母线g=(K/H)u ± sqrt(r_base²/|w|²)*w；投影参数(z·g)/K必须严格在(0,1)，距离平方为|z|²-(z·g)²/K。w=0时单独用参数alpha及|z|²-alpha²K，避免退化平面/除0。结果用精确二次域与s²比较。
+边查询：先递归两个端点。零长度直接结束；再精确解Q(a+t*e)=0，检查t属于[0,1]及侧面轴向范围。这一步专门涵盖零距离穿锥，不能仅靠“锥法线垂直边”的非零距离驻点条件。
+非零距离边内部极值须满足(K*e-u*(u·e))·g=0；在这个过顶点平面内选择有理基，将Q限制为一元二次式，解出0/1/2条母线，保留射影无穷根。每条母线与特征支撑直线求公垂线对，再精确裁剪边参数[0,1]、母线参数(0,1)。母线与边平行时不除Gram行列式0，改查轴向投影区间是否重叠及恒定垂距；整个边落在锥面时查轴向区间。不是枚举有限角度采样。
+面查询：递归3条边；非退化三角面按D.3.3检查其与顶点到底圆中心轴线段是否相交。底圆和顶点距离前提已由球/顶点查询满足。退化共线面由边查询覆盖，不调用错误的面内部假设。
+trace记录point_generators、edge_crossing_roots、edge_stationary_generators、parallel_generator_cases、axis_point_cases、facet_axis_tests及终止分支；后续可用于分析边缘情况。
+
+四、pyramid_query.hpp/.cpp：D.1.3的六个端点
+令a、b为两旋转均值，w=b-a、n=a×b、h²=|n|²/|w|²、p=a-w(a·w)/|w|²、D=d²、T=rT²、tau=sqrt(DT)。mT为平移中心。
+A/B两平行切触线段的中点分别是mT+a/b-(D+tau)*p/h²；O线段中点是mT-tau*p/h²。D>0时令S=D*(h²-D)/(h²*|n|²)，A/B两半线段向量为(1+tau/D)*sqrt(S)*n，O为(tau/D)*sqrt(S)*n。各取正负端点共6个点，Pyramid是它们的凸包。公式由三个球的共同单位支撑法线n±满足n±·a=n±·b=-d推导，明确保留平移中心。
+D=0单独使用sqrt(T/|n|²)*n，三个中点为mT+a、mT+b、mT，不除D；T=0允许线段退化，D=T=0最终为填充三角形。中心共线、A=B或h²<=D时没有三球公共切面，中心Pyramid为空；前述其它分量继续查询，不能把整个footprint当空。
+坐标类型BiquadraticNumber=a0+b0*sqrt(S)，其中a0、b0为Q(sqrt(DT))元素。加减乘保持该形式，sign先比较两部分符号，必要时递归比较a0²-b0²*S；根之间有代数依赖时也能判精确0。不使用浮点特征值分解或近似顶点。
+Pyramid与闭点/边/面的分离属于论文所需的线性原语查询，本实现用精确凸分离轴：候选面法线、双方边叉积，低维时补面内边法向/直线正交轴。边取全部顶点对，包含真实边；额外候选轴只有在投影区间严格分离时才早退，不会误报相交。平面内的填充三角形不能只测平面法向，因此有专门补充轴。接触投影端点相等时不分离。这个步骤查询D.1.3的Pyramid，未用SAT或AABB近似替换曲面主体。
+
+五、soft_predicate.hpp/.cpp：特征维护和三种软分类
+SoftClassifier持有固定场景障碍几何、FootprintBuilder及按实际乘积节点ID的分类缓存。根输入为全部顶点/边/面特征，子盒仅从父保留集逐项用四查询筛选；已证明分离的特征移除，其他特征保留。所有输入特征仍有源mesh及索引，classification_report能输出保留来源用于研究。
+这里保留集明确是祖先交集真实边界特征的保守上包围，不把“在不同层分别有交点”误称为“在所有层的交集内有同一个交点”。若某真实边界点在当前reduced footprint中，它在每层原始footprint中，同一特征不可能被任一层删除；所以保留集为空确实能证明当前祖先交集没有输入边界。
+当前交集非空且凸，并包含T中心处的机器人原点O：该点属于当前某个真实姿态，也属于每个祖先真实footprint。无边界时，用ObstacleGeometry.locate(mT)的精确内外决定STUCK或FREE。保留集非空返回MIXED，允许保守多报。纯父状态可由真实配置集合包含关系传给子盒，减少无用查询。
+数值/资源异常返回UNRESOLVED，保留父输入候选的完整副本；不会因中途出错丢掉尚未检查的特征。若空特征集却锚点在输入表面，记录不变量失败并返回UNRESOLVED。非法网格在场景构造阶段报输入几何错误。
+新增exact_pose_collision：输入精确有限十进制齐次四元数、平移和正腿长，构造填充机器人三角形；原点在实体内/输入表面则碰撞，否则逐边界特征查三角形精确距离0，确定固定姿态相交或分离。该API不能接收legacy三角函数区间后擅自当精确姿态；一般角度的未决仍须由后续模块传播。资源异常抛给上层，不能显示成安全。
+
+六、数值过滤与性能边界
+新增detail/algebraic_filter.hpp只过滤符号：32位向外有理除法、已验证的平方根界、区间四则组合。区间严格同号即可返回可靠符号，精确退化为[0,0]可证明0；跨0或过滤资源异常则回原精确范数比较。没有把过滤精度当epsilon。
+根区间每线程缓存64项；缓存逐出只影响性能。小系数成本低时直接走精确式（128/256字符成本门槛），避免过滤开销。这些门槛不会改变盒数、细分层级、碰撞集合或规划分辨率。
+实际深层回归未过滤版本43.89秒，初版全量过滤42.96秒，未显示显著加速；不能把加入过滤宣称为解决了深层性能。小系数无门槛过滤一度增加浅层oracle耗时，已加入上述成本门槛。当前仍有大分式表达式构造、gcd和Pyramid代数开销，没有完成40万盒性能验证；下一搜索阶段必须实测缓存和过滤效果。
+
+七、接口、构建与状态变更
+src/main.cpp增加--classify-cell FILE [--cell T0,R2,R5,...]，复用模块3手动真实选盒，分类时自动处理祖先。输出method、state、feature_set_semantics、retained_sources、当前检查数、闭实体数与缓存数。UNRESOLVED返回退出码3；输入/命令错误仍为2，正常分类为0。
+示例：.\build\local-msvc\Debug\paper_sss.exe --classify-cell "..\6DOF_Robot-main\Input\E4r0.2.json" --cell T0,R0,R5,T3。该研究盒实测MIXED，当前检查47特征、保留15特征、祖先缓存5个；这不能说明E4r0.2有路或无路。
+--inspect-input、--inspect-footprint、--inspect-obstacles仍是各自的检查报告，不在这些命令中自动执行姿态或路径碰撞；其早期“未执行碰撞”字段应按检查结果范围理解。真实盒分类通过新命令输出cell_classification_available=true、planner_available=false。
+project_info.hpp/.cpp新增PREDICATE_READY；模块5使用该状态，模块6..8仍NOT_IMPLEMENTED。CMakeLists.txt加入ice_cream_query.cpp、pyramid_query.cpp、soft_predicate.cpp及相关测试；没有引入新的外部核心依赖。生产目标不运行生成真值的Python文件。
+
+八、验证证据、具体失败及修复
+1. test_ice_cream_query.cpp：针对顶点/球/锥内部、侧面接触、真实穿锥根、非零距离边驻点、阈值0.04两侧、三角面内部轴线归约、球内顶点退化。generate_icc_oracle.py独立用Fraction，在测试侧按icc的凸包参数式枚举面求二次极值，150组点/边/面、随机平移方向、R=0..3及阈值0/0.5/1全部精确对照。仅测试使用该算法。
+2. test_footprint_collision.cpp：Pyramid填补两icc和AB胶囊体之外的中央部分；D=0的填充三角形、平面外间隙与共面外部；T>0的三角柱面相切；真正双二次域的中央Pyramid；根之间依赖导致精确0；六个切触端点分别精确满足所属球面的半径平方。generate_footprint_collision_oracle.py同样仅在测试中用独立Fraction统一凸包真值，120组通用三球体与三类特征逐一对照，包含h²<D且投影在AB线段外的特别退化组。全部通过。
+3. test_soft_predicate.cpp：空场景FREE、大实体完全包住机器人footprint时STUCK、锚点在小实体内但footprint跨边界必须MIXED、足够远细分盒FREE、纯父传递、缓存不重复、父子保留集包含、零厚度点障碍。另检查填充机器人内部点碰撞、绕z半周后分离、机器人完全在实体内碰撞。腿长1e3000令半径平方超资源时必须UNRESOLVED且保留候选。
+4. test_collision_geometry.cpp补充1e-150的正负间隙：过滤区间无法分清时须回精确式，不能按32位过滤精度归0。
+5. test_deep_predicate.cpp：T7连续4次，Cw下R0再R7三次；身份旋转为该R盒角点。当前T中心(.9375,.9375,.9375)，障碍点(1.1875,1.1875,.9375)在真实身份姿态填充三角形内，直接原拆分查询不能分离，完整祖先筛选须为MIXED。初版测试误用负中心导致失败，按真实T7区间改正fixture，未改算法回避失败。未过滤版本通过但耗时43.89秒，促进了数值成本检查。该测试的180秒CTest上限只保护测试进程。
+6. test_soft_predicate及test_deep生成实际模板数据，避免只验证手工三球参数。单姿态三角形与盒整体近似体的结果分开测试，碰撞证据没有仅测机器人端点。
+7. verify_reference_classifications.py对原Input26个JSON各执行一次根盒分类，全部26/26完成、无UNRESOLVED、均为MIXED，源JSON SHA256不变。根盒覆盖整个工作域和旋转全集，MIXED是正常待细分状态；这个结果不是26条路径成功。明细logs/module5_reference_classifications.json。
+8. 新C++首次编译因同一auto声明混合Ratio与RationalPoint类型失败，拆开声明后成功。完整凸包测试生成器曾缺少exec环境__file__，修复生成器后才生成fixture；那次CTest“No tests found”不记通过。随后新测试都实际执行。
+9. 全量回归、构建和追加资源/姿态测试输出分别见logs/module5_final_build.txt、module5_final_ctest.txt、module5_pose_resource_ctest.txt、module5_filter_ctest.txt。最后一轮包括51项，具体最终耗时待运行结束补记；不以早期50项结果冒称已测新增51项。
+
+九、限制与后续模块
+本模块遵循四项拆分流程，并记录了切锥印刷式修正、无浮点坐标变换的等价方程、额外零距离/平行退化处理和Pyramid线性原语实现。测试通过不能替代全部论文证明的机械验证。几何数值有16384系数位、有限十进制指数等既有资源限额，超限明确未决。
+ObstacleGeometry的实体语义仍是“单mesh内奇偶填充、多闭mesh取并，开mesh/独立特征作为表面”，不会自动改变用户面朝向；自相交网格报输入错误。先前嵌入验证和输入限制沿用，不声称任意坏网格也有唯一实体语义。
+模块6尚未实现：没有SSS循环、搜索优先级、路径重建或实际NO_PATH结论。下一模块拟按论文SSS维护FREE邻接连通、处理起终点定位与未决、输出路径及区分预算耗尽；heuristic完整公式、参数、并列规则与重入队逻辑会在开工时写明。须用户确认该模块后开始。模块7原生窗口和路径播放也尚未实现。
+
+模块5最终实测补记（2026-11-27）
+最终MSVC Debug构建成功。包含所有最新生产代码、资源未决、单姿态、过滤回退及真实深层回归的51/51 CTest通过，总耗时107.47秒；icc独立oracle 3.12秒，四查询独立oracle 13.97秒，软分类0.34秒，真实深层45.90秒。logs/module5_final_build.txt和module5_final_ctest.txt为实际输出。
+26/26原样例根盒分类检查完成，无未决，全部MIXED，明细logs/module5_reference_classifications.json；没有运行任何寻路，不能解读为26个样例有路。深层开销仍高，32位向外舍入过滤未在本测试中显著降低总时间；主要精确表达式构造与有理约分仍待后续优化，不承诺40万盒运行速度。
+模块5当前PREDICATE_READY；模块6..8仍NOT_IMPLEMENTED。所有本轮测试进程已结束，不等待另一种算法路线确认；默认生产继续采用原四查询拆分。下一步只在用户确认模块6后实现SSS、FREE邻接连通、起终点定位、路径提取和heuristic；不会把本轮研究盒分类记成路径搜索结果。
+
+模块5原拆分交付源文件SHA256：
+include/paper_sss/ice_cream_query.hpp SHA256=3bee4593172458a1e4c57fa00518b69e3708abbddbc5c920f8af171a26007b6b
+src/ice_cream_query.cpp SHA256=d648c17f9768bf2a24f0e7efdc1d666c0e207ca013e360499d13fac85e19f379
+include/paper_sss/pyramid_query.hpp SHA256=1648278f8f4ead8958ee5afa447bf4f8a17101591280d509456c186e8deb39bf
+src/pyramid_query.cpp SHA256=5b525518097b85d93e33820833d5202e715277356547a90de235d36c79170fb5
+include/paper_sss/soft_predicate.hpp SHA256=694dd212f6dd667b5828d34a9b656844694825a3c7a0c4eca8848f377cb0f1b8
+src/soft_predicate.cpp SHA256=ea60edd6e2b9ab85f030277ac8aa7979ac5eb3873e4b93d268043c617fff793d
+include/paper_sss/detail/algebraic_filter.hpp SHA256=9e87b47b1cf02140aa9c01334e7494d8dc8de27c764e6df7ed26ff86e97bc238
+src/collision_geometry.cpp SHA256=b43256f06ecd3c9cd428058f7042a471db98005952db10da5e337ff30a061709
+src/main.cpp SHA256=929f37da1920751ba950f537aa16acb52411f0b622ad2af7e636b1768b6ed578
+include/paper_sss/project_info.hpp SHA256=70f05a349052ed802881c9e57665c84a1e3f520528a8f3b0ba95a2fe50b88e98
+src/project_info.cpp SHA256=03e149f9586ac4d7f40c6a1fd9f3e84f5907adb20df63c0f8d09c68b1b77f4a8
+CMakeLists.txt SHA256=fb466e75ee4524f7a7b65832df182e0c6feeed8f225baa71183894f3c071e8ac
+tests/test_collision_geometry.cpp SHA256=95b5f745eead7c145117b39e7280cca5fc4f06c56f65e6591e94c223bf1e3a42
+tests/test_ice_cream_query.cpp SHA256=6b9ab8cf16df648e21894db09149a035fda90955099bdf057201f02fb3dd94b0
+tests/generate_icc_oracle.py SHA256=d0bf557431cdc382bbd6ba95ef99bee046aa0bb891dddccfaff6a5d2f11b5317
+tests/fixtures/icc_oracle.tsv SHA256=68198fe217e9c0b9a3d61c9e170dd9b63ce569f2c2ff739ebe486d33bc2251c2
+tests/test_footprint_collision.cpp SHA256=f71ee0bffbc1682c787b51851c416b9df4441d77e7396eb90c58afc09e805ac5
+tests/generate_footprint_collision_oracle.py SHA256=ffb29d9a6cd9adc4288952f151db0a78acb002f7416f942bacce175f5d3fe029
+tests/fixtures/footprint_collision_oracle.tsv SHA256=3eaad16ffaea15b00eb11b661844ebca1157e0c90e7a0975a965cac3f24546aa
+tests/test_soft_predicate.cpp SHA256=8a0d67fa264a10f7957f16316f559e7738f9cc33d995f9a3cd491128f8d9a070
+tests/test_deep_predicate.cpp SHA256=b1528673781801bb576b172bd7dcbcf29506e78609f431af3081cf8faa077c61
+tests/verify_reference_classifications.py SHA256=a279dca28d5fd3c6ec5457ad340f4eabbb3129971d5259cd83d5b2601972cae1
+docs/模块5原拆分续写契约.txt SHA256=be09bd08ebcf94f7e06c8840adc2b5667e9df5b1fdc6be7f5a300801229d78fc
+docs/模块5原拆分实现与验证.txt SHA256=2bd19a27e7cdf61daac832b0b77f57a5c3172287f14d1f7a38a7a09ac1277bcc
+
+用户最新授权：一次性完成所有剩余工作，替代逐模块等待确认的限制。本轮连续推进模块6、7、8及必要性能修复。先将精确整数的逐十进制字符运算改为自写10^9进位无符号整数乘除和Euclid gcd；使用uint64累加，理论单步<10^18+2*10^9，不溢出64位。数值类型、精确集合、资源限额、向外舍入与相切规则保持。选择Release运行交互应用。没有使用浮点取代精确后端，也没有引入MSYS GMP DLL依赖。实际验证另记。
+
+模块6实现契约与启发式：按论文1.4先细分起点盒、终点盒到FREE，再从MIXED优先队列细分，TR侧选择仍为正文67页的1/4规则。只FREE叶进入邻接图和Union-Find，利用现有principal/AllNeighbor连接；连通后BFS提取通道，经过盒中心及精确公共facet中心生成canonical path，跨图册接缝显式保存同一旋转的两个代表，不在q与-q之间线性穿零。
+heuristic名称frontier_goal_chord_fair32：排序元组(frontierRank,h,insertionId)，frontierRank=0表示入队/提升时有起点FREE连通分量邻居，否则1；h=||T中心-goalT||²/worldSide² +0.25*(1-|单位q中心·单位qGoal|)。该double只影响队列顺序，不参与碰撞、epsilon、小盒或认证。每32次取下一项改从FIFO取最老仍有效候选，防止偏置导致饥饿；过时堆票据跳过，已细分节点不重入。两端初始化不使用heuristic绕过论文流程。端点分辨率不足、队列用尽、节点预算、时间预算、取消、数值未决分开状态。预算计总SE3实际节点（含内部和根），不冒充Expand次数。
+端点legacy的45度整数倍通过齐次半角tan和Q(sqrt2)精确运算（例如tan22.5=sqrt2-1）；其它角度用可靠区间，只有已认证图册和整个坐标包围都落在盒中才定位；无法唯一包在子盒时返回NUMERIC_UNRESOLVED，不任选浮点一侧。内部canonical点为精确十进制；端点路径引用原始姿态和认证包围，附带预览值只供绘图。播放在局部图册沿canonical坐标线性变化，不能随意用最短SLERP越出FREE盒；仅R全集FREE盒可选任意连续旋转插值。
+
+模块6优先级纠正：最初frontier_goal_chord_fair32在中央小立方体绕行回归中15秒预算耗尽；原先只看goal距离会优先细分靠近障碍的深层Mixed，而不是打开同一连通前沿的较粗邻居。改为frontier_depth2_goal_chord_fair32：h=8*floor((Tlevel+Rlevel+(R非总根?1:0))/2)+||mT-goalT||²/worldSide²+0.25*(1-|q·qGoal|)。前沿rank仍优先，每两层为一带，在同一带内朝目标偏置；世界域内距离项<=3.25，因而层带项可确切防止任意深追逐。FIFO每32次仍保留。该改变只是heuristic，碰撞/epsilon/邻接/停止规则不变。R全集内的路径播放改为有限齐次q直接插值（必要时翻号），不先舍入单位化，减少无谓大分式且保持连续非零；受限图册内继续沿h坐标插值。
+
+
+2026-11-27：模块6、7、8连续交付记录
+工程：D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1
+授权：用户“一次性做完剩下工作”替代此前逐模块等待确认的要求。本次没有修改旧工程或调用旧Python寻路器。
+
+一、模块6：SSS流程与路径证书
+1. 新增include/paper_sss/planner.hpp、src/planner.cpp。
+   SSSPlanner持有同一ProductTree、SoftClassifier、MIXED优先堆、FIFO、FREE邻接图和Union-Find。
+   run先定位起点；若盒为MIXED且不小于epsilon，按TR规则细分直到FREE；终点执行相同过程。STUCK起终点单列ENDPOINT_BLOCKED。
+   随后取MIXED队列，只细分仍为叶且w(B)>=epsilon的盒。w(B)=min(T边宽,R边宽)，对应正文1.4的最小边宽定义。small条件严格为w(B)<epsilon，等号仍可细分。
+   expand使用模块3的tr_rule：T宽>1/4先T；否则R宽>1/4先R；否则选择宽者，精确等宽先T。旋转全集根第一次产生四图册，其余侧拆分产生8孩子。
+   每个孩子调用模块5的classify，不用姿态采样代替盒分类。只有FREE叶进入图。all_neighbors给出的FREE邻居连边并Union-Find合并；MIXED邻居获得队列优先级提升。
+   不细分FREE/STUCK盒。只有起终点FREE盒连通才提取通道。BFS在已经认证的FREE图中取通道，不是在障碍物外先找roadmap候选路径。
+2. heuristic精确定义：frontier_depth2_goal_chord_fair32。
+   堆排序键为(frontierRank, h, insertionAge)，数值越小越先。
+   frontierRank=0：在入队/提升时，有邻居是起点FREE连通分量；其余为1。它不是额外碰撞结论。
+   h=8*floor((Tlevel+Rlevel+I(R不是全集根))/2)
+     +sum_k((Tcenter[k]-goalT[k])/worldSide)^2
+     +0.25*(1-|unit(qcenter) dot unit(qgoal)|)。
+   图册根level=0，额外I项计四图册第一层。worldSide为初始平移立方体边宽。四元数项使用旋转等价的绝对内积。
+   h只用double决定取队列顺序；TR、盒包含、碰撞、small、图册接缝和证书仍用精确数值。
+   新FREE盒会提升其MIXED邻居；旧堆项用ticket识别跳过，不会重复展开。并列用入队序号，过程不使用随机数。
+   每第32次pop从FIFO取最老的仍有效候选；其余从堆取。FIFO和过期条目都不会把已细分或已失效的盒再展开。
+   实际修正记录：第一版h只有目标平移距离和旋转项，中央立方体绕行测试15秒耗尽。它容易追逐障碍附近深层MIXED。改成上述每两层一个深度带后，该非平凡绕障测试通过；最早单测约1.64秒，最终耗时以logs/module8_ctest.txt为准。未改碰撞规则来促成PATH。
+3. canonical path：通道首尾保留原输入端点，中间经过每个FREE盒的中心和公共facet的精确中点。
+   同图册公共facet取精确区间交的中点。跨图册使用模块3的符号变换q'=-s*q；在两个图册各保存一个同一物理姿态的代表，接缝段不改变平移或旋转。
+   validate_path检查每个普通段的两端落入同一FREE盒，端点用原姿态的认证区间检查；接缝检查两侧FREE状态、平移相同和全部q_i*q'_j=q_j*q'_i。
+   因局部图册中的盒为凸盒，图册线性段留在FREE盒中。没有使用会越出受限旋转盒的任意SLERP。
+   sample_path在受限图册内按齐次坐标线性插值；旋转全集FREE时可先按精确内积决定翻号，避免q与-q线性穿零。绘图单位化只发生在显示层。
+4. 新增configuration.hpp/.cpp。
+   legacy三角度仍按参考输入的phi/theta/xi定义，以Rx(theta)*Rz(phi)*Rx(xi)组合；没有将旧Aphi/Atheta/Btheta误解为普通XYZ欧拉角。
+   45度整数倍用tan半角齐次值和Q(sqrt(2))精确Hamilton乘积：tan22.5=sqrt(2)-1，tan67.5=sqrt(2)+1，180度直接使用零实部齐次轴四元数。90度图册并列可精确识别。
+   其它角度继续使用模块3的可靠三角区间；只有已认证图册且整个坐标包围被当前叶盒包含才定位。无法认证时返回NUMERIC_UNRESOLVED，不以浮点正负选择一侧。
+   端点数学路径引用原输入姿态；报告内的endpoint preview仅供显示，不将有限小数伪装成一般三角函数的精确值。
+5. 状态：PATH、NO_PATH_AT_RESOLUTION、ENDPOINT_BLOCKED、BOX_BUDGET_EXHAUSTED、TIME_BUDGET_EXHAUSTED、CANCELLED、NUMERIC_UNRESOLVED、INPUT_ERROR、INTERNAL_ERROR分开。
+   节点预算计算总物化SE3节点，含根和内部节点；不是队列长度，也不是只数叶或展开次数。新增孩子前检查预算。
+   NO_PATH_AT_RESOLUTION指在此epsilon下未得到FREE通道或端点仍为small MIXED，不是无限精度几何无路证明。
+   时间预算覆盖run内计算；输入读取/网格合法性检查和输出不算在run秒数中。复现实验另外保存完整进程wall time。
+6. main.cpp新增--plan和--scene别名，支持--epsilon、--max-boxes、--max-seconds、--output。
+   plan_report保存有效预算、精确epsilon和腿长、原端点编码、原输入参数追踪和源文件FNV指纹、编译器/构建类型、heuristic公式、状态、节点数、通道、精确waypoints、段证书及通道每个FREE盒的精确T/R范围。
+   --inspect-input等旧检查命令仍不是执行寻路，历史planner_available=false字段保持其“该检查未执行规划”的语义；新增operation/build_supports_SSS说明，--status为当前构建的能力来源。
+
+二、精确数值性能与取消控制
+1. 新增detail/big_unsigned.hpp，ExactDecimal内部正整数由逐字符十进制运算改为10^9进位uint32块。
+   乘法逐块累加，使用uint64容纳单次小于10^18+2*10^9的值；除法先规格化最高位、逐位估商并精确回退；gcd为精确Euclid算法。没有使用浮点估值做最终谓词。
+   16384位系数和指数范围等原有资源限额不变；Ratio仍进行精确约分，保留向外舍入和相切处理。
+   独立Python整数生成240组乘、除、余数、gcd预期值，包含0、9/18/19位边界、整除、a<b和最长1000位输入；C++测试逐项比对，预期数据在tests/fixtures/big_unsigned_oracle.tsv。
+   深层真实生成盒测试在Release曾单独约1.25秒；旧Debug约46秒。此对比同时改变构建优化和整数实现，不能据此声称单项算法加速倍数。最终整套运行时间以CTest日志为准。
+2. 新增detail/computation_control.hpp。
+   ScopedComputationControl用线程局部回调实现取消/计时检查；ComputationInterrupted直接继承std::exception，避免被数值runtime_error的UNRESOLVED处理吞掉。
+   gcd、分类和展开有检查点；网格嵌入检查每256对三角形增加取消检查，射线退化重试增加检查。
+3. SoftClassifier/SSSPlanner允许共享只读ObstacleGeometry。导入时验证一次网格，单姿态查询、研究盒判定和寻路共享该对象，避免每次滑块移动重做整个网格检查。
+   soft_predicate.cpp新增碰撞来源字段，机器人原点在边界时继续查相交面，以便高亮真正接触的三角面；原点在实体内仍立即判碰撞，不虚构某个接触面。
+   模块5的四查询、D.3归约、相切规则、闭网格奇偶填充、开网格零厚度和祖先特征保守超集语义保持。没有以AABB或长方体取代任意三角网格碰撞。
+
+三、模块7：C++原生交互界面
+1. 新增src/native_viewer.cpp、src/native_gl.hpp，CMake新增paper_sss_viewer WIN32目标。
+   使用系统Win32/CommonControls/OpenGL/GLU，复用同一C++库、Eigen和模块5碰撞；不依赖Python服务、浏览器或尚未完整提供的libigl源码。
+   保留原可选libigl依赖验证开关供比较；本次界面不需要开启它，也未联网下载替换旧依赖。
+2. 左R3视窗占约62%，右侧四个独立视窗是SO3_hat四个立方体C0..C3，分别固定w/x/y/z=-1，另外三坐标在[-1,1]。
+   点击左侧显示盒，按保存的八分路径重建精确T范围；右侧与该T范围关联。鼠标拾取不把GPU浮点位置反馈为认证几何。
+   研究模式初始T均匀到3层、R图册内到2层；可单独细分所选T或R，选择区间，判定T×全部旋转或T×所选旋转盒。
+   规划模式右侧使用viewer_model.cpp的rotation_slice：先筛出与选中T区域有正体积交集的物化SE3叶，再按这些叶的实际R细分取共同旋转切分，粗于显示深度时停止。不会把其它T区域独有的旋转细分当作所选T的实际结果。
+   SO3聚合颜色只有覆盖项全部FREE才绿、全部STUCK才红；混合状态保留MIXED/未决/未判定。左侧规划R3投影的绿色仅表示存在FREE分支，不能推断全部旋转FREE。
+   手动追加旋转细分切换回研究模式，不修改规划器树或已认证路径。
+3. 三个滑块控制所选R盒三个自由齐次坐标，精确值lo+(hi-lo)*整数位置/1000。固定分量始终为-1。
+   标签显示坐标名、精确上下限和当前值。范围可切换“所选盒”或“整个图册”；深层小盒内旋转幅度小是区间本身缩小，切换整个图册可研究大范围碰撞/不碰撞。
+   左侧机器人以选中T盒中心为平移，使用当前齐次四元数真实绘制三角机器人；起点绿色、终点粉色半透明机器人独立显示；当前机器人默认显示。
+   旋转变化250ms后在独立线程精确检查当前姿态：蓝色待判定，绿色确认无碰撞，红色碰撞/接触。整个T×R盒分类与中心单姿态状态分开。
+4. 输入与参数修复：打开/拖入JSON/OFF/CUBE直接加载新Scene；旧mesh、路径、快照先清除，导入事件带版本号，旧异步结果不可覆盖新场景。
+   标题、当前完整路径、三角面数量、epsilon及起终点编辑框同时更新。实机从E4r0.2导入E1e0.2后，面数由48变为24，epsilon=0.2和新起终点同步更新。
+   开始SSS时read_form一次性解析当前编辑框并验证，生成不可变参数快照；没有使用打开时缓存的旧epsilon。GUI参数追踪追加editor来源。
+   改动epsilon、预算、腿长或起终点编辑框会使旧路径失效；避免用旧机器人的路径播放新腿长模型。保存场景也更新起终点显示缓存。
+   加载失败保留明确错误，取消/数值未决不冒充碰撞或无路。OFF仅含几何时显式生成预览工作域、腿长、起终点并提示先编辑。
+5. 新增viewer_model.hpp/.cpp：精确场景导出和视图快照。
+   scene_document把精确数值直接写为JSON数值词法串，不先转double；保留legacy angles_deg或q的区别。mesh完整顶点及三角面写入内嵌JSON；命名corner/edge/face也保留。
+   scene_input.cpp支持angles_deg和features；拒绝同一姿态同时写q和angles_deg。任意OFF三角网格按真实三角面绘制，命名点/边/面亦可显示，不要求障碍物是长方体。
+6. 显示数量与深度：显示上限默认200000，可编辑；显示深度滑块0..64。上限与规划节点预算是两项不同参数。
+   状态栏区分数据实际最大深度、当前显示深度、符合截面数量、按上限截取数量、实际绘制和像素省略数量。
+   显示深度只决定如何截取已有数据，不凭空创建深层盒。需要更多数据时用研究细分或继续规划。
+   批量glDrawArrays画线盒；缓存顶点/颜色，只有盒、相机、筛选或切片改变时重建。机器人播放和滑块变姿不再每帧重建所有盒。
+   视锥剔除和约1.1像素阈值省略不可见微盒；拖动中最多20000盒代理，松开后恢复正常显示。Z切片、状态过滤、定位所选盒用于研究窄区域。
+   拾取从原O(可见盒×所有盒)改成可见ID哈希集+单遍射线盒相交。
+   图形坐标使用double和局部浮点顶点，极深细分在普通全局视角仍受显示精度/像素限制；认证盒的精确坐标不受显示舍入影响。64层是当前研究拾取路径的显示支持界限，不声称普通屏幕能分辨每一层。
+7. 鼠标：左拖yaw+=0.4*dx，向左拖dx<0对应绕z顺时针；右拖平移，滚轮缩放。右边四图册共用相机，便于比较；定位所选盒同时放大选中的T和R区域。
+8. 播放沿sample_path经过认证盒及接缝。机器人位置/旋转每33ms更新，默认可见。播放结束/暂停后增加姿态版本并重新精确检查，旧姿态结果不能覆盖新位置。
+   默认速度一倍约20秒走完整通道段序列，倍速0.05..20；这是按段均匀时间，不声称物理匀速。无PATH时按钮明确提示，不播放空路径。
+   后台寻路/加载/研究分类与渲染解耦，可取消；每次运行写runtime_logs/viewer_时间.txt，记录文件、实际epsilon/预算、方法名、状态、研究细分和姿态判定。
+
+四、模块8：具体测试与实验
+1. test_planner.cpp新增planner_SSS_certificates：空环境根盒PATH、播放位置变化、90度图册并列、45度代数姿态、完全阻塞端点、中央立方体真实绕行、21个精确单姿态路径采样、盒预算/epsilon/取消状态分离。
+   另对四图册各细分一层的所有facet邻居检验shared_facet_portal：双方坐标范围、图册存在性及跨接缝投影等价，不仅测同一图册的平移路径。
+2. test_viewer_model.cpp：240组独立大整数预期值；高精度epsilon、legacy角度、四面体、命名点边面的保存再读入；原字节保留；20层T研究树的显示截取与限额；通过子路径重建精确选区；空规划的四图册真实旋转截面。
+3. native_viewer_end_to_end实际创建Win32窗口和OpenGL上下文，编辑epsilon=0.0625后调用实际SSS，T/R研究深度均到9，要求认证PATH、播放采样位置不同、机器人绘制次数>0及至少100个亮像素。输出logs/native_viewer_smoke.json。
+   本机OpenGL报告4.6.0，驱动32.0.101.7084。不是仅检查HTML文本或空窗口。
+4. 实际失败及修正：
+   首轮隐藏窗口不收WM_PAINT，原生测试45秒超时。self-test改为计时器直接调用draw，不依赖隐藏窗口重绘通知。
+   epsilon格式规范化为625e-4，字符串与0.0625比较错误；改成ExactDecimal数值比较。
+   Windows文本模式输出自动CRLF使“原字节与LF串”测试失败；测试导出改为binary，与实际保存场景一致。
+   首次编译发现碰撞结果未提供面来源，增加source并由精确相交分支填写。没有为了高亮随便把所有障碍面染红。
+   右侧最初仅有独立研究模板，后补上实际规划R截面，避免将研究数据冒充规划树。最终回归覆盖该接口。
+5. 最终构建及全部CTest输出：logs/module8_build.txt、logs/module8_ctest.txt。当前共54项；验收结论以最终文件为准。
+6. 原始26个场景均实际经C++执行2秒预算，汇总logs/module8_reference_plans.json，逐例报告logs/module8_reference_plans/。26项均TIME_BUDGET_EXHAUSTED；这批实验验证了读取、分类/搜索及停止状态，不是26项成功寻路，也不是论文性能复现。
+   E4r0.2额外12秒：173节点、22次展开；60秒：4341节点。均超时，没有得到PATH或分辨率无路结论。
+   E1e0.2额外90秒：10077节点，仍超时。不能说400000盒已经穷尽，也不能由该结果断言场景无路；严格精确分解在原场景仍有明显计算成本。
+   原E4r0.2输入ExpandLimit实际为40000，E1e0.2为100000000。界面会读原值，不能把旧讨论中的400000当成这两个文件当前值。
+7. tests/run_reproducibility.py为可交付复现实验入口。它只调用C++可执行文件，不在Python寻路。保存每次完整命令、原始输入/所有被引用源文件SHA256、结果、实际run与wall时间、可执行文件和全部C++源文件指纹。
+   --only-demos运行data/demo_empty.json和demo_detour.json，必须得到有效证书PATH，否则标记回归失败；可选择--seconds-per-case和--long-e4进行原26输入的限时复核。
+8. 范围与限制：当前为论文SSS、TR、四查询精确后端的研究实现，带明确资源上限和保守未决；不宣称所有输入在有限机器资源下必然出路，不以短时测试代替分辨率正确性证明，也没有完成与论文全部实验的同硬件性能复现。
+
+五、启动与交付
+双击工程根目录“启动可视化.cmd”；也可直接运行build/local-msvc/Release/paper_sss_viewer.exe。
+构建：cmake --preset local-msvc；cmake --build --preset local-msvc-release；ctest --preset local-msvc-release。
+注意local-msvc-release是build/test预设，configure预设名为local-msvc。一次误用configure预设已纠正。
+操作步骤见docs/可视化使用说明.txt。历史模块1..5日志保留，当前状态以README.txt顶部和--status为准。
+
+
+最终Release完整回归：54/54，25.23秒；构建成功。两个人工场景由交付的复现实验脚本调用C++得到2/2认证PATH。此处记录是当前交付状态，旧阶段“模块6..8未实现”不再适用。
+
+补充最终当前可执行文件复现实验：tests/run_reproducibility.py --seconds-per-case 2 --output-dir logs/reproducibility_reference；共28项，两个人工例子PATH证书有效，原26例TIME_BUDGET_EXHAUSTED。summary.json保存每项命令/数值预算/源SHA256，manifest.json保存当前可执行文件和源码SHA256。
+最终本次修改文件校验清单：
+CMakeLists.txt bytes=9215 SHA256=6dd6a8f0d941755bdcea2dc642600ba71d003eb02333aee0c56bf4caff638651
+CMakeUserPresets.json bytes=937 SHA256=ff930b8d2bf771995b2efc30eba94c479fc0d2ff501558e89dddf4fff8df9018
+src/exact_decimal.cpp bytes=7229 SHA256=f34e2850c6ceec701276294492a8389fbdec9989ad420b540cd0f4c33bbe707e
+include/paper_sss/detail/big_unsigned.hpp bytes=3428 SHA256=cbaf0dce6ebc69558d858323c41b23194eed90dc840189faa469892166bcb6e0
+include/paper_sss/detail/computation_control.hpp bytes=710 SHA256=476e3438246749a5b6a8c58512abfe49a64a2be6215147f0f6b009aef147b133
+include/paper_sss/configuration.hpp bytes=650 SHA256=50aae79c816384318002fdb7f32f2fb6aec1dad737820ff9f5c61e7cb1bb6144
+src/configuration.cpp bytes=5320 SHA256=1ee4aec943d3191c8f5623e3b19f0452d4af547fcf73c58a31078cf1103640ca
+include/paper_sss/planner.hpp bytes=3347 SHA256=4488c644d7f70fbe3f64437a2beb6485538a1620ea1cb076a572b8f50d9fefa8
+src/planner.cpp bytes=19432 SHA256=e800d61366e61dc7fc4ee44df01614bca12efc0d89f745fcb751e4c4229540bc
+include/paper_sss/viewer_model.hpp bytes=951 SHA256=01218272fdbd6a32eeee267e99f6cb5818672071a8c22a760c3629ffe8236dc9
+src/viewer_model.cpp bytes=9038 SHA256=e53e34ff587df5a9e1ea7957c07f42057611cf95fe3439052c18716fdcf4f9da
+src/native_gl.hpp bytes=12307 SHA256=0a69fab105541c21c35369e4cdf8e84f0ca9fa866e6e567812a5fc87367fd9a0
+src/native_viewer.cpp bytes=42843 SHA256=5cc1ed8ed48d931f799c7444db5a7fab7473ffa9059dceaeaab5446ffb9ab6c1
+src/main.cpp bytes=6788 SHA256=71ba37b5741f16e980b5f11a8eb6e83f1bab6e21e22c6b00dedb819fd128c0ca
+src/project_info.cpp bytes=2553 SHA256=af01ca201139cd6b002723d56244e590143b5c54b8c6f5403b2c920b69a93e63
+include/paper_sss/project_info.hpp bytes=497 SHA256=ad0ac005e4654a7accfdb27f3e66081f99ffc6d0b3231ecb6a6ac26a0d1d559c
+src/scene_input.cpp bytes=15108 SHA256=1b9535af9123f0704bb1be2de4fa9244973e358889132399b3c11af9d6399dfc
+src/soft_predicate.cpp bytes=4323 SHA256=2237bd5cbf18328a3bc86fa494ccc65703cb6b757c76449a53bdae0818a2b106
+include/paper_sss/soft_predicate.hpp bytes=1432 SHA256=48dd4b94bac96299463cbadc2830b4fcc5806015e939b688f7507f80658561de
+src/obstacle_geometry.cpp bytes=10177 SHA256=82f70fdbb5f5a811c1cac1039070258dc5ee9ab932ab5eea9ee7dd99f0a2a901
+tests/test_planner.cpp bytes=4276 SHA256=bb7434b1f5e71476fd4529319dd8b818aacb7639c1281cff635fac5139c1e1d5
+tests/test_viewer_model.cpp bytes=3291 SHA256=3d5cb687a4f323f71643a07b82d63489e7823a625c418fa078570a62dc86e352
+tests/fixtures/big_unsigned_oracle.tsv bytes=185129 SHA256=65d7da6dd7f74d8db5b350862e6956c5f87293036e0fdfda03058af4c1640d7c
+tests/run_reproducibility.py bytes=3534 SHA256=f9fd8dbc84d2c64b086ce344010e65ee15cf99618659cc40b8494afc6c873619
+docs/模块6至8实现与验收.txt bytes=16818 SHA256=b3c56b50da4c50e1ade8aa10b25d538017016b4f2f1b6399f34def49d000d924
+docs/可视化使用说明.txt bytes=6486 SHA256=546a955e31122b41586635262bd84d42f7b889f0625493128ea99dfa8cee3e1a
+data/demo_empty.json bytes=484 SHA256=9cdb9c887cbab998d196375169bac9271a84f605efff486e200a6274c7ac8b44
+data/demo_detour.json bytes=1929 SHA256=e1ff57dcd399d5d2a00e4c0e0cc0eb91f0eec67f98284c231bf8757e8847d656
+启动可视化.cmd bytes=182 SHA256=a92f4f27dbabf281d2fe314436e138312034cd9416076d8cfb06d2fc01ca33f9
+
+最终实机UI验收补记：实际窗口导入data/demo_detour.json，开始SSS读取epsilon=0.125、预算10000，41节点/5次展开得到PATH，运行日志1.142539秒，certificate=1。点击播放后，状态栏位置从(-0.75,-0.75,-0.75)变为约(-0.134272,-0.25,-0.75)，蓝色机器人沿绕障折线移动。新场景、规划模式四SO3视窗和底部显示上限/深度/透明度标签均在实际窗口检查。实际从E4r0.2切换E1e0.2的24面替换及鼠标左拖、SO3坐标从-0.375到-0.3均已验证。
+最后修正：规划完成采用实际R模板后调用changed_pose，重建相应滑块坐标标签并递增姿态版本，防止因上一次requested_pose版本相同而长期显示待判定，也避免旧研究旋转范围标签留在新的规划图册上。该行不改变SSS、碰撞或启发式；完整测试再次执行，最终以module8_ctest.txt为准。
+
+最终整套回归再次通过：54/54，27.07秒。最后图形来源命名修正：native_gl.hpp命名face的高亮标识改为face:名称，与ObstacleGeometry来源一致；该显示修正仅重新构建viewer并重跑native_viewer_end_to_end，结果见logs/module8_viewer_final_build.txt和module8_viewer_final_ctest.txt，不重做未受影响的寻路实验。
+最终source manifest已刷新；本次最后两个图形文件SHA256：
+src/native_gl.hpp a4a4ded91df9b7b87ae121573dd8147723849c078e4542d49f3f31ed94e78f98
+src/native_viewer.cpp 4939f8afeb89f5c901c51b70fedc88fcf704f3a57c060af6a8d2dee86ca2e8ba
+build/local-msvc/Release/paper_sss.exe SHA256=558dc9b101c078a075ec4a7ae2ddc79e5a84d9bed49d606739981f02d2f9c802
+build/local-msvc/Release/paper_sss_viewer.exe SHA256=88b55ce34e866388e7074e4b98a7262539d844e1cd49b413de67649167c41173
+
+
+百万级盒子适配记录 — 2026-11-27
+工程：D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1
+本次授权与约束：用户提醒实际分割可能为百万量级；按真实规模修改存储、显示及更新流程，继续写本机详细日志。本次未改论文TR、epsilon判据、四查询碰撞公式或几何相切规则。
+
+1. 本机实际压力测试与范围
+新增tests/benchmark_million.cpp和CTest scalability_million_structure_and_GPU。
+生成SE3乘积树：T均匀细分3层，共512个平移叶；每个平移叶分为4个旋转图册，每个图册内再细分3层。
+因此真实物化SE3节点1,198,665个，叶盒1,048,576个；T模板585个、R模板2341个。不是把一个盒的计数标签改成一百万。
+另外生成100×100×100=1,000,000个独立三维显示盒，全部放入实际OpenGL实例缓冲，要求实际绘制数量为1,000,000、glGetError无错误、图像亮像素>100。
+相机距离6，视口1600×1000；所有百万显示盒通过本次视锥和像素检查，未用省略绝大多数盒子的结果冒充全量绘制。
+绘图计时前后调用glFinish；缓存帧取3次平均，不包括屏幕垂直同步。实际可见窗口、其它显卡/分辨率/驱动或同时计算会有不同耗时。
+最终实测原始数值在logs/million_benchmark.json。最终完整Release回归55/55通过，12.77秒，见logs/million_ctest.txt。
+本次最终一轮代表数值：
+  乘积树构建：0.1269022秒；结构阶段进程私有内存156,880,896字节。
+  局部T查询：0.0015091秒，返回2048个相关旋转叶；实际SO3截面生成0.0030923秒。
+  128次邻居查询：0.0203671秒，返回1440项；每项另检查确实为facet邻居。
+  仅生成16个T显示盒的快照：1000次平均0.0000086685秒，截取数量和总符合数量分开计算。
+  分类缓存：对1,048,576个叶调用SoftClassifier::classify，连同祖先缓存1,198,665项；用空环境FREE祖先继承，耗时0.0627782秒，分页缓存自身115,132,568字节，分类后私有内存282,255,360字节。
+  旋转footprint LRU：1025个不同R节点及一次被驱逐节点重算，1.9782694秒；缓存保持1024项，重算半径和中心与驱逐前精确相等。
+  全百万显示盒：首次上传加绘制0.150019秒；随后缓存帧平均0.057118秒，约17.5帧/秒。
+  拖动预览：按全数据索引均匀抽取20,000盒，首帧0.0249103秒；松开恢复正常显示。
+  显示缓冲的CPU容量37,795,284字节，包含实例数组和可见索引，不含DisplayBox源数据、驱动分配和其它视窗。
+  树、完整空环境分类缓存、1024项旋转缓存、百万显示盒及真实绘制同时存活时，进程私有内存487,800,832字节，约465.2 MiB；工作集547,889,152字节，约522.5 MiB。
+  实际实例化已开启；原生窗口检查也记录instancedBoxes=true，OpenGL 4.6.0、驱动32.0.101.7084。
+范围限定：上述是实际百万级数据结构、缓存、查询和绘制测试。FREE分类采用空环境继承，不是对百万个困难MIXED盒逐一执行完整几何碰撞，也不是百万盒SSS成功寻路实验。
+该乘积树有较强T/R模板共享。若实际场景产生更多独有T/R模板、更多保留障碍特征或更长队列，内存和计算时间会增加，不能把465 MiB外推为所有百万级输入的固定内存。
+
+2. include/paper_sss/detail/tree_storage.hpp — 新增存储工具
+StableBlocks<T>：节点按1024个一块分配，顶层只存块指针。扩容不移动已有节点，原先依赖稳定节点引用的细分代码仍成立。
+原因：本机MSVC deque对这种尺寸的节点每块仅一个元素，百万节点会产生大量小堆分配；分块存储避免每个节点单独分配。
+ChildRange：孩子ID由连续追加保证连续，因此以一个64位值记录firstChild和4位count，不为每个内部节点分配vector。低4位记录0/4/8，高60位记录首孩子ID；越界明确报错，不截断。
+提供begin/end、反向迭代、at、front及索引，TemplateTree/ProductTree::split现在返回const ChildRange&。所有项目内调用者已重新编译。
+PrincipalCache：三个principal提示缓存各为65536个直接映射槽，槽记录完整节点ID、方向、generation和值。只有三项键完全相同才命中；冲突覆盖旧提示，未命中仍执行原精确查询。
+缓存三者分配上限合计6,291,456字节，避免原std::map按“节点×方向”无限增长。代际失效语义不变，缓存冲突不构成几何近似。
+PagedCache<T>：分类缓存按节点ID定位，256项一页，仅触及时分配页，稀疏高ID不会一次分配所有中间条目。页不移动，返回的已缓存分类引用保持稳定；显式释放缓存后引用才失效。
+
+3. subdivision.hpp/.cpp — 节点、索引和局部查询
+TemplateNode/ProductNode改用StableBlocks和ChildRange。x64 ProductNode从含vector的56字节变为40字节，另外取消孩子vector堆分配；此处是类型大小比较，不声称旧版总进程内存已实际测量。
+materialized_从红黑树map改为pair哈希表，只用于精确(tID,rID)查找，不通过哈希迭代改变SSS取队列顺序。
+TemplateTree::split同步更新各层节点数和各层叶数；maximum_depth直接取层数组长度。
+cut_size(d)=所有level<d的叶数之和+level=d的节点数，超过当前最大层时即所有叶数。T显示不再为了得到最大深度和总符合数扫描整棵树。
+新增ProductTree::overlapping_translation_leaves：沿物化乘积树递归，只在T区间有正体积交集时下降，精确排除其它T分支；不再先构造全体百万叶列表再过滤选区。
+跨图册映射、facet测试、principal递归、AllNeighbor输出和TR选择公式未改。原独立拓扑/接缝oracle在Release和Debug均通过。
+
+4. footprint.hpp/.cpp — 旋转footprint缓存上限
+FootprintBuilder原rotation_cache_随独有R节点数量增长，每项还包含两组各8个精确旋转角点。
+改为1024项LRU：命中移到链表前；新R未命中先精确计算，满时驱逐链表尾，随后插入。驱逐不改变公式，后续需要时重新精确计算。
+新增release_cache供一次寻路结束后回收不再使用的中间缓存。压力测试检查驱逐前后shared_radius_squared和means完全相等，不用double容差。
+
+5. soft_predicate.hpp/.cpp — 分类缓存与原因文本
+std::map<NodeId,CellClassification>改成PagedCache；保留FREE/STUCK/MIXED/UNRESOLVED、保留特征列表和祖先继承逻辑。
+固定原因文本改用string_view指向静态字符串，百万个重复“pure ancestor”等原因不再各自分配字符串。
+异常原因用shared_ptr<const string>拥有副本，view指向该副本，防止catch结束后e.what悬空；没有把资源异常转成FREE或丢弃候选特征。
+新增cache_storage_bytes用于报告分页存储容量，release_cache用于回收。
+类型调整使test_deep_predicate.cpp的字符串相加编译失败，已在该诊断处显式std::string(c.reason)，原几何断言保持。
+
+6. planner.hpp/.cpp — 增量显示统计、队列及结束回收
+为每个T模板维护6种CellMark的自身计数和子树计数。新物化叶先计Unknown，classify后set_mark先减旧类再加新类；expand前移除被细分父叶，再计新孩子。
+更新沿T祖先链传播，代价为T深度，不再每次显示更新遍历全部SE3叶。计数uint32在溢出前明确报资源错误，不静默回绕。
+translation_mask接口把非零计数映射为位集；test_viewer_model对真实中央立方体绕障规划逐T节点，用独立全叶扫描验证自身与子树掩码一致。
+堆中重复提升的过期票据在size>2*live+4096时压缩，只保留waiting且ticket最新的项，保留原frontier、h和age。FIFO同样按live阈值清理失效ID。
+端点初始化后的提升改为按节点ID扫描waiting，避免压缩FIFO时使遍历迭代器失效；不在遍历FIFO时交换该容器。
+进度通知间隔随实际节点数调整：小于10万为250ms，10万起为1000ms，百万起为2000ms，避免快照生成频率反过来挤占规划时间。
+run结束后回收堆、FIFO、Union-Find、FREE图边、BFS父指针和分类/footprint中间缓存；保留真实细分树、各叶状态、增量T统计、通道、waypoints和路径证书，供显示和分析。
+当前run本来就是一次性运行接口；停止后再次run不会原地恢复。回收未删掉任何真实细分盒，也没有通过降低碰撞精度换内存。
+
+7. viewer_model.hpp/.cpp — 轻量快照与SO3截面
+DisplayBox的64层T地址从每层一个byte，改成3×uint64共192位，每层3bit；跨64位字边界有读写处理。x64 DisplayBox从136字节减到96字节。
+test_viewer_model检查全部64层、跨字边界和二次覆写，另保留精确选区重建断言。
+translation_snapshot直接读取cut_size/maximum_depth和增量状态；到显示数量上限立即停止遍历。即使数据有百万盒，也不为了显示16盒逐个处理剩余盒。
+rotation_slice先用局部T查询得到相关叶，再将它们的R状态按祖先聚合；按相关R子树产生截面。避免原“每个显示R盒×全部候选叶”的嵌套扫描。
+新增ProductTree+marks的重载供独立百万规模实验，SSSPlanner接口调用同一个实现，不是另写一套简化显示算法。
+仅几何输入的预览规划预算从400000提高到2000000；已有JSON的ExpandLimit/max_boxes仍按文件读入，不擅自覆盖用户参数。
+
+8. src/instanced_boxes.hpp — 新增显卡实例化绘制
+一个全局单位立方体线框只保存24个端点。每个盒保存lo[3]、hi[3]和RGBA，共28字节，由顶点着色器生成线框位置。
+使用OpenGL3.3实例化接口，glDrawArraysInstanced一次提交该视窗可见盒，投影矩阵与现有相机一致。
+旧CPU逐盒展开24×16=384字节线框属性；新每盒实例属性28字节。该比较只针对线框属性，不是整个程序内存减少13.7倍。
+接口在本机上下文中动态读取；初始化失败保留兼容绘制，兼容路径最多2万盒，状态栏明确说明。本机实例化已实际启用。
+绘图继续是近似显示坐标，精确碰撞、细分和路径认证不进入着色器。
+初次编译有int到void*的64位警告，已把属性偏移显式转换为size_t再转换指针；最终Release/Debug构建无该警告。
+
+9. native_gl.hpp — 可见索引、上传与拖动
+每个视窗批次保存28字节实例数组、GPU缓冲和原DisplayBox的可见索引；删除百万ID哈希集，拾取只遍历实际可见索引。
+批次保留源数组地址和数量校验，防止使用上一个快照的可见索引拾取新数组。点击前如视图已变脏，先重绘更新矩阵与索引。
+相机/筛选/盒版本不变时复用GPU实例缓冲；播放只改变机器人，不重复上传全部盒。
+视锥与约1.1像素省略仍保留。拖动采用stride=ceil(数据数量/20000)均匀取样，避免原来只画最前面2万盒而偏向一个角落；松开后恢复正常绘制。
+压力测试在正常模式实际绘制100万，在拖动模式验证不超过2万，分别计时。
+
+10. native_viewer.cpp — 合并更新与避免复制
+进度快照通过一个带锁pending_snapshot槽传给主线程；新快照替换尚未处理的旧快照，最多一个待处理通知，不会在Windows消息队列堆积几十份百万盒数据。
+规划完成后不再把整个R模板树复制到研究树。rotation_tree读取规划器保留的只读树；从规划切换为额外研究细分时，仅把当前选中R盒的祖先路径物化到研究树。
+模式切换重置到首个图册，参数编辑使旧规划失效时也重置R选择，避免旧规划的大节点ID误用于另一棵较小研究树。
+规划报告导出保留路径证书和节点统计，GUI不再默认组装整个百万叶数组为一个巨大JSON DOM；模型场景保存格式不变。plan_report的include_leaves API仍存在。
+状态栏显示显卡加速或兼容2万盒限制；native_viewer_smoke.json增加instancedBoxes字段。
+
+11. 验证与其它实际样例
+Release：55/55，12.77秒，包括所有原数值/碰撞/拓扑/SSS测试、增量投影和地址打包检查、实际原生窗口、百万结构/缓存/显卡测试。
+Debug：test_subdivision和test_viewer_model成功编译；subdivision_independent_oracle通过21.52秒，viewer_exact_roundtrip_and_bigint_oracle通过8.72秒，验证Debug迭代器检查也可用。
+原E4r0.2当前构建额外执行3秒限时：85节点，TIME_BUDGET_EXHAUSTED；不是NO-PATH，也不声称新的存储优化已解决复杂场景寻路耗时。报告logs/million_E4r0.2_3s.json。
+前次26例及E4的60秒结果留作历史，不把本次图形压力测试称为这些原场景已经全部规划成功。
+实际命令：cmake --build --preset local-msvc-release；ctest --preset local-msvc-release。
+只复测百万项：ctest --preset local-msvc-release -R scalability_million_structure_and_GPU --output-on-failure。
+单独执行：build/local-msvc/Release/benchmark_million.exe logs/million_benchmark.json。
+
+12. 百万级使用建议与交付位置
+上方“盒预算”计含内部节点的总物化SE3节点；若预期百万叶，可先设2000000或更高，本次1048576叶实际用了1198665总节点。
+下方“显示上限”只限制当前显示快照，不删掉规划数据。需要同时看百万显示盒可填1000000并应用；默认200000更适合整体观察。
+不必把所有最细盒同时压在一个整体视角。先选区域、定位所选盒、使用切片/筛选，可减少遮挡并提高交互速度。
+百万全量绘制在本机实测约17.5帧/秒，不承诺所有硬件、任意场景都达到相同帧率或固定465 MiB内存。
+启动入口仍为根目录“启动可视化.cmd”。详细原始数值、构建与测试日志在logs/million_*，逐文件指纹在logs/million_final_sources.json。本说明全文追加到工作日志.txt。
+
+
+百万适配最终文件指纹：
+CMakeLists.txt bytes=9759 SHA256=2432d9fe6e06f9938902fb4b51b90aacb0eccdb1ebbbd71d79c2aebccde89232
+include/paper_sss/detail/tree_storage.hpp bytes=6287 SHA256=710790086a96e2391d7f8bb1ed8d3dba5546fb29edad5f6b331f2ba8d7a35802
+include/paper_sss/subdivision.hpp bytes=3921 SHA256=62d8bc9a996e57b4a7b7b3e760611967358183335a1df05d7d2b1b6d3dc0e95f
+src/subdivision.cpp bytes=12127 SHA256=dbd0988459a050537657d470fe6c000b1af5b415ea0c7df385e0c0eaea51f2e8
+include/paper_sss/footprint.hpp bytes=2759 SHA256=a010176781d84d7e0910c704b48d3c5d64410564ed8894f84e2a10f9eba44cb4
+src/footprint.cpp bytes=8964 SHA256=b29ff1750637d9a56905cd6bd378602c3499fa90064de2468472b171eaf33755
+include/paper_sss/soft_predicate.hpp bytes=1667 SHA256=2362377c138e41c2582acf6fee42e1e904656bd17b716422969be0e446126139
+src/soft_predicate.cpp bytes=4341 SHA256=ebd565799eacadf84ceb81165f18b620717df63f761f20519280e953877338d7
+include/paper_sss/planner.hpp bytes=3623 SHA256=a22b94b587b7b5411f1940f97c40637213ebd20d1ae7264f818e6a68f93ed130
+src/planner.cpp bytes=21394 SHA256=c7ee425b907ea18bc99a17c4b414653ee40afa5ce8271b7e291bd6011ce7fc22
+include/paper_sss/viewer_model.hpp bytes=1671 SHA256=3f72ece086b80435558b499798e695a38c09ca4047b7db4add64f929ae971567
+src/viewer_model.cpp bytes=8933 SHA256=8ef2f10b9b7ddc3c2eb9f7f0b6fa91fa6fc10d642352e2e8495abdd0536adf1f
+src/instanced_boxes.hpp bytes=5232 SHA256=e95d57ed2bd0633716a8e0c95865626dfe602592831ac28a67fa5b9546c84461
+src/native_gl.hpp bytes=13587 SHA256=2507c56f30af4aa5a7d7a1869f2bd893f8d309f3614afa9c3ce2efd4d2b077ae
+src/native_viewer.cpp bytes=44321 SHA256=9fc504e1d247953b6093f27c20828957e4facb24814c9905374bd9c6a017ac92
+tests/benchmark_million.cpp bytes=8301 SHA256=2521c644afe91609fc990850f1fc1b5eda8f1df3e2ca1dca69c1c3bca51b5916
+tests/test_viewer_model.cpp bytes=4467 SHA256=a18a9bb4b26ab508535cfd1a812a3c679de200a28973363a6e3899c8e526733a
+tests/test_deep_predicate.cpp bytes=1436 SHA256=3f6b3351ebdf72543ced385fc6d827f248d670a28b7212436349e658908dcac9
+docs/百万级规模适配与实测.txt bytes=14020 SHA256=dcbf0b557f9026e89d7755f7786692a218b59a11466e4cbb5d2cd18f713a2d1a
+README.txt bytes=6883 SHA256=3f15ffbb0d618087b90e36341ce4bff1caba0cc02ea6496cda62d007f4a026eb
+docs/可视化使用说明.txt bytes=6908 SHA256=a2f6b764b3ad9c52cf28d9642a84479a147234f67a2f46eba988b6d302b97358
+build/local-msvc/Release/paper_sss.exe bytes=727552 SHA256=799a7625edf1dfe9a60a3a42e759fcc3fe558c212a23f1909c3f25af99a44279
+build/local-msvc/Release/paper_sss_viewer.exe bytes=916992 SHA256=0314c5d125f1bec4b3a53ba28cd65327adf9e8f399efb2b3ce7dc68a11c0837d
+build/local-msvc/Release/benchmark_million.exe bytes=375808 SHA256=8ddc3bdea9fba3d77fefdc0859b4410d6df56be14b94a43c4bb5f1c1a5e6f686
+
+
+E1e0.1 在限定内未得到路径的诊断 — 2026-11-27
+项目：D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1
+本次任务：检查原因并继续检测。没有把构造的路径加入SSS，也没有替换当前可视化默认启发式。
+
+一、先核对实际停止原因
+原文件Input/E1e0.1.json：epsilon=0.1，envrange=4，edgeL=1，ExpandLimit=40000，起点(-2.5,-2.5,-2.5)、终点(2.5,2.5,2.5)，起终点legacy角度均0。
+Qtype=rec在本项目中仍是原输入元数据；实际策略为日志中的frontier_depth2_goal_chord_fair32，不能把结果当成参考工程rec策略的复现。
+用户本次GUI运行的真实记录在runtime_logs/viewer_2026_11_27_9_30_25.txt：
+  09:31:35开始，epsilon=0.1，max_nodes=40000，max_seconds=30。
+  09:32:05停止，TIME_BUDGET_EXHAUSTED，总节点9629，30.000728秒。
+因此，这次不是40000节点用尽，不是队列耗尽，也不是NO_PATH_AT_RESOLUTION，更没有几何无路结论。
+
+二、场景确实存在可行运动
+实际读取wall1.off、wall5.off的顶点和三角面：
+  wall1是[-5,5]×[-5,-0.5]×[-1,1]。
+  wall5是[-5,5]×[0.5,5]×[-1,1]。
+墙间通道为-0.5<y<0.5，宽1；机器人是论文的两条单位直角边及其填充三角形。
+保持起终点的单位旋转时，机器人y投影宽度为1；在两侧均不接触墙的条件下不能以该姿态穿过宽1的开通道。因此必须改变姿态，单纯平移不够。
+一个独立可行性构造如下，齐次四元数顺序w,x,y,z：
+  A：O=(-2.5,-2.5,-2.5)，q=(1,0,0,0)。
+  B：O=(-2.5,0,-2.5)，q=(1,0,0,0)。
+  C：O=(-2.5,0,-2.5)，q=(1,1,0,0)，即绕X正转90度。
+  D：O=(-2.5,0,2.5)，q=(1,1,0,0)。
+  E：O=(2.5,0,2.5)，q=(1,1,0,0)。
+  F：O=(2.5,2.5,2.5)，q=(1,1,0,0)。
+  G：O=(2.5,2.5,2.5)，q=(1,0,0,0)。
+平移段按直线，旋转段按q=(1,t,0,0)、0<=t<=1及其反向变化。其绕X角为2atan(t)，无需把一般三角函数假装成精确小数。
+连续几何证明：
+  下方平移/旋转时，机器人最高z不超过-1.5，墙最低z=-1。
+  C→D竖直穿隙时，整个机器人y=0，与两面墙的y边界各距0.5。
+  上方运动时，机器人最低z>=2.5，墙最高z=1。
+故全程与障碍距离至少0.5；所有平移锚点也都在[-4,4]^3内。
+已用同一exact_pose_collision独立检验该运动的102个姿态样本，全部FREE；连续可行性来自上面的区间几何证明，不是仅靠离散采样推断。
+早期无时间限制的独立诊断还完成C→D整段FREE盒覆盖：65个覆盖探测位置得到的精确z区间排序并取并集，覆盖[-2.5,2.5]无缝隙；每个盒用同一SoftClassifier判为FREE，且盒宽>=epsilon。最小宽度0.125，最大T深度6、最大R图册内深度4。
+该已完成记录为logs/E1e0.1_feasible_witness.json。它是独立证据，不是SSS搜索结果，也不能拿它宣称默认规划器已经输出PATH。
+后续把诊断扩展为所有六段的参数区间覆盖，发现成本明显，已中止该扩展尝试；不能宣称所有六段都已完成同样的FREE盒覆盖。后续有120秒预算的覆盖复测只进行到竖直段部分位置即超时，同样没有新增完整覆盖结论。
+当前diagnose_E1工具区分默认姿态核验、--vertical-cover、--full-cover；默认模式已另行成功复测18个姿态，结果E1e0.1_pose_witness_current.json明确将未执行的FREE覆盖标记为false/not_measured，不能误读为新的覆盖成功；后两者为可选、限时的独立覆盖实验。不同实验输出使用不同文件，避免用旧成功文件冒充新实验成功。
+
+三、默认队列的阶段和深度数据
+新增计时诊断后重跑默认配置30秒：
+  TIME_BUDGET_EXHAUSTED，9613总节点。
+  起点初始化0.1809437秒，终点初始化0.1161212秒，两者均已FREE。
+  停止阶段frontier_search，起点FREE连通分量1536盒、终点分量48盒，尚未连接。
+  分类耗时29.1250374秒，约占30秒的97.1%；邻居查询0.7635361秒；启发式数值计算0.0598407秒。
+  最深T到5层、R图册内到2层；没有SMALL盒，也没有几何UNRESOLVED盒。
+  旋转图册根（宽2）仍有4333个MIXED叶；R第1层（宽1）有1343个MIXED；第2层（宽0.5）有51个MIXED。
+  与上面已验证的穿隙段相比，必要的R第4层（宽0.125）还没有被搜索展开到。
+结果在logs/E1e0.1_diagnostic_30s.json。
+随后保持40000节点上限，把时间放宽到150秒：
+  仍为TIME_BUDGET_EXHAUSTED，仅11409总节点，2028次展开。
+  分类148.9849621秒，两端均FREE，R最深仍只有2层；不能据此说40000节点已经用完。
+结果在logs/E1e0.1_diagnostic_40000nodes.json，文件名表示试图考察该预算，不表示已跑满该预算。
+
+四、精确查询内部热点
+继续把分类细分为footprint构造、查询准备、球、胶囊、icc-A、icc-B、Pyramid构造和Pyramid分离。
+120秒诊断（本次额外上限12000节点，仍未跑满）：9729总节点，TIME_BUDGET_EXHAUSTED。
+  分类117.2776844秒，约占97.7%。
+  球查询25084次，22.2927952秒。
+  胶囊查询3241次，13.8501059秒。
+  icc-A 262次，12.2756262秒；icc-B 141次，7.0861107秒。
+  Pyramid构造46次，0.2466924秒。
+  Pyramid分离101次，47.843178秒，约占整个120秒的39.9%。
+  另有障碍内外判定等分类工作未单列；不能把所有分类时间都称作Pyramid时间。
+  最慢完整盒id=9668，T深度5、R深度2，只检查3个候选障碍特征，就花5.2800758秒。
+原始结果在logs/E1e0.1_queryprofile_120s.json，包含最慢12个盒和逐相位计时。另有30秒剖析结果E1e0.1_queryprofile_30s.json。
+计时使用steady_clock，测量的是调用期间经过的时间，并非CPU采样剖析；其它负载会影响绝对耗时。因此不同运行的节点数不能简单做严格速度倍数比较。
+该证据说明：百万盒存储和绘制压力测试不能替代精确SSS吞吐量测试；在这个例子中，少数代数分离查询就足以占用很长时间。
+
+五、只改深度项的对照
+生成独立实验程序diagnose_E1_soft，不替换GUI/default paper_sss。
+只把h中的8*floor(depth/2)改成0.05*depth，其余起终点流程、TR、epsilon、碰撞、FREE图、FIFO每32次公平取队列完全相同；没有注入障碍物特定通路或上面的构造路径。
+depth=Tlevel+Rlevel+I(R不是全集根)。平移目标距离项和0.25*(1-|q·qGoal|)保持。
+30秒结果：3869节点、629次展开，TIME_BUDGET_EXHAUSTED；两端均FREE，分类28.6911785秒，仍未得到PATH。
+这不支持“只改一个深度权重就已解决”的说法。因此该实验没有升级为默认策略。
+实验源码experiments/E1_soft_priority/planner.cpp由当前生产planner.cpp生成，差异logs/E1_soft_priority_diff.txt可逐行核对；结果logs/E1e0.1_soft_priority_30s.json。
+实验首次构建缺少nlohmann/json.hpp私有包含路径，已给该独立目标补充third_party路径，随后成功构建并运行。
+
+六、目前能确认与尚不能确认的结论
+能确认：
+  1. E1e0.1几何上有正净空路径，不是无路场景。
+  2. 当前30秒首先耗尽时间，未到40000节点限制；放宽到150秒仍先耗尽时间。
+  3. 起终点初始化成功，瓶颈不在端点无法归属FREE盒。
+  4. 未触及small停止规则，停止直接原因不是epsilon阈值。
+  5. 当前优先级偏好粗层MIXED，所需深旋转区域没有及时被展开；同时精确碰撞分类、尤其Pyramid分离成本高。
+  6. 简单调大显示上限、放大百万盒预算、或仅减弱一个深度权重，都没有证据能直接解决。
+不能确认：
+  没有据此证明所有邻居/谓词实现对所有输入都绝无错误；没有把诊断路径当作默认SSS的PATH；没有完成原40000节点的全预算搜索；没有把未完成的六段FREE覆盖实验记为成功。
+后续修复优先级：先减少精确Pyramid分离中重复构造/重复轴投影，必要时加入只给出可靠结论的精确分离筛选；再改进前沿选择，让必要的旋转局部细分得到机会，而不是继续粗层全面铺开。需保持论文碰撞定义、相切规则和TR，使用独立oracle与该例重新验收。
+
+七、本次实际代码改动及范围
+include/paper_sss/planner.hpp：新增SearchDiagnostics与SlowCell，保存阶段、两端时间、分类/邻居/h计时、T/R展开次数、叶状态/深度分布、FREE分量规模及最慢12盒。
+src/planner.cpp：measured_neighbors、record_classification、collect_diagnostics；evaluate与两端初始化加入RAII计时；释放搜索存储前收集状态；plan_report导出diagnostics。生产h、TR和停止判据未改。
+include/paper_sss/detail/query_profile.hpp：线程局部可选QueryProfile、ScopedQueryProfile、QueryTimer、profiled；异常/超时退出也记录已花时间，作用域退出恢复原指针。
+src/footprint.cpp：仅在FootprintBuilder::build加构造计时。
+src/pyramid_query.cpp：仅在查询准备及八类查询调用外包计时，返回原函数结果；没有改几何公式、分离条件或SAT候选轴。
+tests/diagnose_E1.cpp：独立构造运动、exact_pose_collision姿态核验、可选FREE盒连续参数覆盖，设置120秒控制。不是生产寻路器的一条捷径。
+CMakeLists.txt：新增两个独立诊断目标diagnose_E1、diagnose_E1_soft，并为后者添加JSON头文件路径。
+experiments/E1_soft_priority：保留只改h深度项的实验快照，标明非默认策略。
+实际GUI仍打开，尝试全目标构建时paper_sss_viewer.exe被占用，出现LNK1104。没有关闭用户窗口或覆盖它；改成构建CLI、诊断程序和测试目标。正在运行的可视化默认策略未被替换。
+
+八、验证与日志
+新增诊断后的针对性4项回归通过，见logs/E1_profile_ctest.txt。
+随后重建所有受影响的数值/碰撞/SSS测试目标并运行CTest：55/55通过，17.89秒，见logs/E1_all_ctest.txt。
+其中native_viewer_end_to_end检查使用既有GUI二进制，因为当前GUI被用户打开；不能称为本次成功重编GUI的证明。
+日志中的百万级测试也只是原来定义的结构/缓存/绘制测试，本诊断没有用它代替E1精确寻路。
+本报告全文写入工作日志.txt；各源码和结果指纹在logs/E1_diagnostic_sources.json。
+
+
+E1诊断最终指纹清单：
+CMakeLists.txt bytes=10376 SHA256=f977abee6b16fd85c459e9741f5e1eeb5d2f0a3c9820070399ca2ad20879af1e
+include/paper_sss/planner.hpp bytes=4488 SHA256=966804b9a3731673f5ad721dd48bfcd67e7165c49c71540cd0e9d9fc420a4786
+src/planner.cpp bytes=25708 SHA256=d4c28dd982433e7a8b3eb891472dc400a193543fee6180db511b04e8740ff5bf
+include/paper_sss/detail/query_profile.hpp bytes=1058 SHA256=617d083cf4a1ef875937771334c4e56a9b0a3ca4ecb410541087b25995d9bce1
+src/footprint.cpp bytes=9072 SHA256=530e0fba80450746a6ea27d8baef6728f0a8a5d8b8f53ff7b67ce8894e813fb9
+src/pyramid_query.cpp bytes=9111 SHA256=8555f0976ca22b98a486c4a322ec1f1dbb573f2dbae875fc3023d645abd9fe8d
+tests/diagnose_E1.cpp bytes=6182 SHA256=cf9bd575c1994becd77f4836702d33cba2ff2c4c0a816a84810c99a156310fd0
+experiments/E1_soft_priority/planner.cpp bytes=25816 SHA256=eb702d63a6e36a7445c6fe08905ed955a00fd2cbb394643589038ea985d413ff
+experiments/E1_soft_priority/说明.txt bytes=374 SHA256=7f824175e964adc74144cdf2e28696176597e4ea33d94c2a770afd089c5a1e6c
+docs/E1e0.1诊断报告.txt bytes=10448 SHA256=e9b7e9e720558f90b814806515ee21764ee9a4375ab9351b11fc0b7636c55e66
+logs/E1e0.1_diagnostic_30s.json bytes=10179 SHA256=9dbee675d6f14229a75cfb5d36ca6e2103cfe87f54a156135223399f9882ba16
+logs/E1e0.1_diagnostic_40000nodes.json bytes=10182 SHA256=0e04775d67cbdafece611ffd0d9fe947df2f133ce880c0f82800fa0b00a37a06
+logs/E1e0.1_queryprofile_30s.json bytes=12687 SHA256=2c3840b011579c90ab24c7266ef42f7e3b607ab4e5eebc52120bb15a6158395b
+logs/E1e0.1_queryprofile_120s.json bytes=13256 SHA256=166144c39bb7aa53b07907272d7d99ea36297940ea8fd788bdaf8da1f841d6e0
+logs/E1e0.1_soft_priority_30s.json bytes=12890 SHA256=6a3cca92be54eb5602b53ab7be8a290b60b22956cac24ed81c3e52a6e27f2d65
+logs/E1e0.1_feasible_witness.json bytes=861 SHA256=0a2f2631f78cf89aa838a26f14364cef4513717f90d5a393a197ffa0090d73a2
+logs/E1e0.1_pose_witness_current.json bytes=956 SHA256=088ca07afc1f5011aab43510debc58ec62441b06b686b68a92f070ee5f8caec6
+logs/E1_soft_priority_diff.txt bytes=6826 SHA256=0be36e754c25cf6a0c16da3140b2e3aa104298b80d905a6a92b28e78fc70d780
+logs/E1_all_ctest.txt bytes=7003 SHA256=02cf00eb33b3dec0c053eac755d9176270bc97823d3991ad8a0518fb1d812e7f
+D:\刘严烁\keyanxunlian\6DOF_Robot-main\Input\E1e0.1.json bytes=684 SHA256=7ebdf09d06948e975312c853cfe8d365cb90f49bfcd7ce1f4ce2607563a3b1bf
+D:\刘严烁\keyanxunlian\6DOF_Robot-main\Input\Model\wall1.off bytes=190 SHA256=8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0
+D:\刘严烁\keyanxunlian\6DOF_Robot-main\Input\Model\wall5.off bytes=171 SHA256=2be2a83c17c187dba26ca9ab8d5d277033478f63d075f38921c539d0f30ea6be

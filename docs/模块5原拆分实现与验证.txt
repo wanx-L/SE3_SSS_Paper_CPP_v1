@@ -1,0 +1,73 @@
+模块5原拆分实现与验证（2026-11-27）
+
+一、实现路线和交付边界
+用户继续后，按最初“严格按论文实现”的要求采用路线A：保留论文Theorem5.3.3四项分离查询，以及Lemma5.3.2、附录D.3点/边/面边界归约。统一三球参数式只用于独立测试生成真值，没有接入生产算法。原提案已置顶标注该决定，不再以提案待确认作为停止理由。
+模块5现在提供原始approximate footprint的精确特征分离、从祖先筛选的软分类、精确齐次四元数的单姿态碰撞API。状态为PREDICATE_READY；模块6 SSS、模块7窗口、模块8大规模实验没有开始。未调用Python规划器、roadmap、A*或参考工程的碰撞实现。没有搜索heuristic，Input里的Qtype仍只是元数据。epsilon未被当成碰撞容差；它的规划停止用途仍留待模块6。
+这不是“完整论文认证规划器已完成”的声明。代数运算有明确资源限制，不能完成时返回UNRESOLVED或抛出供上层处理的错误，不给出假FREE/NO_PATH。
+
+二、保留的集合分解与生产调用顺序
+论文5.1把三球凸包分成SO、SA、SB、Cylinder、FrustumA、FrustumB、Pyramid。生产采用5.3.3的重组：
+(1) Sep(f,icc(mT,mA+mT,d)) > rT；
+(2) Sep(f,icc(mT,mB+mT,d)) > rT；
+(3) Sep(f,segment(mA+mT,mB+mT)) > d+rT；
+(4) Sep(f,Pyramid(B)) > 0。
+四项均严格分离才判该特征不接触原始footprint；等号始终为接触。没有运行通用CAD双循环，也没有用统一三球参数二次优化替换该顺序。
+若两旋转均值都是0，原体退化同心单球，直接查询半径sqrt(D)+sqrt(T)的球。若原点到旋转均值连线段的平方距离<=D（D=d²），SO被AB胶囊体包含，按Remark5.3.4只查询AB胶囊体；该条件按实际线段而非无限直线检查。
+FootprintCollisionQuery在构造时保存当前盒的几何、退化标志、两个icc参数，Pyramid在前三项通过后才生成并缓存。同一盒筛多个特征时复用这些数据；free函数separated_from_footprint为该类的单次包装。
+
+三、ice_cream_query.hpp/.cpp：Lemma5.3.2和D.3
+接口separated_from_ice_cream(feature,geometry,s²,trace)判定Sep(f,icc)>sqrt(s²)。首先重新按apex、ball_center、R²生成合法几何，避免外部手填kind或底面参数不一致造成错误。负阈值拒绝。球内/球面/重合顶点返回球查询；零半径的球外顶点返回线段查询。沿用获用户批准的切线公式修正，不重新开负根。
+非退化时按论文顺序：顶点分离、相切球分离、traffic-cone侧面条件查询、任意特征点是否落在锥内部。前两步失败立即返回不分离；它们也保证侧面的顶点和底圆边界已离特征超过阈值，因为底圆包含于相切球。
+局部traffic-cone查询是带上述前提的内部函数，不导出成无前提的独立开侧面距离。开侧面极值落在端点时，前述顶点/球已经负责，避免把“未取到内部驻点”误当无条件分离。
+不作浮点等距坐标变换。令u=o-v、H=|u|²、K=H-R²>0，侧面二次式为Q(z)=K|z|²-(u·z)²=0，轴向范围0<u·z<K。底母线g满足g·u=K且|g|²=K。所有系数先用有理数构造。
+点查询：把z分成alpha*u+w，w垂直u。w!=0时取两个底母线g=(K/H)u ± sqrt(r_base²/|w|²)*w；投影参数(z·g)/K必须严格在(0,1)，距离平方为|z|²-(z·g)²/K。w=0时单独用参数alpha及|z|²-alpha²K，避免退化平面/除0。结果用精确二次域与s²比较。
+边查询：先递归两个端点。零长度直接结束；再精确解Q(a+t*e)=0，检查t属于[0,1]及侧面轴向范围。这一步专门涵盖零距离穿锥，不能仅靠“锥法线垂直边”的非零距离驻点条件。
+非零距离边内部极值须满足(K*e-u*(u·e))·g=0；在这个过顶点平面内选择有理基，将Q限制为一元二次式，解出0/1/2条母线，保留射影无穷根。每条母线与特征支撑直线求公垂线对，再精确裁剪边参数[0,1]、母线参数(0,1)。母线与边平行时不除Gram行列式0，改查轴向投影区间是否重叠及恒定垂距；整个边落在锥面时查轴向区间。不是枚举有限角度采样。
+面查询：递归3条边；非退化三角面按D.3.3检查其与顶点到底圆中心轴线段是否相交。底圆和顶点距离前提已由球/顶点查询满足。退化共线面由边查询覆盖，不调用错误的面内部假设。
+trace记录point_generators、edge_crossing_roots、edge_stationary_generators、parallel_generator_cases、axis_point_cases、facet_axis_tests及终止分支；后续可用于分析边缘情况。
+
+四、pyramid_query.hpp/.cpp：D.1.3的六个端点
+令a、b为两旋转均值，w=b-a、n=a×b、h²=|n|²/|w|²、p=a-w(a·w)/|w|²、D=d²、T=rT²、tau=sqrt(DT)。mT为平移中心。
+A/B两平行切触线段的中点分别是mT+a/b-(D+tau)*p/h²；O线段中点是mT-tau*p/h²。D>0时令S=D*(h²-D)/(h²*|n|²)，A/B两半线段向量为(1+tau/D)*sqrt(S)*n，O为(tau/D)*sqrt(S)*n。各取正负端点共6个点，Pyramid是它们的凸包。公式由三个球的共同单位支撑法线n±满足n±·a=n±·b=-d推导，明确保留平移中心。
+D=0单独使用sqrt(T/|n|²)*n，三个中点为mT+a、mT+b、mT，不除D；T=0允许线段退化，D=T=0最终为填充三角形。中心共线、A=B或h²<=D时没有三球公共切面，中心Pyramid为空；前述其它分量继续查询，不能把整个footprint当空。
+坐标类型BiquadraticNumber=a0+b0*sqrt(S)，其中a0、b0为Q(sqrt(DT))元素。加减乘保持该形式，sign先比较两部分符号，必要时递归比较a0²-b0²*S；根之间有代数依赖时也能判精确0。不使用浮点特征值分解或近似顶点。
+Pyramid与闭点/边/面的分离属于论文所需的线性原语查询，本实现用精确凸分离轴：候选面法线、双方边叉积，低维时补面内边法向/直线正交轴。边取全部顶点对，包含真实边；额外候选轴只有在投影区间严格分离时才早退，不会误报相交。平面内的填充三角形不能只测平面法向，因此有专门补充轴。接触投影端点相等时不分离。这个步骤查询D.1.3的Pyramid，未用SAT或AABB近似替换曲面主体。
+
+五、soft_predicate.hpp/.cpp：特征维护和三种软分类
+SoftClassifier持有固定场景障碍几何、FootprintBuilder及按实际乘积节点ID的分类缓存。根输入为全部顶点/边/面特征，子盒仅从父保留集逐项用四查询筛选；已证明分离的特征移除，其他特征保留。所有输入特征仍有源mesh及索引，classification_report能输出保留来源用于研究。
+这里保留集明确是祖先交集真实边界特征的保守上包围，不把“在不同层分别有交点”误称为“在所有层的交集内有同一个交点”。若某真实边界点在当前reduced footprint中，它在每层原始footprint中，同一特征不可能被任一层删除；所以保留集为空确实能证明当前祖先交集没有输入边界。
+当前交集非空且凸，并包含T中心处的机器人原点O：该点属于当前某个真实姿态，也属于每个祖先真实footprint。无边界时，用ObstacleGeometry.locate(mT)的精确内外决定STUCK或FREE。保留集非空返回MIXED，允许保守多报。纯父状态可由真实配置集合包含关系传给子盒，减少无用查询。
+数值/资源异常返回UNRESOLVED，保留父输入候选的完整副本；不会因中途出错丢掉尚未检查的特征。若空特征集却锚点在输入表面，记录不变量失败并返回UNRESOLVED。非法网格在场景构造阶段报输入几何错误。
+新增exact_pose_collision：输入精确有限十进制齐次四元数、平移和正腿长，构造填充机器人三角形；原点在实体内/输入表面则碰撞，否则逐边界特征查三角形精确距离0，确定固定姿态相交或分离。该API不能接收legacy三角函数区间后擅自当精确姿态；一般角度的未决仍须由后续模块传播。资源异常抛给上层，不能显示成安全。
+
+六、数值过滤与性能边界
+新增detail/algebraic_filter.hpp只过滤符号：32位向外有理除法、已验证的平方根界、区间四则组合。区间严格同号即可返回可靠符号，精确退化为[0,0]可证明0；跨0或过滤资源异常则回原精确范数比较。没有把过滤精度当epsilon。
+根区间每线程缓存64项；缓存逐出只影响性能。小系数成本低时直接走精确式（128/256字符成本门槛），避免过滤开销。这些门槛不会改变盒数、细分层级、碰撞集合或规划分辨率。
+实际深层回归未过滤版本43.89秒，初版全量过滤42.96秒，未显示显著加速；不能把加入过滤宣称为解决了深层性能。小系数无门槛过滤一度增加浅层oracle耗时，已加入上述成本门槛。当前仍有大分式表达式构造、gcd和Pyramid代数开销，没有完成40万盒性能验证；下一搜索阶段必须实测缓存和过滤效果。
+
+七、接口、构建与状态变更
+src/main.cpp增加--classify-cell FILE [--cell T0,R2,R5,...]，复用模块3手动真实选盒，分类时自动处理祖先。输出method、state、feature_set_semantics、retained_sources、当前检查数、闭实体数与缓存数。UNRESOLVED返回退出码3；输入/命令错误仍为2，正常分类为0。
+示例：.\build\local-msvc\Debug\paper_sss.exe --classify-cell "..\6DOF_Robot-main\Input\E4r0.2.json" --cell T0,R0,R5,T3。该研究盒实测MIXED，当前检查47特征、保留15特征、祖先缓存5个；这不能说明E4r0.2有路或无路。
+--inspect-input、--inspect-footprint、--inspect-obstacles仍是各自的检查报告，不在这些命令中自动执行姿态或路径碰撞；其早期“未执行碰撞”字段应按检查结果范围理解。真实盒分类通过新命令输出cell_classification_available=true、planner_available=false。
+project_info.hpp/.cpp新增PREDICATE_READY；模块5使用该状态，模块6..8仍NOT_IMPLEMENTED。CMakeLists.txt加入ice_cream_query.cpp、pyramid_query.cpp、soft_predicate.cpp及相关测试；没有引入新的外部核心依赖。生产目标不运行生成真值的Python文件。
+
+八、验证证据、具体失败及修复
+1. test_ice_cream_query.cpp：针对顶点/球/锥内部、侧面接触、真实穿锥根、非零距离边驻点、阈值0.04两侧、三角面内部轴线归约、球内顶点退化。generate_icc_oracle.py独立用Fraction，在测试侧按icc的凸包参数式枚举面求二次极值，150组点/边/面、随机平移方向、R=0..3及阈值0/0.5/1全部精确对照。仅测试使用该算法。
+2. test_footprint_collision.cpp：Pyramid填补两icc和AB胶囊体之外的中央部分；D=0的填充三角形、平面外间隙与共面外部；T>0的三角柱面相切；真正双二次域的中央Pyramid；根之间依赖导致精确0；六个切触端点分别精确满足所属球面的半径平方。generate_footprint_collision_oracle.py同样仅在测试中用独立Fraction统一凸包真值，120组通用三球体与三类特征逐一对照，包含h²<D且投影在AB线段外的特别退化组。全部通过。
+3. test_soft_predicate.cpp：空场景FREE、大实体完全包住机器人footprint时STUCK、锚点在小实体内但footprint跨边界必须MIXED、足够远细分盒FREE、纯父传递、缓存不重复、父子保留集包含、零厚度点障碍。另检查填充机器人内部点碰撞、绕z半周后分离、机器人完全在实体内碰撞。腿长1e3000令半径平方超资源时必须UNRESOLVED且保留候选。
+4. test_collision_geometry.cpp补充1e-150的正负间隙：过滤区间无法分清时须回精确式，不能按32位过滤精度归0。
+5. test_deep_predicate.cpp：T7连续4次，Cw下R0再R7三次；身份旋转为该R盒角点。当前T中心(.9375,.9375,.9375)，障碍点(1.1875,1.1875,.9375)在真实身份姿态填充三角形内，直接原拆分查询不能分离，完整祖先筛选须为MIXED。初版测试误用负中心导致失败，按真实T7区间改正fixture，未改算法回避失败。未过滤版本通过但耗时43.89秒，促进了数值成本检查。该测试的180秒CTest上限只保护测试进程。
+6. test_soft_predicate及test_deep生成实际模板数据，避免只验证手工三球参数。单姿态三角形与盒整体近似体的结果分开测试，碰撞证据没有仅测机器人端点。
+7. verify_reference_classifications.py对原Input26个JSON各执行一次根盒分类，全部26/26完成、无UNRESOLVED、均为MIXED，源JSON SHA256不变。根盒覆盖整个工作域和旋转全集，MIXED是正常待细分状态；这个结果不是26条路径成功。明细logs/module5_reference_classifications.json。
+8. 新C++首次编译因同一auto声明混合Ratio与RationalPoint类型失败，拆开声明后成功。完整凸包测试生成器曾缺少exec环境__file__，修复生成器后才生成fixture；那次CTest“No tests found”不记通过。随后新测试都实际执行。
+9. 全量回归、构建和追加资源/姿态测试输出分别见logs/module5_final_build.txt、module5_final_ctest.txt、module5_pose_resource_ctest.txt、module5_filter_ctest.txt。最后一轮包括51项，具体最终耗时待运行结束补记；不以早期50项结果冒称已测新增51项。
+
+九、限制与后续模块
+本模块遵循四项拆分流程，并记录了切锥印刷式修正、无浮点坐标变换的等价方程、额外零距离/平行退化处理和Pyramid线性原语实现。测试通过不能替代全部论文证明的机械验证。几何数值有16384系数位、有限十进制指数等既有资源限额，超限明确未决。
+ObstacleGeometry的实体语义仍是“单mesh内奇偶填充、多闭mesh取并，开mesh/独立特征作为表面”，不会自动改变用户面朝向；自相交网格报输入错误。先前嵌入验证和输入限制沿用，不声称任意坏网格也有唯一实体语义。
+模块6尚未实现：没有SSS循环、搜索优先级、路径重建或实际NO_PATH结论。下一模块拟按论文SSS维护FREE邻接连通、处理起终点定位与未决、输出路径及区分预算耗尽；heuristic完整公式、参数、并列规则与重入队逻辑会在开工时写明。须用户确认该模块后开始。模块7原生窗口和路径播放也尚未实现。
+
+模块5最终实测补记（2026-11-27）
+最终MSVC Debug构建成功。包含所有最新生产代码、资源未决、单姿态、过滤回退及真实深层回归的51/51 CTest通过，总耗时107.47秒；icc独立oracle 3.12秒，四查询独立oracle 13.97秒，软分类0.34秒，真实深层45.90秒。logs/module5_final_build.txt和module5_final_ctest.txt为实际输出。
+26/26原样例根盒分类检查完成，无未决，全部MIXED，明细logs/module5_reference_classifications.json；没有运行任何寻路，不能解读为26个样例有路。深层开销仍高，32位向外舍入过滤未在本测试中显著降低总时间；主要精确表达式构造与有理约分仍待后续优化，不承诺40万盒运行速度。
+模块5当前PREDICATE_READY；模块6..8仍NOT_IMPLEMENTED。所有本轮测试进程已结束，不等待另一种算法路线确认；默认生产继续采用原四查询拆分。下一步只在用户确认模块6后实现SSS、FREE邻接连通、起终点定位、路径提取和heuristic；不会把本轮研究盒分类记成路径搜索结果。

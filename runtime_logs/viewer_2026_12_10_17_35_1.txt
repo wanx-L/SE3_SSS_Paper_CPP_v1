@@ -1,0 +1,63 @@
+17:35:01 native viewer started
+17:35:01 selected_R3 Tdepth=3 center=-35e-1, -35e-1, -35e-1
+17:35:01 loaded D:\刘严烁\keyanxunlian\6DOF_Robot-main/Input/E4r0.2.json epsilon=2e-1 faces=48
+17:35:02 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:35:06 selected_R3 Tdepth=3 center=-25e-1, -25e-1, -25e-1
+17:35:06 loaded D:\刘严烁\keyanxunlian\6DOF_Robot-main\Input\E1e0.1.json epsilon=1e-1 faces=24
+17:35:07 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:35:15 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:35:16 SSS_start epsilon=1e-1 max_nodes=4000000 max_seconds=3000.000000 heuristic=component_graph_distance_depth2_goal_chord_fair32
+17:35:29 selected_R3 Tdepth=2 center=-3, 1, -3
+17:35:29 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:35:44 selected_R3 Tdepth=4 center=375e-2, -75e-2, -75e-2
+17:35:44 pose COLLIDING robot origin is inside solid or on input surface
+17:35:52 selected_R3 Tdepth=4 center=-375e-2, 25e-2, 125e-2
+17:35:52 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:35:52 selected_R3 Tdepth=4 center=-375e-2, -25e-2, 125e-2
+17:35:53 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:35:54 selected_R3 Tdepth=4 center=-375e-2, 25e-2, 75e-2
+17:35:54 pose COLLIDING wall5:face:4
+17:35:54 selected_R3 Tdepth=4 center=-375e-2, -25e-2, 75e-2
+17:35:55 pose COLLIDING wall5:face:4
+17:36:13 selected_R3 Tdepth=4 center=-375e-2, -25e-2, 125e-2
+17:36:14 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:16 selected_R3 Tdepth=5 center=-3875e-3, -375e-3, 1125e-3
+17:36:16 research_T_split depth=5
+17:36:17 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:18 selected_R3 Tdepth=5 center=-3875e-3, -125e-3, 1125e-3
+17:36:19 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:21 selected_R3 Tdepth=5 center=-3875e-3, -125e-3, 1375e-3
+17:36:21 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:22 selected_R3 Tdepth=5 center=-3875e-3, -125e-3, 1125e-3
+17:36:22 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:27 selected_R3 Tdepth=5 center=-3875e-3, -125e-3, 1375e-3
+17:36:28 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:28 selected_R3 Tdepth=5 center=-3875e-3, -375e-3, 1125e-3
+17:36:28 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:29 selected_R3 Tdepth=5 center=-3875e-3, -125e-3, 1125e-3
+17:36:30 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:30 selected_R3 Tdepth=5 center=-3875e-3, -125e-3, 1375e-3
+17:36:31 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:31 selected_R3 Tdepth=5 center=-3875e-3, -375e-3, 1375e-3
+17:36:31 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:32 selected_R3 Tdepth=3 center=-35e-1, 5e-1, 15e-1
+17:36:32 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:33 selected_R3 Tdepth=5 center=-3875e-3, -125e-3, 1125e-3
+17:36:33 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:45 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:47 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:48 selected_R3 Tdepth=3 center=-35e-1, 5e-1, -25e-1
+17:36:49 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:36:49 selected_R3 Tdepth=3 center=-35e-1, 5e-1, -15e-1
+17:36:50 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:37:13 selected_R3 Tdepth=3 center=35e-1, 5e-1, -15e-1
+17:37:14 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:37:14 selected_R3 Tdepth=3 center=35e-1, 5e-1, -5e-1
+17:37:14 pose COLLIDING wall5:face:4
+17:37:15 selected_R3 Tdepth=3 center=35e-1, -5e-1, -25e-1
+17:37:15 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+17:39:18 display_limit=200000
+18:25:16 SSS_finished status=TIME_BUDGET_EXHAUSTED nodes=19377 seconds=3000.008836
+18:25:16 result certificate=0
+18:25:17 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+18:36:00 user_cancel

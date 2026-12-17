@@ -1,0 +1,22 @@
+{
+  "include/paper_sss/collision_geometry.hpp": "902a96c0d4305eea9e94852652590a881e507d60aafcbd23ef621b5c5701e9a1",
+  "src/collision_geometry.cpp": "f49fe248bac3f764e03cf61e72531a7a6f33ac0428112160f5bb2802da819a2e",
+  "include/paper_sss/obstacle_geometry.hpp": "281b76c30426463e5d0815f40c86e07873c79aca9f9565fa2c94391544d7a51c",
+  "src/obstacle_geometry.cpp": "4ed45e268fb553f82e862b50809640929da17b6d876c5bcb36aafbf47e0a5815",
+  "include/paper_sss/exact_decimal.hpp": "74415ca979218c4937c33b34f00cde8b447eca512ef582204661c8f4341cc46d",
+  "src/exact_decimal.cpp": "e6b7dc0e366092bc1a0ee76106d828e74de92235aac7707d02ea6f3ae2efee56",
+  "src/subdivision.cpp": "c7a4465b3001823004189876074c8175850538d2b727f5f49b7f8c0b6c874f6d",
+  "src/main.cpp": "12187c8ee7737765c12737c6f489211ec6c5d438c56a26ca27bd78d0fe761780",
+  "include/paper_sss/project_info.hpp": "2f4690c81c5410bee1eef0c8445caa47bccf1abc40d69e4da177e9c8a09287fd",
+  "src/project_info.cpp": "c767043b07199acebfb97da9f2da02993e2bc08445fefc8e476d485c95cd9b1d",
+  "CMakeLists.txt": "901dc857fcf543cf82c7e91b69be77c0ff6c66460517010e46f9ea796ece974b",
+  "tests/test_collision_geometry.cpp": "337cb150b9823dba5a58d9529b269484b2e4b0a19aa2b6412c41e186466b153a",
+  "tests/test_obstacle_geometry.cpp": "f33c7c09ad3964a3735cdc2d736eeb598ff82b827b1c271571544065a568fea7",
+  "tests/generate_distance_oracle.py": "ce5f7610d548478ed8396b73b567fbdb08746e9209ba6f6aac65065a7170b0bf",
+  "tests/test_distance_oracle.cpp": "8163a3f94bf26ac85c7ba476afc32a8ad2f026091f8264b1ce46118a34818eb9",
+  "tests/fixtures/distance_oracle.tsv": "819dd3e3047987a0fc14872a994c98ad684b3291660b6075ef56141b53bf3c15",
+  "tests/verify_reference_obstacles.py": "512c3e260fb0e07b61794279b4ff9f339370c5349efeb4421f96b1054c01d8c6",
+  "docs/模块5开工与公式复核.txt": "69761cc355c8198a0b1b13534b5d064b53038cd23b2702ba29587a84820585f1",
+  "docs/模块5参数式路线提案.txt": "7626987b408af92973a0aa9ddd7b58f6eaa4464a9582a0ee4c06f06f5202b6ea",
+  "docs/模块5基础实现与阶段验证.txt": "b1f8d2b80e1b138f7d75dfe8f2861c9532db149a8d94e7cd9f9c1e7ebc21f278"
+}

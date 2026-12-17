@@ -1,0 +1,1 @@
+Independent witness: 18 exact poses FREE; analytic continuous clearance >=0.5; FREE-cell coverage is a separate optional bounded check; no SSS path injection

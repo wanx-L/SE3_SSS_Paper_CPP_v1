@@ -1,0 +1,12 @@
+{
+"purpose":"independent_feasibility_witness_not_used_by_SSS",
+"exact_pose_samples":102,
+"all_samples_free":true,
+"vertical_segment_covered_by_paper_FREE_cells":true,
+"vertical_cover_minimum_width_exact":"125e-3",
+"vertical_cover_max_T_depth":6,
+"vertical_cover_max_R_depth":4,
+"continuous_clearance_proof":"wall1=[-5,5]x[-5,-0.5]x[-1,1];wall5=[-5,5]x[0.5,5]x[-1,1];below rotation robot z<=-1.5;crossing robot y=0;above motion robot z>=2.5;clearance at least 0.5 for all continuous segments",
+"homogeneous_quaternion_interpolation":true,
+"waypoints":[{"t":[-25e-1,-25e-1,-25e-1],"q_wxyz":[1,0,0,0]},{"t":[-25e-1,0,-25e-1],"q_wxyz":[1,0,0,0]},{"t":[-25e-1,0,-25e-1],"q_wxyz":[1,1,0,0]},{"t":[-25e-1,0,25e-1],"q_wxyz":[1,1,0,0]},{"t":[25e-1,0,25e-1],"q_wxyz":[1,1,0,0]},{"t":[25e-1,25e-1,25e-1],"q_wxyz":[1,1,0,0]},{"t":[25e-1,25e-1,25e-1],"q_wxyz":[1,0,0,0]}]
+}

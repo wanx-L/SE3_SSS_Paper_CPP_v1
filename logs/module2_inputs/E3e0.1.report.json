@@ -1,0 +1,306 @@
+{
+  "collision_available": false,
+  "domain_exact": [
+    [
+      "-4",
+      "-4",
+      "-4"
+    ],
+    [
+      "4",
+      "4",
+      "4"
+    ]
+  ],
+  "epsilon_exact": "1e-1",
+  "goal": {
+    "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES_UNCONVERTED",
+    "orientation_exact": [
+      "18e1",
+      "0",
+      "0"
+    ],
+    "position_exact": [
+      "35e-1",
+      "35e-1",
+      "35e-1"
+    ]
+  },
+  "heuristic_implemented": false,
+  "max_boxes": 1000000,
+  "meshes": [
+    {
+      "boundary_edges": 0,
+      "closed": true,
+      "components": 1,
+      "diagnostic_orientation_changes": 0,
+      "edges": 18,
+      "input_faces_preserved": true,
+      "input_orientation_consistent": true,
+      "name": "GateUp",
+      "reoriented_faces": 0,
+      "self_intersections_checked": false,
+      "solid_semantics_verified": false,
+      "triangles": 12,
+      "unused_vertices": 0,
+      "vertices": 8
+    },
+    {
+      "boundary_edges": 0,
+      "closed": true,
+      "components": 1,
+      "diagnostic_orientation_changes": 0,
+      "edges": 18,
+      "input_faces_preserved": true,
+      "input_orientation_consistent": true,
+      "name": "GateDown",
+      "reoriented_faces": 0,
+      "self_intersections_checked": false,
+      "solid_semantics_verified": false,
+      "triangles": 12,
+      "unused_vertices": 0,
+      "vertices": 8
+    },
+    {
+      "boundary_edges": 0,
+      "closed": true,
+      "components": 1,
+      "diagnostic_orientation_changes": 0,
+      "edges": 18,
+      "input_faces_preserved": true,
+      "input_orientation_consistent": true,
+      "name": "GateLeft",
+      "reoriented_faces": 0,
+      "self_intersections_checked": false,
+      "solid_semantics_verified": false,
+      "triangles": 12,
+      "unused_vertices": 0,
+      "vertices": 8
+    },
+    {
+      "boundary_edges": 0,
+      "closed": true,
+      "components": 1,
+      "diagnostic_orientation_changes": 0,
+      "edges": 18,
+      "input_faces_preserved": true,
+      "input_orientation_consistent": true,
+      "name": "GateRight",
+      "reoriented_faces": 0,
+      "self_intersections_checked": false,
+      "solid_semantics_verified": false,
+      "triangles": 12,
+      "unused_vertices": 0,
+      "vertices": 8
+    },
+    {
+      "boundary_edges": 0,
+      "closed": true,
+      "components": 1,
+      "diagnostic_orientation_changes": 0,
+      "edges": 18,
+      "input_faces_preserved": true,
+      "input_orientation_consistent": true,
+      "name": "GuardFront",
+      "reoriented_faces": 0,
+      "self_intersections_checked": false,
+      "solid_semantics_verified": false,
+      "triangles": 12,
+      "unused_vertices": 0,
+      "vertices": 8
+    },
+    {
+      "boundary_edges": 0,
+      "closed": true,
+      "components": 1,
+      "diagnostic_orientation_changes": 0,
+      "edges": 18,
+      "input_faces_preserved": true,
+      "input_orientation_consistent": true,
+      "name": "GuardBack",
+      "reoriented_faces": 0,
+      "self_intersections_checked": false,
+      "solid_semantics_verified": false,
+      "triangles": 12,
+      "unused_vertices": 0,
+      "vertices": 8
+    }
+  ],
+  "module": 2,
+  "named_edges": 0,
+  "named_faces": 0,
+  "named_points": 0,
+  "numeric_policy": "exact finite decimals; orientation conversion deferred",
+  "parameter_trace": [
+    {
+      "exact_value": "1e-1",
+      "field": "epsilon",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json:epsilon"
+    },
+    {
+      "exact_value": "1",
+      "field": "robot_leg",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json:edgeL"
+    },
+    {
+      "exact_value": "1000000",
+      "field": "max_boxes",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json:ExpandLimit"
+    },
+    {
+      "exact_value": "-4",
+      "field": "domain.min[0]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "4",
+      "field": "domain.max[0]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "-4",
+      "field": "domain.min[1]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "4",
+      "field": "domain.max[1]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "-4",
+      "field": "domain.min[2]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "4",
+      "field": "domain.max[2]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "-35e-1",
+      "field": "start.position[0]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "-35e-1",
+      "field": "start.position[1]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "-35e-1",
+      "field": "start.position[2]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "0",
+      "field": "start.orientation[0]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "0",
+      "field": "start.orientation[1]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "0",
+      "field": "start.orientation[2]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "35e-1",
+      "field": "goal.position[0]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "35e-1",
+      "field": "goal.position[1]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "35e-1",
+      "field": "goal.position[2]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "18e1",
+      "field": "goal.orientation[0]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "0",
+      "field": "goal.orientation[1]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "exact_value": "0",
+      "field": "goal.orientation[2]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    }
+  ],
+  "planner_available": false,
+  "planning_input_complete": true,
+  "requested_heuristic_metadata": "rec",
+  "robot_leg_exact": "1",
+  "sources": [
+    {
+      "bytes": 565,
+      "fnv1a64_noncryptographic": "760828d0ea6c88f5",
+      "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json"
+    },
+    {
+      "bytes": 195,
+      "fnv1a64_noncryptographic": "4ffe61b654e3a080",
+      "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Environment\\GuardedHole.json"
+    },
+    {
+      "bytes": 190,
+      "fnv1a64_noncryptographic": "0c84838df573c943",
+      "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateUp.off"
+    },
+    {
+      "bytes": 171,
+      "fnv1a64_noncryptographic": "daacdb17ea6c1483",
+      "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateDown.off"
+    },
+    {
+      "bytes": 187,
+      "fnv1a64_noncryptographic": "f4e23eab705cf853",
+      "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateLeft.off"
+    },
+    {
+      "bytes": 179,
+      "fnv1a64_noncryptographic": "69911bfa02490a43",
+      "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateRight.off"
+    },
+    {
+      "bytes": 196,
+      "fnv1a64_noncryptographic": "8984c31762ab5fe1",
+      "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardFront.off"
+    },
+    {
+      "bytes": 204,
+      "fnv1a64_noncryptographic": "86407272aaad8b7d",
+      "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardBack.off"
+    }
+  ],
+  "start": {
+    "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES_UNCONVERTED",
+    "orientation_exact": [
+      "0",
+      "0",
+      "0"
+    ],
+    "position_exact": [
+      "-35e-1",
+      "-35e-1",
+      "-35e-1"
+    ]
+  },
+  "warnings": [
+    "JSON // comments accepted and original bytes retained",
+    "Qtype retained as input metadata; no heuristic/search module implemented",
+    "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardFront.off: NOFF header without normals accepted as legacy triangular OFF",
+    "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardBack.off: NOFF header without normals accepted as legacy triangular OFF"
+  ]
+}

@@ -1,0 +1,12 @@
+SE3 SSS Paper C++ 1.0.0
+1. Build and implementation contract: SCAFFOLD_READY
+2. Input and base geometry: NOT_IMPLEMENTED
+3. SE3 atlas and subdivision topology: NOT_IMPLEMENTED
+4. Paper approximate footprint: NOT_IMPLEMENTED
+5. Paper collision soft predicates: NOT_IMPLEMENTED
+6. Paper SSS search and path extraction: NOT_IMPLEMENTED
+7. Native interactive visualization: NOT_IMPLEMENTED
+8. Integrated reproducibility experiments: NOT_IMPLEMENTED
+Planner: NOT_IMPLEMENTED
+Collision predicates: NOT_IMPLEMENTED
+No PATH or NO_PATH conclusion can be produced by this scaffold.

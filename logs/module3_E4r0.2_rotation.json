@@ -1,0 +1,1 @@
+{"chart_order":["w","x","y","z"],"start":{"precision":32,"membership_resolved":true,"quaternion_bounds":[[1,1],[0,0],[0,0],[0,0]],"possible_charts":[0],"certified_charts":[0]},"goal":{"precision":32,"membership_resolved":true,"quaternion_bounds":[[0,0],[0,0],[0,0],[1,1]],"possible_charts":[3],"certified_charts":[3]}}

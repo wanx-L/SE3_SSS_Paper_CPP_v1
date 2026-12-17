@@ -1,0 +1,897 @@
+{
+  "budget_metric": "total materialized SE3 nodes including internal nodes and root",
+  "build_configuration": "Release",
+  "build_version": "1.0.0",
+  "certificate_cells": [
+    {
+      "all_rotations": true,
+      "id": 9,
+      "rotation_chart": -1,
+      "rotation_max_exact": [],
+      "rotation_min_exact": [],
+      "state": "FREE",
+      "translation_max_exact": [
+        "-5e-1",
+        "-5e-1",
+        "-5e-1"
+      ],
+      "translation_min_exact": [
+        "-1",
+        "-1",
+        "-1"
+      ]
+    },
+    {
+      "all_rotations": true,
+      "id": 10,
+      "rotation_chart": -1,
+      "rotation_max_exact": [],
+      "rotation_min_exact": [],
+      "state": "FREE",
+      "translation_max_exact": [
+        "0",
+        "-5e-1",
+        "-5e-1"
+      ],
+      "translation_min_exact": [
+        "-5e-1",
+        "-1",
+        "-1"
+      ]
+    },
+    {
+      "all_rotations": true,
+      "id": 12,
+      "rotation_chart": -1,
+      "rotation_max_exact": [],
+      "rotation_min_exact": [],
+      "state": "FREE",
+      "translation_max_exact": [
+        "0",
+        "0",
+        "-5e-1"
+      ],
+      "translation_min_exact": [
+        "-5e-1",
+        "-5e-1",
+        "-1"
+      ]
+    },
+    {
+      "all_rotations": true,
+      "id": 27,
+      "rotation_chart": -1,
+      "rotation_max_exact": [],
+      "rotation_min_exact": [],
+      "state": "FREE",
+      "translation_max_exact": [
+        "5e-1",
+        "0",
+        "-5e-1"
+      ],
+      "translation_min_exact": [
+        "0",
+        "-5e-1",
+        "-1"
+      ]
+    },
+    {
+      "all_rotations": true,
+      "id": 28,
+      "rotation_chart": -1,
+      "rotation_max_exact": [],
+      "rotation_min_exact": [],
+      "state": "FREE",
+      "translation_max_exact": [
+        "1",
+        "0",
+        "-5e-1"
+      ],
+      "translation_min_exact": [
+        "5e-1",
+        "-5e-1",
+        "-1"
+      ]
+    },
+    {
+      "all_rotations": true,
+      "id": 32,
+      "rotation_chart": -1,
+      "rotation_max_exact": [],
+      "rotation_min_exact": [],
+      "state": "FREE",
+      "translation_max_exact": [
+        "1",
+        "0",
+        "0"
+      ],
+      "translation_min_exact": [
+        "5e-1",
+        "-5e-1",
+        "-5e-1"
+      ]
+    },
+    {
+      "all_rotations": true,
+      "id": 38,
+      "rotation_chart": -1,
+      "rotation_max_exact": [],
+      "rotation_min_exact": [],
+      "state": "FREE",
+      "translation_max_exact": [
+        "1",
+        "5e-1",
+        "0"
+      ],
+      "translation_min_exact": [
+        "5e-1",
+        "0",
+        "-5e-1"
+      ]
+    },
+    {
+      "all_rotations": true,
+      "id": 18,
+      "rotation_chart": -1,
+      "rotation_max_exact": [],
+      "rotation_min_exact": [],
+      "state": "FREE",
+      "translation_max_exact": [
+        "1",
+        "5e-1",
+        "5e-1"
+      ],
+      "translation_min_exact": [
+        "5e-1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "all_rotations": true,
+      "id": 20,
+      "rotation_chart": -1,
+      "rotation_max_exact": [],
+      "rotation_min_exact": [],
+      "state": "FREE",
+      "translation_max_exact": [
+        "1",
+        "1",
+        "5e-1"
+      ],
+      "translation_min_exact": [
+        "5e-1",
+        "5e-1",
+        "0"
+      ]
+    },
+    {
+      "all_rotations": true,
+      "id": 24,
+      "rotation_chart": -1,
+      "rotation_max_exact": [],
+      "rotation_min_exact": [],
+      "state": "FREE",
+      "translation_max_exact": [
+        "1",
+        "1",
+        "1"
+      ],
+      "translation_min_exact": [
+        "5e-1",
+        "5e-1",
+        "5e-1"
+      ]
+    }
+  ],
+  "channel": [
+    9,
+    10,
+    12,
+    27,
+    28,
+    32,
+    38,
+    18,
+    20,
+    24
+  ],
+  "compiler": "MSVC 19.51.36260.0",
+  "effective_max_nodes": 10000,
+  "effective_max_seconds": 15.0,
+  "endpoint_semantics": "endpoint_reference uses the original input orientation; preview quaternion is an enclosed display value; interiors and portals are exact finite decimals",
+  "epsilon_exact": "125e-3",
+  "expansions": 5,
+  "heuristic": {
+    "fairness": "every 32nd pop from eligible FIFO",
+    "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+    "name": "frontier_depth2_goal_chord_fair32",
+    "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+    "tie_break": "insertion order"
+  },
+  "method": "paper_SSS_TR_exact_soft_predicates",
+  "original_goal": {
+    "orientation_encoding": "RAW_QUATERNION",
+    "orientation_exact": [
+      "1",
+      "0",
+      "0",
+      "1"
+    ]
+  },
+  "original_start": {
+    "orientation_encoding": "RAW_QUATERNION",
+    "orientation_exact": [
+      "1",
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "path_certificate_valid": true,
+  "reason": "canonical path certified by FREE-cell channel and exact shared-facet portals",
+  "requested_max_nodes": 10000,
+  "robot_leg_exact": "1e-1",
+  "scene_input_and_sources": {
+    "build_supports_SSS": true,
+    "collision_available": false,
+    "domain_exact": [
+      [
+        "-1",
+        "-1",
+        "-1"
+      ],
+      [
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "epsilon_exact": "125e-3",
+    "goal": {
+      "orientation_encoding": "RAW_QUATERNION_WXYZ_UNNORMALIZED",
+      "orientation_exact": [
+        "1",
+        "0",
+        "0",
+        "1"
+      ],
+      "position_exact": [
+        "75e-2",
+        "75e-2",
+        "75e-2"
+      ]
+    },
+    "heuristic_implemented": false,
+    "max_boxes": 10000,
+    "meshes": [
+      {
+        "boundary_edges": 0,
+        "closed": true,
+        "components": 1,
+        "diagnostic_orientation_changes": 6,
+        "edges": 18,
+        "input_faces_preserved": true,
+        "input_orientation_consistent": false,
+        "name": "central_cube",
+        "reoriented_faces": 0,
+        "self_intersections_checked": false,
+        "solid_semantics_verified": false,
+        "triangles": 12,
+        "unused_vertices": 0,
+        "vertices": 8
+      }
+    ],
+    "module": 2,
+    "named_edges": 0,
+    "named_faces": 0,
+    "named_points": 0,
+    "numeric_policy": "exact finite decimals; orientation conversion deferred",
+    "operation": "input_inspection_only_not_a_plan_run",
+    "parameter_trace": [
+      {
+        "exact_value": "125e-3",
+        "field": "epsilon",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json:epsilon"
+      },
+      {
+        "exact_value": "1e-1",
+        "field": "robot_leg",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json:robot_leg"
+      },
+      {
+        "exact_value": "10000",
+        "field": "max_boxes",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json:max_boxes"
+      },
+      {
+        "exact_value": "-1",
+        "field": "domain.min[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "1",
+        "field": "domain.max[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "-1",
+        "field": "domain.min[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "1",
+        "field": "domain.max[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "-1",
+        "field": "domain.min[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "1",
+        "field": "domain.max[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "-75e-2",
+        "field": "start.position[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "-75e-2",
+        "field": "start.position[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "-75e-2",
+        "field": "start.position[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "1",
+        "field": "start.orientation[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "start.orientation[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "start.orientation[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "start.orientation[3]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "75e-2",
+        "field": "goal.position[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "75e-2",
+        "field": "goal.position[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "75e-2",
+        "field": "goal.position[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "1",
+        "field": "goal.orientation[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "goal.orientation[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "goal.orientation[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      },
+      {
+        "exact_value": "1",
+        "field": "goal.orientation[3]",
+        "source": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      }
+    ],
+    "planner_available": false,
+    "planning_input_complete": true,
+    "requested_heuristic_metadata": "",
+    "robot_leg_exact": "1e-1",
+    "sources": [
+      {
+        "bytes": 1929,
+        "fnv1a64_noncryptographic": "e284cf9184ba55a9",
+        "path": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json"
+      }
+    ],
+    "start": {
+      "orientation_encoding": "RAW_QUATERNION_WXYZ_UNNORMALIZED",
+      "orientation_exact": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "position_exact": [
+        "-75e-2",
+        "-75e-2",
+        "-75e-2"
+      ]
+    },
+    "warnings": []
+  },
+  "seconds": 1.0918778,
+  "segments": [
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 9,
+      "from": 0,
+      "to": 1
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 9,
+      "from": 1,
+      "to": 2
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 10,
+      "from": 2,
+      "to": 3
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 10,
+      "from": 3,
+      "to": 4
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 12,
+      "from": 4,
+      "to": 5
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 12,
+      "from": 5,
+      "to": 6
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 27,
+      "from": 6,
+      "to": 7
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 27,
+      "from": 7,
+      "to": 8
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 28,
+      "from": 8,
+      "to": 9
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 28,
+      "from": 9,
+      "to": 10
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 32,
+      "from": 10,
+      "to": 11
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 32,
+      "from": 11,
+      "to": 12
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 38,
+      "from": 12,
+      "to": 13
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 38,
+      "from": 13,
+      "to": 14
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 18,
+      "from": 14,
+      "to": 15
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 18,
+      "from": 15,
+      "to": 16
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 20,
+      "from": 16,
+      "to": 17
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 20,
+      "from": 17,
+      "to": 18
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 24,
+      "from": 18,
+      "to": 19
+    },
+    {
+      "across_cell": null,
+      "chart_identification": false,
+      "free_cell": 24,
+      "from": 19,
+      "to": 20
+    }
+  ],
+  "status": "PATH",
+  "total_nodes": 41,
+  "waypoints": [
+    {
+      "chart": 0,
+      "endpoint_reference": 0,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "-75e-2",
+        "-75e-2",
+        "-75e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "-75e-2",
+        "-75e-2",
+        "-75e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "-5e-1",
+        "-75e-2",
+        "-75e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "-25e-2",
+        "-75e-2",
+        "-75e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "-25e-2",
+        "-5e-1",
+        "-75e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "-25e-2",
+        "-25e-2",
+        "-75e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "0",
+        "-25e-2",
+        "-75e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "25e-2",
+        "-25e-2",
+        "-75e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "5e-1",
+        "-25e-2",
+        "-75e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "75e-2",
+        "-25e-2",
+        "-75e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "75e-2",
+        "-25e-2",
+        "-5e-1"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "75e-2",
+        "-25e-2",
+        "-25e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "75e-2",
+        "0",
+        "-25e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "75e-2",
+        "25e-2",
+        "-25e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "75e-2",
+        "25e-2",
+        "0"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "75e-2",
+        "25e-2",
+        "25e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "75e-2",
+        "5e-1",
+        "25e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "75e-2",
+        "75e-2",
+        "25e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "75e-2",
+        "75e-2",
+        "5e-1"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": -1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "translation_exact": [
+        "75e-2",
+        "75e-2",
+        "75e-2"
+      ]
+    },
+    {
+      "chart": 0,
+      "endpoint_reference": 1,
+      "homogeneous_quaternion_exact_or_endpoint_preview": [
+        "-1",
+        "0",
+        "0",
+        "-1"
+      ],
+      "translation_exact": [
+        "75e-2",
+        "75e-2",
+        "75e-2"
+      ]
+    }
+  ]
+}

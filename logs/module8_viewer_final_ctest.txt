@@ -1,0 +1,7 @@
+Test project D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc
+    Start 53: native_viewer_end_to_end
+1/1 Test #53: native_viewer_end_to_end .........   Passed    1.54 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   1.68 sec

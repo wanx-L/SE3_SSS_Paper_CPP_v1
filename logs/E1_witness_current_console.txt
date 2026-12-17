@@ -1,0 +1,2 @@
+FREE-cover segment=3 sample=0 nodes=1
+FREE-cover segment=3 sample=10 nodes=241

@@ -1,0 +1,97 @@
+Test project D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc
+      Start  1: scaffold_status
+ 1/46 Test  #1: scaffold_status ......................   Passed    0.02 sec
+      Start  2: dependency_report
+ 2/46 Test  #2: dependency_report ....................   Passed    0.02 sec
+      Start  3: reject_unimplemented_scene_option
+ 3/46 Test  #3: reject_unimplemented_scene_option ....   Passed    0.02 sec
+      Start  4: input_vertices_object.json
+ 4/46 Test  #4: input_vertices_object.json ...........   Passed    0.06 sec
+      Start  5: input_faces_object.json
+ 5/46 Test  #5: input_faces_object.json ..............   Passed    0.02 sec
+      Start  6: input_nested_duplicate.json
+ 6/46 Test  #6: input_nested_duplicate.json ..........   Passed    0.02 sec
+      Start  7: input_preserve_input_orientation
+ 7/46 Test  #7: input_preserve_input_orientation .....   Passed    0.02 sec
+      Start  8: input_decimal_oracle
+ 8/46 Test  #8: input_decimal_oracle .................   Passed    0.03 sec
+      Start  9: input_decimal
+ 9/46 Test  #9: input_decimal ........................   Passed    0.02 sec
+      Start 10: input_integer
+10/46 Test #10: input_integer ........................   Passed    0.02 sec
+      Start 11: input_triangle
+11/46 Test #11: input_triangle .......................   Passed    0.01 sec
+      Start 12: input_tiny_triangle
+12/46 Test #12: input_tiny_triangle ..................   Passed    0.02 sec
+      Start 13: input_noff
+13/46 Test #13: input_noff ...........................   Passed    0.02 sec
+      Start 14: input_cube
+14/46 Test #14: input_cube ...........................   Passed    0.02 sec
+      Start 15: input_exact_json
+15/46 Test #15: input_exact_json .....................   Passed    0.02 sec
+      Start 16: input_huge_json
+16/46 Test #16: input_huge_json ......................   Passed    0.02 sec
+      Start 17: input_override
+17/46 Test #17: input_override .......................   Passed    0.02 sec
+      Start 18: input_features
+18/46 Test #18: input_features .......................   Passed    0.02 sec
+      Start 19: input_zero.off
+19/46 Test #19: input_zero.off .......................   Passed    0.02 sec
+      Start 20: input_bad_index.off
+20/46 Test #20: input_bad_index.off ..................   Passed    0.02 sec
+      Start 21: input_duplicate.off
+21/46 Test #21: input_duplicate.off ..................   Passed    0.02 sec
+      Start 22: input_polygon.off
+22/46 Test #22: input_polygon.off ....................   Passed    0.02 sec
+      Start 23: input_fan.off
+23/46 Test #23: input_fan.off ........................   Passed    0.02 sec
+      Start 24: input_nonmanifold.off
+24/46 Test #24: input_nonmanifold.off ................   Passed    0.02 sec
+      Start 25: input_degenerate.cube
+25/46 Test #25: input_degenerate.cube ................   Passed    0.02 sec
+      Start 26: input_cube_trailing.cube
+26/46 Test #26: input_cube_trailing.cube .............   Passed    0.02 sec
+      Start 27: input_unknown_point.json
+27/46 Test #27: input_unknown_point.json .............   Passed    0.02 sec
+      Start 28: input_duplicate_key.json
+28/46 Test #28: input_duplicate_key.json .............   Passed    0.02 sec
+      Start 29: input_malformed.json
+29/46 Test #29: input_malformed.json .................   Passed    0.02 sec
+      Start 30: input_trailing.json
+30/46 Test #30: input_trailing.json ..................   Passed    0.02 sec
+      Start 31: input_tag_string.json
+31/46 Test #31: input_tag_string.json ................   Passed    0.02 sec
+      Start 32: input_zero_quaternion.json
+32/46 Test #32: input_zero_quaternion.json ...........   Passed    0.02 sec
+      Start 33: input_outside.json
+33/46 Test #33: input_outside.json ...................   Passed    0.02 sec
+      Start 34: input_bad_budget.json
+34/46 Test #34: input_bad_budget.json ................   Passed    0.02 sec
+      Start 35: input_leading_zero.json
+35/46 Test #35: input_leading_zero.json ..............   Passed    0.02 sec
+      Start 36: subdivision_independent_oracle
+36/46 Test #36: subdivision_independent_oracle .......   Passed   38.34 sec
+      Start 37: rotation_certified_bounds
+37/46 Test #37: rotation_certified_bounds ............   Passed   35.93 sec
+      Start 38: rotation_cli_help
+38/46 Test #38: rotation_cli_help ....................   Passed    0.03 sec
+      Start 39: footprint_exact_geometry
+39/46 Test #39: footprint_exact_geometry .............   Passed    2.41 sec
+      Start 40: footprint_cli_root
+40/46 Test #40: footprint_cli_root ...................   Passed    0.09 sec
+      Start 41: footprint_reject_fifth_chart
+41/46 Test #41: footprint_reject_fifth_chart .........   Passed    0.04 sec
+      Start 42: footprint_reject_empty_step
+42/46 Test #42: footprint_reject_empty_step ..........   Passed    0.04 sec
+      Start 43: collision_exact_foundations
+43/46 Test #43: collision_exact_foundations ..........   Passed    0.89 sec
+      Start 44: collision_obstacle_semantics
+44/46 Test #44: collision_obstacle_semantics .........   Passed    0.12 sec
+      Start 45: collision_distance_fraction_oracle
+45/46 Test #45: collision_distance_fraction_oracle ...   Passed    2.38 sec
+      Start 46: collision_obstacle_cli
+46/46 Test #46: collision_obstacle_cli ...............   Passed    0.03 sec
+
+100% tests passed out of 46
+
+Total Test time (real) =  81.24 sec

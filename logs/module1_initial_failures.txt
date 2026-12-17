@@ -1,0 +1,7 @@
+模块1首次尝试及修正（2026-11-27）
+A. 文件权限：目标新目录虽获write授权，但首次mkdir仍返回WinError 5。随后只对创建指定新工程的生成命令申请提升权限并成功；未写旧项目。
+B. 首次CMake配置：find_package(Eigen3 3.3 REQUIRED NO_MODULE)找到C:/msys64/ucrt64/share/eigen3/cmake/Eigen3Config.cmake，实际5.0.1；版本不兼容而退出1。未删改全局Eigen配置。
+C. 调整脚本的一次调用工作目录错误：在新工程下引用work/eigenfix.py，因该临时脚本实际位于Codex工作目录而失败。改从正确工作目录执行；未影响算法或旧工程。
+D. 依赖修正：为Eigen源码头文件树提供显式PAPER_SSS_EIGEN_SOURCE_DIR选项；本机预设指向D:/eigen-3.4.0，创建Eigen3::Eigen导入接口目标。最终实际报告Eigen=3.4.0。
+E. 首次编译后__cplusplus报告199711：MSVC默认宏报告方式所致；加入/Zc:__cplusplus，并在project_info.cpp加static_assert(__cplusplus>=201703L)。重新构建后报告201703。
+F. 可视化依赖：独立ON配置因完整libigl源码未提供而失败，具体记录见module1_viewer_check.txt；没有自动下载。

@@ -1,0 +1,236 @@
+{
+  "collision_available": false,
+  "domain_exact": [
+    [
+      "-4",
+      "-4",
+      "-4"
+    ],
+    [
+      "4",
+      "4",
+      "4"
+    ]
+  ],
+  "epsilon_exact": "1e-1",
+  "goal": {
+    "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES_UNCONVERTED",
+    "orientation_exact": [
+      "18e1",
+      "0",
+      "0"
+    ],
+    "position_exact": [
+      "35e-1",
+      "35e-1",
+      "35e-1"
+    ]
+  },
+  "heuristic_implemented": false,
+  "max_boxes": 10000,
+  "meshes": [
+    {
+      "boundary_edges": 0,
+      "closed": true,
+      "components": 1,
+      "diagnostic_orientation_changes": 0,
+      "edges": 18,
+      "input_faces_preserved": true,
+      "input_orientation_consistent": true,
+      "name": "wall12",
+      "reoriented_faces": 0,
+      "self_intersections_checked": false,
+      "solid_semantics_verified": false,
+      "triangles": 12,
+      "unused_vertices": 0,
+      "vertices": 8
+    },
+    {
+      "boundary_edges": 0,
+      "closed": true,
+      "components": 1,
+      "diagnostic_orientation_changes": 0,
+      "edges": 18,
+      "input_faces_preserved": true,
+      "input_orientation_consistent": true,
+      "name": "wall13",
+      "reoriented_faces": 0,
+      "self_intersections_checked": false,
+      "solid_semantics_verified": false,
+      "triangles": 12,
+      "unused_vertices": 0,
+      "vertices": 8
+    },
+    {
+      "boundary_edges": 0,
+      "closed": true,
+      "components": 1,
+      "diagnostic_orientation_changes": 0,
+      "edges": 18,
+      "input_faces_preserved": true,
+      "input_orientation_consistent": true,
+      "name": "wall14",
+      "reoriented_faces": 0,
+      "self_intersections_checked": false,
+      "solid_semantics_verified": false,
+      "triangles": 12,
+      "unused_vertices": 0,
+      "vertices": 8
+    }
+  ],
+  "module": 2,
+  "named_edges": 0,
+  "named_faces": 0,
+  "named_points": 0,
+  "numeric_policy": "exact finite decimals; orientation conversion deferred",
+  "parameter_trace": [
+    {
+      "exact_value": "1e-1",
+      "field": "epsilon",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json:epsilon"
+    },
+    {
+      "exact_value": "1",
+      "field": "robot_leg",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json:edgeL"
+    },
+    {
+      "exact_value": "10000",
+      "field": "max_boxes",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json:ExpandLimit"
+    },
+    {
+      "exact_value": "-4",
+      "field": "domain.min[0]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "4",
+      "field": "domain.max[0]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "-4",
+      "field": "domain.min[1]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "4",
+      "field": "domain.max[1]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "-4",
+      "field": "domain.min[2]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "4",
+      "field": "domain.max[2]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "-35e-1",
+      "field": "start.position[0]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "-35e-1",
+      "field": "start.position[1]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "-35e-1",
+      "field": "start.position[2]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "0",
+      "field": "start.orientation[0]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "0",
+      "field": "start.orientation[1]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "0",
+      "field": "start.orientation[2]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "35e-1",
+      "field": "goal.position[0]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "35e-1",
+      "field": "goal.position[1]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "35e-1",
+      "field": "goal.position[2]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "18e1",
+      "field": "goal.orientation[0]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "0",
+      "field": "goal.orientation[1]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "exact_value": "0",
+      "field": "goal.orientation[2]",
+      "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    }
+  ],
+  "planner_available": false,
+  "planning_input_complete": true,
+  "requested_heuristic_metadata": "rand",
+  "robot_leg_exact": "1",
+  "sources": [
+    {
+      "bytes": 698,
+      "fnv1a64_noncryptographic": "56759061fac70fca",
+      "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json"
+    },
+    {
+      "bytes": 187,
+      "fnv1a64_noncryptographic": "cb8466af85460a35",
+      "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall12.off"
+    },
+    {
+      "bytes": 245,
+      "fnv1a64_noncryptographic": "aa6953cc5e4bf117",
+      "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall13.off"
+    },
+    {
+      "bytes": 187,
+      "fnv1a64_noncryptographic": "30f8eeed30a46785",
+      "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall14.off"
+    }
+  ],
+  "start": {
+    "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES_UNCONVERTED",
+    "orientation_exact": [
+      "0",
+      "0",
+      "0"
+    ],
+    "position_exact": [
+      "-35e-1",
+      "-35e-1",
+      "-35e-1"
+    ]
+  },
+  "warnings": [
+    "JSON // comments accepted and original bytes retained",
+    "Qtype retained as input metadata; no heuristic/search module implemented"
+  ]
+}

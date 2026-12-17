@@ -1,0 +1,13 @@
+Test project D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc
+    Start 49: collision_soft_predicate_states
+1/4 Test #49: collision_soft_predicate_states ............   Passed    0.10 sec
+    Start 51: collision_deep_generated_cell
+2/4 Test #51: collision_deep_generated_cell ..............   Passed    1.29 sec
+    Start 52: planner_SSS_certificates
+3/4 Test #52: planner_SSS_certificates ...................   Passed    1.76 sec
+    Start 54: viewer_exact_roundtrip_and_bigint_oracle
+4/4 Test #54: viewer_exact_roundtrip_and_bigint_oracle ...   Passed    0.51 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   3.89 sec

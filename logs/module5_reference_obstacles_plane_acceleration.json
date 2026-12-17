@@ -1,0 +1,240 @@
+[
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json",
+    "input_sha256": "7ebdf09d06948e975312c853cfe8d365cb90f49bfcd7ce1f4ce2607563a3b1bf",
+    "exit_code": 0,
+    "seconds": 0.5395,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 76,
+      "closed_solids": 2,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.2.json",
+    "input_sha256": "c9c34e35a922d747c08b1e65bf63ddd75762298eebe61c534a5a4233e16fe0a5",
+    "exit_code": 0,
+    "seconds": 0.5367,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 76,
+      "closed_solids": 2,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.3.json",
+    "input_sha256": "5f527670fb8718b6dc45bfc13ec4dbc315b0956d20264a6aaa4a1e7e15d37fea",
+    "exit_code": 0,
+    "seconds": 0.5383,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 76,
+      "closed_solids": 2,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.4.json",
+    "input_sha256": "d736a9332c357fc08df458772e9aea8ec43db6f449a9f8a3df70fe52dad8c0bc",
+    "exit_code": 0,
+    "seconds": 0.5439,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 76,
+      "closed_solids": 2,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json",
+    "input_sha256": "32c186da246103180e3999e6b0bff7a06b54c15a89826a9f94413811817766bb",
+    "exit_code": 0,
+    "seconds": 1.2362,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 190,
+      "closed_solids": 5,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json",
+    "input_sha256": "9d9bf0f08df716790e0d61572fefcea0907d8f79a94268365e6f62cf0a4ccdac",
+    "exit_code": 0,
+    "seconds": 1.5269,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 228,
+      "closed_solids": 6,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.2.json",
+    "input_sha256": "8978a45efc1637d7b0765edbc0ae68ce9a31f90fc4fe7384f507a5297cc58a16",
+    "exit_code": 0,
+    "seconds": 1.5276,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 228,
+      "closed_solids": 6,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.4.json",
+    "input_sha256": "e060d6fcf289fa591b02dbabacf3ca998015fe7b5d79953c174f78ad038eab0f",
+    "exit_code": 0,
+    "seconds": 1.5134,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 228,
+      "closed_solids": 6,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.1.json",
+    "input_sha256": "0de125a6c75980457e3ea4bbc55d00e325a418a687072dcada33c549fbf6ae8a",
+    "exit_code": 0,
+    "seconds": 1.5175,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 228,
+      "closed_solids": 6,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.2.json",
+    "input_sha256": "57856dc787c3c2247c14fb4fae98946dac1d41285870fe55f50d72a7264a8efe",
+    "exit_code": 0,
+    "seconds": 1.5265,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 228,
+      "closed_solids": 6,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.4.json",
+    "input_sha256": "315e511bcc0e556fe10f3fd8d20032a84587e8e0ce88cd9de81cea007de5cb66",
+    "exit_code": 0,
+    "seconds": 1.5182,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 228,
+      "closed_solids": 6,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.1.json",
+    "input_sha256": "ae9b3d12783dfb1d2c066772751bac3ebab83a759c8a8a4d42035d0e4e69d151",
+    "exit_code": 0,
+    "seconds": 21.0153,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 152,
+      "closed_solids": 4,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.2.json",
+    "input_sha256": "d7d79f226e12097734f2e15bbc2acba723d82d1a84810af158c0758327b4327f",
+    "exit_code": 0,
+    "seconds": 20.9376,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 152,
+      "closed_solids": 4,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.4.json",
+    "input_sha256": "5a043740047fddf1850ed969c55e403377e11a694a0e618618867bb36b0a3e39",
+    "exit_code": 0,
+    "seconds": 21.0659,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 152,
+      "closed_solids": 4,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.1.json",
+    "input_sha256": "7f7345353f6226a229d3a399936bb0379431a251163da607f02529d902771118",
+    "exit_code": 0,
+    "seconds": 20.9717,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 152,
+      "closed_solids": 4,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.2.json",
+    "input_sha256": "00402ef7a7a9ed14d0b6a15f6bb6e02fa8f07c17a635b0a50ff2536dd70a4296",
+    "exit_code": 0,
+    "seconds": 20.9307,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 152,
+      "closed_solids": 4,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.4.json",
+    "input_sha256": "25ebad6b450390d4970c65f6d8e9520aa145abb6363392be00a40eca99b693f2",
+    "exit_code": 0,
+    "seconds": 21.014,
+    "report": {
+      "complete_collision_available": false,
+      "semantics": "closed_mesh_even_odd_union;open_mesh_and_named_features_surface",
+      "input_boundary_features": 152,
+      "closed_solids": 4,
+      "start_translation_location": "OUTSIDE",
+      "goal_translation_location": "OUTSIDE"
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  ".gitignore": "2fc4b28b160ee2714355f2ec2bec8c43aa5f709bea6fe81cea0f3c642b0be052",
+  "CMakeLists.txt": "c8dbb7c11eba84ad562f0e3be2acfbb0c88f180ec3161089c69d9f12ee551a94",
+  "CMakePresets.json": "c85731ca1788e5de06815b4a354ef3b2a45fb78fce6380c2d75e7ef3b5f8da5a",
+  "CMakeUserPresets.json": "632624f9a85b79800a8e692609799a4bd84db8bd45dbc765b895311b9be1b690",
+  "README.txt": "a977f6b2c3484f0788ba9b8c316cbd4ec47ecd9a1ddde3505aa0e5001954484e",
+  "工作日志.txt": "1f7b06248631ad69bae0110dead403f6afac63627e3663f9f38c9c943517b119",
+  "cmake\\build_config.hpp.in": "b806687f41d3476117f490e197f9d3fb42c9d10b617a2c5cc83d1e8efa43bf3c",
+  "cmake\\ViewerDependencies.cmake": "460c31cc842447e12995e6778279065a24d3cb6c51d3263ad70f035dda3dfda6",
+  "data\\README.txt": "b28324bba0015a93ed72df1165c4e46c2cc04182a204c4aca040842e33dbfd52",
+  "docs\\实现规范.txt": "d445b42bc2f81f6cce92c0911c1bda790a210b13150a05e5289576e831765635",
+  "docs\\论文对应清单.tsv": "494dd6e7513f38b7c4ba28628a7e19392c4cf79d6853632b33da15c460051a0d",
+  "logs\\module1_build.txt": "d062a2e8a46fb19c25b9f8c81149f422f4ad0b413e57bd63ddfa6bf6c75728c0",
+  "logs\\module1_ctest.txt": "077130d62ce23fa46cf2b6a598c4c2cb675d180d38e52d89f0cb9540115990c1",
+  "logs\\module1_dependencies.txt": "9bae286f94d91e72227f98ac4796d0c54cb028f8151e177e21a27c4f5bcfde0c",
+  "logs\\module1_initial_failures.txt": "652d5f427ad491c5b79291dbe1d760506844184c5c5c0f2255efc2b54957b9d9",
+  "logs\\module1_status.txt": "48e893f630c71d16afe0fd49e2052d33572cc78e900ec39d2c6c15af71692f4a",
+  "logs\\module1_viewer_check.txt": "f50e43058e36168f2ebbb3b284e2455b194921ef44dc08afcb8d4414096025e2",
+  "src\\main.cpp": "63a80bbc54200fca61516df31908ab3805618bb6f27c819f0539de07e61eb3cf",
+  "src\\project_info.cpp": "fa0f292e9d2d8f82d4e19e1162f44d06cf12d457722425f63631044b2f965528",
+  "tests\\README.txt": "f00c2a37b04994d05a8c47444a5d0d8dc0398d19f206d0c542f6262469a39133",
+  "include\\paper_sss\\project_info.hpp": "47238afcf8a991ad71a6ae983138ce872af5a11ccb6b527d5d3b78eabbbb66a7"
+}

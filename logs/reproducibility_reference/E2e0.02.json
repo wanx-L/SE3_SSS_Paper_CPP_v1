@@ -1,0 +1,331 @@
+{
+  "budget_metric": "total materialized SE3 nodes including internal nodes and root",
+  "build_configuration": "Release",
+  "build_version": "1.0.0",
+  "certificate_cells": [],
+  "channel": [],
+  "compiler": "MSVC 19.51.36260.0",
+  "effective_max_nodes": 150000,
+  "effective_max_seconds": 2.0,
+  "endpoint_semantics": "endpoint_reference uses the original input orientation; preview quaternion is an enclosed display value; interiors and portals are exact finite decimals",
+  "epsilon_exact": "2e-2",
+  "expansions": 7,
+  "heuristic": {
+    "fairness": "every 32nd pop from eligible FIFO",
+    "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+    "name": "frontier_depth2_goal_chord_fair32",
+    "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+    "tie_break": "insertion order"
+  },
+  "method": "paper_SSS_TR_exact_soft_predicates",
+  "original_goal": {
+    "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES",
+    "orientation_exact": [
+      "45",
+      "0",
+      "18e1"
+    ]
+  },
+  "original_start": {
+    "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES",
+    "orientation_exact": [
+      "-135",
+      "0",
+      "0"
+    ]
+  },
+  "path_certificate_valid": false,
+  "reason": "wall-clock budget exhausted; not a NO_PATH result",
+  "requested_max_nodes": 150000,
+  "robot_leg_exact": "1",
+  "scene_input_and_sources": {
+    "build_supports_SSS": true,
+    "collision_available": false,
+    "domain_exact": [
+      [
+        "-4",
+        "-4",
+        "-4"
+      ],
+      [
+        "4",
+        "4",
+        "4"
+      ]
+    ],
+    "epsilon_exact": "2e-2",
+    "goal": {
+      "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES_UNCONVERTED",
+      "orientation_exact": [
+        "45",
+        "0",
+        "18e1"
+      ],
+      "position_exact": [
+        "22e-1",
+        "32e-1",
+        "-5e-1"
+      ]
+    },
+    "heuristic_implemented": false,
+    "max_boxes": 150000,
+    "meshes": [
+      {
+        "boundary_edges": 0,
+        "closed": true,
+        "components": 1,
+        "diagnostic_orientation_changes": 12,
+        "edges": 18,
+        "input_faces_preserved": true,
+        "input_orientation_consistent": true,
+        "name": "GarageCeil",
+        "reoriented_faces": 0,
+        "self_intersections_checked": false,
+        "solid_semantics_verified": false,
+        "triangles": 12,
+        "unused_vertices": 0,
+        "vertices": 8
+      },
+      {
+        "boundary_edges": 0,
+        "closed": true,
+        "components": 1,
+        "diagnostic_orientation_changes": 12,
+        "edges": 18,
+        "input_faces_preserved": true,
+        "input_orientation_consistent": true,
+        "name": "GarageGround",
+        "reoriented_faces": 0,
+        "self_intersections_checked": false,
+        "solid_semantics_verified": false,
+        "triangles": 12,
+        "unused_vertices": 0,
+        "vertices": 8
+      },
+      {
+        "boundary_edges": 0,
+        "closed": true,
+        "components": 1,
+        "diagnostic_orientation_changes": 12,
+        "edges": 18,
+        "input_faces_preserved": true,
+        "input_orientation_consistent": true,
+        "name": "PreCornerWall",
+        "reoriented_faces": 0,
+        "self_intersections_checked": false,
+        "solid_semantics_verified": false,
+        "triangles": 12,
+        "unused_vertices": 0,
+        "vertices": 8
+      },
+      {
+        "boundary_edges": 0,
+        "closed": true,
+        "components": 1,
+        "diagnostic_orientation_changes": 12,
+        "edges": 18,
+        "input_faces_preserved": true,
+        "input_orientation_consistent": true,
+        "name": "GaragePillar",
+        "reoriented_faces": 0,
+        "self_intersections_checked": false,
+        "solid_semantics_verified": false,
+        "triangles": 12,
+        "unused_vertices": 0,
+        "vertices": 8
+      },
+      {
+        "boundary_edges": 0,
+        "closed": true,
+        "components": 1,
+        "diagnostic_orientation_changes": 12,
+        "edges": 18,
+        "input_faces_preserved": true,
+        "input_orientation_consistent": true,
+        "name": "GarageGate",
+        "reoriented_faces": 0,
+        "self_intersections_checked": false,
+        "solid_semantics_verified": false,
+        "triangles": 12,
+        "unused_vertices": 0,
+        "vertices": 8
+      }
+    ],
+    "module": 2,
+    "named_edges": 0,
+    "named_faces": 0,
+    "named_points": 0,
+    "numeric_policy": "exact finite decimals; orientation conversion deferred",
+    "operation": "input_inspection_only_not_a_plan_run",
+    "parameter_trace": [
+      {
+        "exact_value": "2e-2",
+        "field": "epsilon",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json:epsilon"
+      },
+      {
+        "exact_value": "1",
+        "field": "robot_leg",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json:edgeL"
+      },
+      {
+        "exact_value": "150000",
+        "field": "max_boxes",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json:ExpandLimit"
+      },
+      {
+        "exact_value": "-4",
+        "field": "domain.min[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "4",
+        "field": "domain.max[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "-4",
+        "field": "domain.min[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "4",
+        "field": "domain.max[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "-4",
+        "field": "domain.min[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "4",
+        "field": "domain.max[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "-32e-1",
+        "field": "start.position[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "-22e-1",
+        "field": "start.position[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "-5e-1",
+        "field": "start.position[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "-135",
+        "field": "start.orientation[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "start.orientation[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "start.orientation[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "22e-1",
+        "field": "goal.position[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "32e-1",
+        "field": "goal.position[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "-5e-1",
+        "field": "goal.position[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "45",
+        "field": "goal.orientation[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "goal.orientation[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "exact_value": "18e1",
+        "field": "goal.orientation[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      }
+    ],
+    "planner_available": false,
+    "planning_input_complete": true,
+    "requested_heuristic_metadata": "rec",
+    "robot_leg_exact": "1",
+    "sources": [
+      {
+        "bytes": 568,
+        "fnv1a64_noncryptographic": "a0a469702ad35db3",
+        "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json"
+      },
+      {
+        "bytes": 199,
+        "fnv1a64_noncryptographic": "f95715de2f8df6d9",
+        "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Environment\\Corredor.json"
+      },
+      {
+        "bytes": 30,
+        "fnv1a64_noncryptographic": "2285c51b34af03ea",
+        "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GarageCeil.cube"
+      },
+      {
+        "bytes": 32,
+        "fnv1a64_noncryptographic": "9cd9cac7a332a250",
+        "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GarageGround.cube"
+      },
+      {
+        "bytes": 34,
+        "fnv1a64_noncryptographic": "7b4a3e54e644541d",
+        "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\PreCornerWall.cube"
+      },
+      {
+        "bytes": 31,
+        "fnv1a64_noncryptographic": "51171f39c0d1074b",
+        "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GaragePillar.cube"
+      },
+      {
+        "bytes": 31,
+        "fnv1a64_noncryptographic": "7669b1d23e32a52c",
+        "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GarageGate.cube"
+      }
+    ],
+    "start": {
+      "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES_UNCONVERTED",
+      "orientation_exact": [
+        "-135",
+        "0",
+        "0"
+      ],
+      "position_exact": [
+        "-32e-1",
+        "-22e-1",
+        "-5e-1"
+      ]
+    },
+    "warnings": [
+      "JSON // comments accepted and original bytes retained",
+      "Qtype retained as metadata; SSS uses documented frontier_depth2_goal_chord_fair32 heuristic"
+    ]
+  },
+  "seconds": 2.0193964,
+  "segments": [],
+  "status": "TIME_BUDGET_EXHAUSTED",
+  "total_nodes": 53,
+  "waypoints": []
+}

@@ -1,0 +1,33 @@
+12:46:45 native viewer started
+12:46:45 selected_R3 Tdepth=3 center=-5625e-4, -1875e-4, -1875e-4
+12:46:45 loaded D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\logs/native_smoke_scene.json epsilon=375e-4 faces=0
+12:46:45 selected_R3 Tdepth=4 center=-65625e-5, -28125e-5, -28125e-5
+12:46:45 research_T_split depth=4
+12:46:45 selected_R3 Tdepth=5 center=-703125e-6, -328125e-6, -328125e-6
+12:46:45 research_T_split depth=5
+12:46:45 selected_R3 Tdepth=6 center=-7265625e-7, -3515625e-7, -3515625e-7
+12:46:45 research_T_split depth=6
+12:46:45 selected_R3 Tdepth=7 center=-73828125e-8, -36328125e-8, -36328125e-8
+12:46:45 research_T_split depth=7
+12:46:45 selected_R3 Tdepth=8 center=-744140625e-9, -369140625e-9, -369140625e-9
+12:46:45 research_T_split depth=8
+12:46:45 selected_R3 Tdepth=9 center=-7470703125e-10, -3720703125e-10, -3720703125e-10
+12:46:45 research_T_split depth=9
+12:46:45 selected_SO3 0,0,7,0
+12:46:45 research_R_split 0,0,7,0
+12:46:45 selected_SO3 0,0,7,0,0
+12:46:45 research_R_split 0,0,7,0,0
+12:46:45 selected_SO3 0,0,7,0,0,0
+12:46:45 research_R_split 0,0,7,0,0,0
+12:46:45 selected_SO3 0,0,7,0,0,0,0
+12:46:45 research_R_split 0,0,7,0,0,0,0
+12:46:45 selected_SO3 0,0,7,0,0,0,0,0
+12:46:45 research_R_split 0,0,7,0,0,0,0,0
+12:46:45 selected_SO3 0,0,7,0,0,0,0,0,0
+12:46:45 research_R_split 0,0,7,0,0,0,0,0,0
+12:46:45 selected_SO3 0,0,7,0,0,0,0,0,0,0
+12:46:45 research_R_split 0,0,7,0,0,0,0,0,0,0
+12:46:45 SSS_start epsilon=625e-4 max_nodes=5000 max_seconds=30.000000 heuristic=frontier_depth2_goal_chord_fair32
+12:46:45 SSS_finished status=PATH nodes=1 seconds=0.000918
+12:46:45 result certificate=1
+12:46:46 user_cancel

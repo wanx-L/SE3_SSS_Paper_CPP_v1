@@ -1,0 +1,4 @@
+Compiler: MSVC 19.51.36260.0
+C++ standard: 201703
+Eigen: 3.4.0
+Native viewer dependencies: NOT_VALIDATED

@@ -1,0 +1,17 @@
+{
+  "include/paper_sss/subdivision.hpp": "70589fdb605cf5d6c81c7a5c5306c40a0a2695cef11008ee09763cbe94d8c120",
+  "src/subdivision.cpp": "312c340117f9eba52c343e13fc601c47f0df57becb2b4ddd1b05eeee0224dda9",
+  "include/paper_sss/rotation_bounds.hpp": "913f0faba8b89b59b5e1a7bed7011377d1d78b89d06753db5ac8734f856e7663",
+  "src/rotation_bounds.cpp": "89a35f297546d61526162ce043a6446bd898217c04090fe47c677af935252a73",
+  "include/paper_sss/exact_decimal.hpp": "76455bc4f651fd05f2d672fce7ac1941d0ab3b19dc309649df1ed8a80c90826e",
+  "src/exact_decimal.cpp": "32460f18d78a7bf419cf03c650dae350099c0861ac67f07c1dd8589bcf4cd86f",
+  "src/main.cpp": "a33fb93a6853d539b104844fa88e5501d02ed43288f757b399dc2759f24186ba",
+  "include/paper_sss/project_info.hpp": "1b1d020da829e54f0e21351b4cdaaa107d76981bf1cd17f1cc90426e4b999d89",
+  "src/project_info.cpp": "85ef3d3b147e9f8436223276363558d8600e9a0d164832b0a481337121965302",
+  "CMakeLists.txt": "668658fb4976039b2b99d87682d72367fa4827eda41164affc5487a3443f9095",
+  "tests/test_subdivision.cpp": "5a0144b727914ccd37bf6d209ee0853233de36c377d832781283ddecccabd1bc",
+  "tests/test_rotation.cpp": "7fd03bbb46ce895477dab5584639bcbea19a03b7a44369f1685f6d5869416a76",
+  "tests/generate_rotation_oracle.py": "7d3ca102dcfe12669be0d22f5963f781c9891280e8a0001847537c7607626536",
+  "tests/fixtures/rotation_oracle.txt": "da40e915b2246d66da62a7c4badb8791f06eeeb153fb5c2c1cfa2415ba6df3d8",
+  "tests/verify_rotation_inputs.py": "5e3f033e30f0ec2cab3e7248ad1e3fa5c0584f8019a2a456b3288f7a76e3388f"
+}

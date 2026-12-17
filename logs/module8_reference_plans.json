@@ -1,0 +1,210 @@
+[
+  {
+    "file": "E1e0.1.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 681,
+    "seconds": 2.0007775,
+    "certificate": false
+  },
+  {
+    "file": "E1e0.2.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 689,
+    "seconds": 2.0005409,
+    "certificate": false
+  },
+  {
+    "file": "E1e0.3.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 681,
+    "seconds": 2.0004813,
+    "certificate": false
+  },
+  {
+    "file": "E1e0.4.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 673,
+    "seconds": 2.0028907,
+    "certificate": false
+  },
+  {
+    "file": "E2e0.02.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 61,
+    "seconds": 2.0000981,
+    "certificate": false
+  },
+  {
+    "file": "E3e0.1.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 241,
+    "seconds": 2.004809,
+    "certificate": false
+  },
+  {
+    "file": "E3e0.2.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 233,
+    "seconds": 2.0028694,
+    "certificate": false
+  },
+  {
+    "file": "E3e0.4.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 241,
+    "seconds": 2.0063471,
+    "certificate": false
+  },
+  {
+    "file": "E3r0.1.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 241,
+    "seconds": 2.0055955,
+    "certificate": false
+  },
+  {
+    "file": "E3r0.2.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 241,
+    "seconds": 2.0020408,
+    "certificate": false
+  },
+  {
+    "file": "E3r0.4.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 233,
+    "seconds": 2.0009143,
+    "certificate": false
+  },
+  {
+    "file": "E4e0.1.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 41,
+    "seconds": 2.0001226,
+    "certificate": false
+  },
+  {
+    "file": "E4e0.2.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 41,
+    "seconds": 2.0001256,
+    "certificate": false
+  },
+  {
+    "file": "E4e0.4.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 41,
+    "seconds": 2.0001286,
+    "certificate": false
+  },
+  {
+    "file": "E4r0.1.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 41,
+    "seconds": 2.0000831,
+    "certificate": false
+  },
+  {
+    "file": "E4r0.2.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 41,
+    "seconds": 2.0001162,
+    "certificate": false
+  },
+  {
+    "file": "E4r0.4.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 41,
+    "seconds": 2.0001017,
+    "certificate": false
+  },
+  {
+    "file": "E5e0.1.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 49,
+    "seconds": 2.0011506,
+    "certificate": false
+  },
+  {
+    "file": "E5e0.2.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 57,
+    "seconds": 2.0000885,
+    "certificate": false
+  },
+  {
+    "file": "E5e0.4.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 57,
+    "seconds": 2.0000884,
+    "certificate": false
+  },
+  {
+    "file": "E5r0.1.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 57,
+    "seconds": 2.0009281,
+    "certificate": false
+  },
+  {
+    "file": "E5r0.2.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 57,
+    "seconds": 2.0024823,
+    "certificate": false
+  },
+  {
+    "file": "E5r0.4.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 57,
+    "seconds": 2.0002209,
+    "certificate": false
+  },
+  {
+    "file": "E6e0.1.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 297,
+    "seconds": 2.0020156,
+    "certificate": false
+  },
+  {
+    "file": "E7e0.1.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 93,
+    "seconds": 2.0001125,
+    "certificate": false
+  },
+  {
+    "file": "example.json",
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "nodes": 61,
+    "seconds": 2.0000749,
+    "certificate": false
+  }
+]

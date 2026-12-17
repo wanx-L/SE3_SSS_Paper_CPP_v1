@@ -1,0 +1,5 @@
+10:11:56 native viewer started
+10:11:56 selected_R3 Tdepth=3 center=-35e-1, -35e-1, -35e-1
+10:11:56 loaded D:\刘严烁\keyanxunlian\6DOF_Robot-main/Input/E4r0.2.json epsilon=2e-1 faces=48
+10:11:58 pose FREE exact filled robot triangle is disjoint from obstacle boundary and origin is outside solids
+10:12:01 user_cancel

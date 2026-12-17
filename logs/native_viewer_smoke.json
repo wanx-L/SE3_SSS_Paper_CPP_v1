@@ -1,0 +1,11 @@
+{
+  "passed":true,
+  "epsilonApplied":"625e-4",
+  "R3depth":9,
+  "Rdepth":9,
+  "charts":4,
+  "brightPixels":9953,
+  "robotFrames":1,
+  "instancedBoxes":true,
+  "OpenGL":"4.6.0 - Build 32.0.101.7084"
+}

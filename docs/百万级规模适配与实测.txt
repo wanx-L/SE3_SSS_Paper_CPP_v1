@@ -1,0 +1,111 @@
+百万级盒子适配记录 — 2026-11-27
+工程：D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1
+本次授权与约束：用户提醒实际分割可能为百万量级；按真实规模修改存储、显示及更新流程，继续写本机详细日志。本次未改论文TR、epsilon判据、四查询碰撞公式或几何相切规则。
+
+1. 本机实际压力测试与范围
+新增tests/benchmark_million.cpp和CTest scalability_million_structure_and_GPU。
+生成SE3乘积树：T均匀细分3层，共512个平移叶；每个平移叶分为4个旋转图册，每个图册内再细分3层。
+因此真实物化SE3节点1,198,665个，叶盒1,048,576个；T模板585个、R模板2341个。不是把一个盒的计数标签改成一百万。
+另外生成100×100×100=1,000,000个独立三维显示盒，全部放入实际OpenGL实例缓冲，要求实际绘制数量为1,000,000、glGetError无错误、图像亮像素>100。
+相机距离6，视口1600×1000；所有百万显示盒通过本次视锥和像素检查，未用省略绝大多数盒子的结果冒充全量绘制。
+绘图计时前后调用glFinish；缓存帧取3次平均，不包括屏幕垂直同步。实际可见窗口、其它显卡/分辨率/驱动或同时计算会有不同耗时。
+最终实测原始数值在logs/million_benchmark.json。最终完整Release回归55/55通过，12.77秒，见logs/million_ctest.txt。
+本次最终一轮代表数值：
+  乘积树构建：0.1269022秒；结构阶段进程私有内存156,880,896字节。
+  局部T查询：0.0015091秒，返回2048个相关旋转叶；实际SO3截面生成0.0030923秒。
+  128次邻居查询：0.0203671秒，返回1440项；每项另检查确实为facet邻居。
+  仅生成16个T显示盒的快照：1000次平均0.0000086685秒，截取数量和总符合数量分开计算。
+  分类缓存：对1,048,576个叶调用SoftClassifier::classify，连同祖先缓存1,198,665项；用空环境FREE祖先继承，耗时0.0627782秒，分页缓存自身115,132,568字节，分类后私有内存282,255,360字节。
+  旋转footprint LRU：1025个不同R节点及一次被驱逐节点重算，1.9782694秒；缓存保持1024项，重算半径和中心与驱逐前精确相等。
+  全百万显示盒：首次上传加绘制0.150019秒；随后缓存帧平均0.057118秒，约17.5帧/秒。
+  拖动预览：按全数据索引均匀抽取20,000盒，首帧0.0249103秒；松开恢复正常显示。
+  显示缓冲的CPU容量37,795,284字节，包含实例数组和可见索引，不含DisplayBox源数据、驱动分配和其它视窗。
+  树、完整空环境分类缓存、1024项旋转缓存、百万显示盒及真实绘制同时存活时，进程私有内存487,800,832字节，约465.2 MiB；工作集547,889,152字节，约522.5 MiB。
+  实际实例化已开启；原生窗口检查也记录instancedBoxes=true，OpenGL 4.6.0、驱动32.0.101.7084。
+范围限定：上述是实际百万级数据结构、缓存、查询和绘制测试。FREE分类采用空环境继承，不是对百万个困难MIXED盒逐一执行完整几何碰撞，也不是百万盒SSS成功寻路实验。
+该乘积树有较强T/R模板共享。若实际场景产生更多独有T/R模板、更多保留障碍特征或更长队列，内存和计算时间会增加，不能把465 MiB外推为所有百万级输入的固定内存。
+
+2. include/paper_sss/detail/tree_storage.hpp — 新增存储工具
+StableBlocks<T>：节点按1024个一块分配，顶层只存块指针。扩容不移动已有节点，原先依赖稳定节点引用的细分代码仍成立。
+原因：本机MSVC deque对这种尺寸的节点每块仅一个元素，百万节点会产生大量小堆分配；分块存储避免每个节点单独分配。
+ChildRange：孩子ID由连续追加保证连续，因此以一个64位值记录firstChild和4位count，不为每个内部节点分配vector。低4位记录0/4/8，高60位记录首孩子ID；越界明确报错，不截断。
+提供begin/end、反向迭代、at、front及索引，TemplateTree/ProductTree::split现在返回const ChildRange&。所有项目内调用者已重新编译。
+PrincipalCache：三个principal提示缓存各为65536个直接映射槽，槽记录完整节点ID、方向、generation和值。只有三项键完全相同才命中；冲突覆盖旧提示，未命中仍执行原精确查询。
+缓存三者分配上限合计6,291,456字节，避免原std::map按“节点×方向”无限增长。代际失效语义不变，缓存冲突不构成几何近似。
+PagedCache<T>：分类缓存按节点ID定位，256项一页，仅触及时分配页，稀疏高ID不会一次分配所有中间条目。页不移动，返回的已缓存分类引用保持稳定；显式释放缓存后引用才失效。
+
+3. subdivision.hpp/.cpp — 节点、索引和局部查询
+TemplateNode/ProductNode改用StableBlocks和ChildRange。x64 ProductNode从含vector的56字节变为40字节，另外取消孩子vector堆分配；此处是类型大小比较，不声称旧版总进程内存已实际测量。
+materialized_从红黑树map改为pair哈希表，只用于精确(tID,rID)查找，不通过哈希迭代改变SSS取队列顺序。
+TemplateTree::split同步更新各层节点数和各层叶数；maximum_depth直接取层数组长度。
+cut_size(d)=所有level<d的叶数之和+level=d的节点数，超过当前最大层时即所有叶数。T显示不再为了得到最大深度和总符合数扫描整棵树。
+新增ProductTree::overlapping_translation_leaves：沿物化乘积树递归，只在T区间有正体积交集时下降，精确排除其它T分支；不再先构造全体百万叶列表再过滤选区。
+跨图册映射、facet测试、principal递归、AllNeighbor输出和TR选择公式未改。原独立拓扑/接缝oracle在Release和Debug均通过。
+
+4. footprint.hpp/.cpp — 旋转footprint缓存上限
+FootprintBuilder原rotation_cache_随独有R节点数量增长，每项还包含两组各8个精确旋转角点。
+改为1024项LRU：命中移到链表前；新R未命中先精确计算，满时驱逐链表尾，随后插入。驱逐不改变公式，后续需要时重新精确计算。
+新增release_cache供一次寻路结束后回收不再使用的中间缓存。压力测试检查驱逐前后shared_radius_squared和means完全相等，不用double容差。
+
+5. soft_predicate.hpp/.cpp — 分类缓存与原因文本
+std::map<NodeId,CellClassification>改成PagedCache；保留FREE/STUCK/MIXED/UNRESOLVED、保留特征列表和祖先继承逻辑。
+固定原因文本改用string_view指向静态字符串，百万个重复“pure ancestor”等原因不再各自分配字符串。
+异常原因用shared_ptr<const string>拥有副本，view指向该副本，防止catch结束后e.what悬空；没有把资源异常转成FREE或丢弃候选特征。
+新增cache_storage_bytes用于报告分页存储容量，release_cache用于回收。
+类型调整使test_deep_predicate.cpp的字符串相加编译失败，已在该诊断处显式std::string(c.reason)，原几何断言保持。
+
+6. planner.hpp/.cpp — 增量显示统计、队列及结束回收
+为每个T模板维护6种CellMark的自身计数和子树计数。新物化叶先计Unknown，classify后set_mark先减旧类再加新类；expand前移除被细分父叶，再计新孩子。
+更新沿T祖先链传播，代价为T深度，不再每次显示更新遍历全部SE3叶。计数uint32在溢出前明确报资源错误，不静默回绕。
+translation_mask接口把非零计数映射为位集；test_viewer_model对真实中央立方体绕障规划逐T节点，用独立全叶扫描验证自身与子树掩码一致。
+堆中重复提升的过期票据在size>2*live+4096时压缩，只保留waiting且ticket最新的项，保留原frontier、h和age。FIFO同样按live阈值清理失效ID。
+端点初始化后的提升改为按节点ID扫描waiting，避免压缩FIFO时使遍历迭代器失效；不在遍历FIFO时交换该容器。
+进度通知间隔随实际节点数调整：小于10万为250ms，10万起为1000ms，百万起为2000ms，避免快照生成频率反过来挤占规划时间。
+run结束后回收堆、FIFO、Union-Find、FREE图边、BFS父指针和分类/footprint中间缓存；保留真实细分树、各叶状态、增量T统计、通道、waypoints和路径证书，供显示和分析。
+当前run本来就是一次性运行接口；停止后再次run不会原地恢复。回收未删掉任何真实细分盒，也没有通过降低碰撞精度换内存。
+
+7. viewer_model.hpp/.cpp — 轻量快照与SO3截面
+DisplayBox的64层T地址从每层一个byte，改成3×uint64共192位，每层3bit；跨64位字边界有读写处理。x64 DisplayBox从136字节减到96字节。
+test_viewer_model检查全部64层、跨字边界和二次覆写，另保留精确选区重建断言。
+translation_snapshot直接读取cut_size/maximum_depth和增量状态；到显示数量上限立即停止遍历。即使数据有百万盒，也不为了显示16盒逐个处理剩余盒。
+rotation_slice先用局部T查询得到相关叶，再将它们的R状态按祖先聚合；按相关R子树产生截面。避免原“每个显示R盒×全部候选叶”的嵌套扫描。
+新增ProductTree+marks的重载供独立百万规模实验，SSSPlanner接口调用同一个实现，不是另写一套简化显示算法。
+仅几何输入的预览规划预算从400000提高到2000000；已有JSON的ExpandLimit/max_boxes仍按文件读入，不擅自覆盖用户参数。
+
+8. src/instanced_boxes.hpp — 新增显卡实例化绘制
+一个全局单位立方体线框只保存24个端点。每个盒保存lo[3]、hi[3]和RGBA，共28字节，由顶点着色器生成线框位置。
+使用OpenGL3.3实例化接口，glDrawArraysInstanced一次提交该视窗可见盒，投影矩阵与现有相机一致。
+旧CPU逐盒展开24×16=384字节线框属性；新每盒实例属性28字节。该比较只针对线框属性，不是整个程序内存减少13.7倍。
+接口在本机上下文中动态读取；初始化失败保留兼容绘制，兼容路径最多2万盒，状态栏明确说明。本机实例化已实际启用。
+绘图继续是近似显示坐标，精确碰撞、细分和路径认证不进入着色器。
+初次编译有int到void*的64位警告，已把属性偏移显式转换为size_t再转换指针；最终Release/Debug构建无该警告。
+
+9. native_gl.hpp — 可见索引、上传与拖动
+每个视窗批次保存28字节实例数组、GPU缓冲和原DisplayBox的可见索引；删除百万ID哈希集，拾取只遍历实际可见索引。
+批次保留源数组地址和数量校验，防止使用上一个快照的可见索引拾取新数组。点击前如视图已变脏，先重绘更新矩阵与索引。
+相机/筛选/盒版本不变时复用GPU实例缓冲；播放只改变机器人，不重复上传全部盒。
+视锥与约1.1像素省略仍保留。拖动采用stride=ceil(数据数量/20000)均匀取样，避免原来只画最前面2万盒而偏向一个角落；松开后恢复正常绘制。
+压力测试在正常模式实际绘制100万，在拖动模式验证不超过2万，分别计时。
+
+10. native_viewer.cpp — 合并更新与避免复制
+进度快照通过一个带锁pending_snapshot槽传给主线程；新快照替换尚未处理的旧快照，最多一个待处理通知，不会在Windows消息队列堆积几十份百万盒数据。
+规划完成后不再把整个R模板树复制到研究树。rotation_tree读取规划器保留的只读树；从规划切换为额外研究细分时，仅把当前选中R盒的祖先路径物化到研究树。
+模式切换重置到首个图册，参数编辑使旧规划失效时也重置R选择，避免旧规划的大节点ID误用于另一棵较小研究树。
+规划报告导出保留路径证书和节点统计，GUI不再默认组装整个百万叶数组为一个巨大JSON DOM；模型场景保存格式不变。plan_report的include_leaves API仍存在。
+状态栏显示显卡加速或兼容2万盒限制；native_viewer_smoke.json增加instancedBoxes字段。
+
+11. 验证与其它实际样例
+Release：55/55，12.77秒，包括所有原数值/碰撞/拓扑/SSS测试、增量投影和地址打包检查、实际原生窗口、百万结构/缓存/显卡测试。
+Debug：test_subdivision和test_viewer_model成功编译；subdivision_independent_oracle通过21.52秒，viewer_exact_roundtrip_and_bigint_oracle通过8.72秒，验证Debug迭代器检查也可用。
+原E4r0.2当前构建额外执行3秒限时：85节点，TIME_BUDGET_EXHAUSTED；不是NO-PATH，也不声称新的存储优化已解决复杂场景寻路耗时。报告logs/million_E4r0.2_3s.json。
+前次26例及E4的60秒结果留作历史，不把本次图形压力测试称为这些原场景已经全部规划成功。
+实际命令：cmake --build --preset local-msvc-release；ctest --preset local-msvc-release。
+只复测百万项：ctest --preset local-msvc-release -R scalability_million_structure_and_GPU --output-on-failure。
+单独执行：build/local-msvc/Release/benchmark_million.exe logs/million_benchmark.json。
+
+12. 百万级使用建议与交付位置
+上方“盒预算”计含内部节点的总物化SE3节点；若预期百万叶，可先设2000000或更高，本次1048576叶实际用了1198665总节点。
+下方“显示上限”只限制当前显示快照，不删掉规划数据。需要同时看百万显示盒可填1000000并应用；默认200000更适合整体观察。
+不必把所有最细盒同时压在一个整体视角。先选区域、定位所选盒、使用切片/筛选，可减少遮挡并提高交互速度。
+百万全量绘制在本机实测约17.5帧/秒，不承诺所有硬件、任意场景都达到相同帧率或固定465 MiB内存。
+启动入口仍为根目录“启动可视化.cmd”。详细原始数值、构建与测试日志在logs/million_*，逐文件指纹在logs/million_final_sources.json。本说明全文追加到工作日志.txt。

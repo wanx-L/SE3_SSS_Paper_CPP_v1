@@ -1,0 +1,954 @@
+[
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_empty.json",
+    "input_sha256": "9cdb9c887cbab998d196375169bac9271a84f605efff486e200a6274c7ac8b44",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_empty.json",
+      "--max-seconds",
+      "15",
+      "--output",
+      "logs\\reproducibility_reference\\demo_empty.json"
+    ],
+    "returncode": 0,
+    "status": "PATH",
+    "total_nodes": 1,
+    "expansions": 0,
+    "seconds": 0.0008299,
+    "path_certificate_valid": true,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_empty.json": "9cdb9c887cbab998d196375169bac9271a84f605efff486e200a6274c7ac8b44"
+    },
+    "wall_seconds_including_input_and_output": 0.10999999998603016
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json",
+    "input_sha256": "e1ff57dcd399d5d2a00e4c0e0cc0eb91f0eec67f98284c231bf8757e8847d656",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json",
+      "--max-seconds",
+      "15",
+      "--output",
+      "logs\\reproducibility_reference\\demo_detour.json"
+    ],
+    "returncode": 0,
+    "status": "PATH",
+    "total_nodes": 41,
+    "expansions": 5,
+    "seconds": 1.0226612,
+    "path_certificate_valid": true,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\data\\demo_detour.json": "e1ff57dcd399d5d2a00e4c0e0cc0eb91f0eec67f98284c231bf8757e8847d656"
+    },
+    "wall_seconds_including_input_and_output": 1.1099999999860302
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json",
+    "input_sha256": "7ebdf09d06948e975312c853cfe8d365cb90f49bfcd7ce1f4ce2607563a3b1bf",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E1e0.1.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 121,
+    "expansions": 15,
+    "seconds": 2.0167445,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json": "7ebdf09d06948e975312c853cfe8d365cb90f49bfcd7ce1f4ce2607563a3b1bf",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall1.off": "8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall5.off": "2be2a83c17c187dba26ca9ab8d5d277033478f63d075f38921c539d0f30ea6be"
+    },
+    "wall_seconds_including_input_and_output": 2.125
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.2.json",
+    "input_sha256": "c9c34e35a922d747c08b1e65bf63ddd75762298eebe61c534a5a4233e16fe0a5",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.2.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E1e0.2.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 153,
+    "expansions": 19,
+    "seconds": 2.0018438,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.2.json": "c9c34e35a922d747c08b1e65bf63ddd75762298eebe61c534a5a4233e16fe0a5",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall1.off": "8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall5.off": "2be2a83c17c187dba26ca9ab8d5d277033478f63d075f38921c539d0f30ea6be"
+    },
+    "wall_seconds_including_input_and_output": 2.1089999999967404
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.3.json",
+    "input_sha256": "5f527670fb8718b6dc45bfc13ec4dbc315b0956d20264a6aaa4a1e7e15d37fea",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.3.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E1e0.3.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 129,
+    "expansions": 16,
+    "seconds": 2.0022976,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.3.json": "5f527670fb8718b6dc45bfc13ec4dbc315b0956d20264a6aaa4a1e7e15d37fea",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall1.off": "8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall5.off": "2be2a83c17c187dba26ca9ab8d5d277033478f63d075f38921c539d0f30ea6be"
+    },
+    "wall_seconds_including_input_and_output": 2.1089999999967404
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.4.json",
+    "input_sha256": "d736a9332c357fc08df458772e9aea8ec43db6f449a9f8a3df70fe52dad8c0bc",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.4.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E1e0.4.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 137,
+    "expansions": 17,
+    "seconds": 2.0015637,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.4.json": "d736a9332c357fc08df458772e9aea8ec43db6f449a9f8a3df70fe52dad8c0bc",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall1.off": "8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall5.off": "2be2a83c17c187dba26ca9ab8d5d277033478f63d075f38921c539d0f30ea6be"
+    },
+    "wall_seconds_including_input_and_output": 2.110000000015134
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json",
+    "input_sha256": "32c186da246103180e3999e6b0bff7a06b54c15a89826a9f94413811817766bb",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E2e0.02.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 53,
+    "expansions": 7,
+    "seconds": 2.0193964,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E2e0.02.json": "32c186da246103180e3999e6b0bff7a06b54c15a89826a9f94413811817766bb",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Environment\\Corredor.json": "76d5541ee82d2895781aec2706d7b983c3e981f246221d87402d177778274816",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GarageCeil.cube": "247bf312259b4ce97a9879452732699d13d4cb5740effb6ef21ee04b1cf33771",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GarageGround.cube": "672e98e836716d279ac47ebf1b2b10e6000268e8784ae2fe6e276c195e46d31f",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\PreCornerWall.cube": "294f3ec30b1d4840dba80f07ace9f39cf2879cd3c9fa41fcf8c31f4364e8ba34",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GaragePillar.cube": "64535996fcb3394dfac43dc2b0b813c9b65ac4c780cb132f00364f0fab7f46cb",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GarageGate.cube": "1453dc91f3c28e111ca0d0110802721a5ab0316c9167141b2d2b10e3f3e4ad98"
+    },
+    "wall_seconds_including_input_and_output": 2.139999999984866
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json",
+    "input_sha256": "9d9bf0f08df716790e0d61572fefcea0907d8f79a94268365e6f62cf0a4ccdac",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E3e0.1.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 49,
+    "expansions": 6,
+    "seconds": 2.0004407,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.1.json": "9d9bf0f08df716790e0d61572fefcea0907d8f79a94268365e6f62cf0a4ccdac",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Environment\\GuardedHole.json": "8d43796cabf6d32111b6a18d374e44e4edd43cda01c5162ef5fd55e92410cc2d",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateUp.off": "8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateDown.off": "2be2a83c17c187dba26ca9ab8d5d277033478f63d075f38921c539d0f30ea6be",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateLeft.off": "5eb92d4069df2872cf04b377ef27f86d68ee4a8c6abfb74da71828ad1aab4f44",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateRight.off": "4fa10deaaf9c5224db6467247b8c1552b2826803e28fde97c5d0d3a4e6ab03e9",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardFront.off": "5eb9b8121689fe07219342e1030174efd6f6a89437af966fa58906bb5a432b43",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardBack.off": "588ff2620f040854ccc2c2dd71af4c0c3fa2c59020196e488d2d3b9f13c8fe88"
+    },
+    "wall_seconds_including_input_and_output": 2.125
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.2.json",
+    "input_sha256": "8978a45efc1637d7b0765edbc0ae68ce9a31f90fc4fe7384f507a5297cc58a16",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.2.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E3e0.2.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 33,
+    "expansions": 4,
+    "seconds": 2.0707989,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.2.json": "8978a45efc1637d7b0765edbc0ae68ce9a31f90fc4fe7384f507a5297cc58a16",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Environment\\GuardedHole.json": "8d43796cabf6d32111b6a18d374e44e4edd43cda01c5162ef5fd55e92410cc2d",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateUp.off": "8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateDown.off": "2be2a83c17c187dba26ca9ab8d5d277033478f63d075f38921c539d0f30ea6be",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateLeft.off": "5eb92d4069df2872cf04b377ef27f86d68ee4a8c6abfb74da71828ad1aab4f44",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateRight.off": "4fa10deaaf9c5224db6467247b8c1552b2826803e28fde97c5d0d3a4e6ab03e9",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardFront.off": "5eb9b8121689fe07219342e1030174efd6f6a89437af966fa58906bb5a432b43",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardBack.off": "588ff2620f040854ccc2c2dd71af4c0c3fa2c59020196e488d2d3b9f13c8fe88"
+    },
+    "wall_seconds_including_input_and_output": 2.2660000000032596
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.4.json",
+    "input_sha256": "e060d6fcf289fa591b02dbabacf3ca998015fe7b5d79953c174f78ad038eab0f",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.4.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E3e0.4.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 17,
+    "expansions": 2,
+    "seconds": 2.0846364,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3e0.4.json": "e060d6fcf289fa591b02dbabacf3ca998015fe7b5d79953c174f78ad038eab0f",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Environment\\GuardedHole.json": "8d43796cabf6d32111b6a18d374e44e4edd43cda01c5162ef5fd55e92410cc2d",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateUp.off": "8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateDown.off": "2be2a83c17c187dba26ca9ab8d5d277033478f63d075f38921c539d0f30ea6be",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateLeft.off": "5eb92d4069df2872cf04b377ef27f86d68ee4a8c6abfb74da71828ad1aab4f44",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateRight.off": "4fa10deaaf9c5224db6467247b8c1552b2826803e28fde97c5d0d3a4e6ab03e9",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardFront.off": "5eb9b8121689fe07219342e1030174efd6f6a89437af966fa58906bb5a432b43",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardBack.off": "588ff2620f040854ccc2c2dd71af4c0c3fa2c59020196e488d2d3b9f13c8fe88"
+    },
+    "wall_seconds_including_input_and_output": 2.375
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.1.json",
+    "input_sha256": "0de125a6c75980457e3ea4bbc55d00e325a418a687072dcada33c549fbf6ae8a",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.1.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E3r0.1.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 33,
+    "expansions": 4,
+    "seconds": 2.04633,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.1.json": "0de125a6c75980457e3ea4bbc55d00e325a418a687072dcada33c549fbf6ae8a",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Environment\\GuardedHole.json": "8d43796cabf6d32111b6a18d374e44e4edd43cda01c5162ef5fd55e92410cc2d",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateUp.off": "8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateDown.off": "2be2a83c17c187dba26ca9ab8d5d277033478f63d075f38921c539d0f30ea6be",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateLeft.off": "5eb92d4069df2872cf04b377ef27f86d68ee4a8c6abfb74da71828ad1aab4f44",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateRight.off": "4fa10deaaf9c5224db6467247b8c1552b2826803e28fde97c5d0d3a4e6ab03e9",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardFront.off": "5eb9b8121689fe07219342e1030174efd6f6a89437af966fa58906bb5a432b43",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardBack.off": "588ff2620f040854ccc2c2dd71af4c0c3fa2c59020196e488d2d3b9f13c8fe88"
+    },
+    "wall_seconds_including_input_and_output": 2.2179999999934807
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.2.json",
+    "input_sha256": "57856dc787c3c2247c14fb4fae98946dac1d41285870fe55f50d72a7264a8efe",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.2.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E3r0.2.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 33,
+    "expansions": 4,
+    "seconds": 2.0465904,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.2.json": "57856dc787c3c2247c14fb4fae98946dac1d41285870fe55f50d72a7264a8efe",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Environment\\GuardedHole.json": "8d43796cabf6d32111b6a18d374e44e4edd43cda01c5162ef5fd55e92410cc2d",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateUp.off": "8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateDown.off": "2be2a83c17c187dba26ca9ab8d5d277033478f63d075f38921c539d0f30ea6be",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateLeft.off": "5eb92d4069df2872cf04b377ef27f86d68ee4a8c6abfb74da71828ad1aab4f44",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateRight.off": "4fa10deaaf9c5224db6467247b8c1552b2826803e28fde97c5d0d3a4e6ab03e9",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardFront.off": "5eb9b8121689fe07219342e1030174efd6f6a89437af966fa58906bb5a432b43",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardBack.off": "588ff2620f040854ccc2c2dd71af4c0c3fa2c59020196e488d2d3b9f13c8fe88"
+    },
+    "wall_seconds_including_input_and_output": 2.25
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.4.json",
+    "input_sha256": "315e511bcc0e556fe10f3fd8d20032a84587e8e0ce88cd9de81cea007de5cb66",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.4.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E3r0.4.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 33,
+    "expansions": 4,
+    "seconds": 2.0429211,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E3r0.4.json": "315e511bcc0e556fe10f3fd8d20032a84587e8e0ce88cd9de81cea007de5cb66",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Environment\\GuardedHole.json": "8d43796cabf6d32111b6a18d374e44e4edd43cda01c5162ef5fd55e92410cc2d",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateUp.off": "8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateDown.off": "2be2a83c17c187dba26ca9ab8d5d277033478f63d075f38921c539d0f30ea6be",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateLeft.off": "5eb92d4069df2872cf04b377ef27f86d68ee4a8c6abfb74da71828ad1aab4f44",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GateRight.off": "4fa10deaaf9c5224db6467247b8c1552b2826803e28fde97c5d0d3a4e6ab03e9",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardFront.off": "5eb9b8121689fe07219342e1030174efd6f6a89437af966fa58906bb5a432b43",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GuardBack.off": "588ff2620f040854ccc2c2dd71af4c0c3fa2c59020196e488d2d3b9f13c8fe88"
+    },
+    "wall_seconds_including_input_and_output": 2.2339999999967404
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.1.json",
+    "input_sha256": "ae9b3d12783dfb1d2c066772751bac3ebab83a759c8a8a4d42035d0e4e69d151",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.1.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E4e0.1.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 9,
+    "expansions": 1,
+    "seconds": 2.0002948,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.1.json": "ae9b3d12783dfb1d2c066772751bac3ebab83a759c8a8a4d42035d0e4e69d151",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall8.off": "6dfacef4532c496197cd08d539161bb6e5b2cb33ae0772c3125ab504734a12e2",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall9.off": "9cebaeae9f779bb2b0e8c56a1c0e3ee9207783513a6e2ce92b58fc95692fd426",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall10.off": "b456906d6e6149794d31f16741511198d0fa88cd93aa788f9fada90dce7a720e",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall11.off": "33d5b474c0b0d684fca0fbe20ce98e372f46557034e64f9dc55de15ea632ab68"
+    },
+    "wall_seconds_including_input_and_output": 2.1570000000065193
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.2.json",
+    "input_sha256": "d7d79f226e12097734f2e15bbc2acba723d82d1a84810af158c0758327b4327f",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.2.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E4e0.2.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 9,
+    "expansions": 1,
+    "seconds": 2.0012787,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.2.json": "d7d79f226e12097734f2e15bbc2acba723d82d1a84810af158c0758327b4327f",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall8.off": "6dfacef4532c496197cd08d539161bb6e5b2cb33ae0772c3125ab504734a12e2",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall9.off": "9cebaeae9f779bb2b0e8c56a1c0e3ee9207783513a6e2ce92b58fc95692fd426",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall10.off": "b456906d6e6149794d31f16741511198d0fa88cd93aa788f9fada90dce7a720e",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall11.off": "33d5b474c0b0d684fca0fbe20ce98e372f46557034e64f9dc55de15ea632ab68"
+    },
+    "wall_seconds_including_input_and_output": 2.125
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.4.json",
+    "input_sha256": "5a043740047fddf1850ed969c55e403377e11a694a0e618618867bb36b0a3e39",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.4.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E4e0.4.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 9,
+    "expansions": 1,
+    "seconds": 2.0001976,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4e0.4.json": "5a043740047fddf1850ed969c55e403377e11a694a0e618618867bb36b0a3e39",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall8.off": "6dfacef4532c496197cd08d539161bb6e5b2cb33ae0772c3125ab504734a12e2",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall9.off": "9cebaeae9f779bb2b0e8c56a1c0e3ee9207783513a6e2ce92b58fc95692fd426",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall10.off": "b456906d6e6149794d31f16741511198d0fa88cd93aa788f9fada90dce7a720e",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall11.off": "33d5b474c0b0d684fca0fbe20ce98e372f46557034e64f9dc55de15ea632ab68"
+    },
+    "wall_seconds_including_input_and_output": 2.125
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.1.json",
+    "input_sha256": "7f7345353f6226a229d3a399936bb0379431a251163da607f02529d902771118",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.1.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E4r0.1.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 9,
+    "expansions": 1,
+    "seconds": 2.011469,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.1.json": "7f7345353f6226a229d3a399936bb0379431a251163da607f02529d902771118",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall8.off": "6dfacef4532c496197cd08d539161bb6e5b2cb33ae0772c3125ab504734a12e2",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall9.off": "9cebaeae9f779bb2b0e8c56a1c0e3ee9207783513a6e2ce92b58fc95692fd426",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall10.off": "b456906d6e6149794d31f16741511198d0fa88cd93aa788f9fada90dce7a720e",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall11.off": "33d5b474c0b0d684fca0fbe20ce98e372f46557034e64f9dc55de15ea632ab68"
+    },
+    "wall_seconds_including_input_and_output": 2.140999999974156
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.2.json",
+    "input_sha256": "00402ef7a7a9ed14d0b6a15f6bb6e02fa8f07c17a635b0a50ff2536dd70a4296",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.2.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E4r0.2.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 9,
+    "expansions": 1,
+    "seconds": 2.0023844,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.2.json": "00402ef7a7a9ed14d0b6a15f6bb6e02fa8f07c17a635b0a50ff2536dd70a4296",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall8.off": "6dfacef4532c496197cd08d539161bb6e5b2cb33ae0772c3125ab504734a12e2",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall9.off": "9cebaeae9f779bb2b0e8c56a1c0e3ee9207783513a6e2ce92b58fc95692fd426",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall10.off": "b456906d6e6149794d31f16741511198d0fa88cd93aa788f9fada90dce7a720e",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall11.off": "33d5b474c0b0d684fca0fbe20ce98e372f46557034e64f9dc55de15ea632ab68"
+    },
+    "wall_seconds_including_input_and_output": 2.14000000001397
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.4.json",
+    "input_sha256": "25ebad6b450390d4970c65f6d8e9520aa145abb6363392be00a40eca99b693f2",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.4.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E4r0.4.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 9,
+    "expansions": 1,
+    "seconds": 2.0002811,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E4r0.4.json": "25ebad6b450390d4970c65f6d8e9520aa145abb6363392be00a40eca99b693f2",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall8.off": "6dfacef4532c496197cd08d539161bb6e5b2cb33ae0772c3125ab504734a12e2",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall9.off": "9cebaeae9f779bb2b0e8c56a1c0e3ee9207783513a6e2ce92b58fc95692fd426",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall10.off": "b456906d6e6149794d31f16741511198d0fa88cd93aa788f9fada90dce7a720e",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall11.off": "33d5b474c0b0d684fca0fbe20ce98e372f46557034e64f9dc55de15ea632ab68"
+    },
+    "wall_seconds_including_input_and_output": 2.1719999999913853
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5e0.1.json",
+    "input_sha256": "064b1a361763cfcae19eb35817e1011cca028bfd10c51b380cb45f22af8bf1a3",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5e0.1.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E5e0.1.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 17,
+    "expansions": 2,
+    "seconds": 2.0004055,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5e0.1.json": "064b1a361763cfcae19eb35817e1011cca028bfd10c51b380cb45f22af8bf1a3",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall12.off": "7b97342577ca814daaac6de9383457f2298aa9e040d9b7f947d047e2c57a6d88",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall13.off": "a32e38a1541d0f171f5555de93e034929e80d15dd840331cab4863f4e29076c4",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall14.off": "6ddc3a3d18dbc8edee0ecf71648f9248052dc26a3163442179861098b8d5c37d"
+    },
+    "wall_seconds_including_input_and_output": 2.187999999994645
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5e0.2.json",
+    "input_sha256": "2dc0e40a1cbafe452e217d914b9b6b3e4f10b8401116b94ddd1c0f2545522eba",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5e0.2.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E5e0.2.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 17,
+    "expansions": 2,
+    "seconds": 2.0004313,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5e0.2.json": "2dc0e40a1cbafe452e217d914b9b6b3e4f10b8401116b94ddd1c0f2545522eba",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall12.off": "7b97342577ca814daaac6de9383457f2298aa9e040d9b7f947d047e2c57a6d88",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall13.off": "a32e38a1541d0f171f5555de93e034929e80d15dd840331cab4863f4e29076c4",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall14.off": "6ddc3a3d18dbc8edee0ecf71648f9248052dc26a3163442179861098b8d5c37d"
+    },
+    "wall_seconds_including_input_and_output": 2.1570000000065193
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5e0.4.json",
+    "input_sha256": "25c32ff3d015445e27ab9101674363064da9969ad566bf4cf08c4221ea0c1fb1",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5e0.4.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E5e0.4.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 17,
+    "expansions": 2,
+    "seconds": 2.0002131,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5e0.4.json": "25c32ff3d015445e27ab9101674363064da9969ad566bf4cf08c4221ea0c1fb1",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall12.off": "7b97342577ca814daaac6de9383457f2298aa9e040d9b7f947d047e2c57a6d88",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall13.off": "a32e38a1541d0f171f5555de93e034929e80d15dd840331cab4863f4e29076c4",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall14.off": "6ddc3a3d18dbc8edee0ecf71648f9248052dc26a3163442179861098b8d5c37d"
+    },
+    "wall_seconds_including_input_and_output": 2.125
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json",
+    "input_sha256": "43645e2e97420461094706d34e6b05636cd25bd7250f533662317ed4d8ee6b0a",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E5r0.1.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 17,
+    "expansions": 2,
+    "seconds": 2.0002508,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.1.json": "43645e2e97420461094706d34e6b05636cd25bd7250f533662317ed4d8ee6b0a",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall12.off": "7b97342577ca814daaac6de9383457f2298aa9e040d9b7f947d047e2c57a6d88",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall13.off": "a32e38a1541d0f171f5555de93e034929e80d15dd840331cab4863f4e29076c4",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall14.off": "6ddc3a3d18dbc8edee0ecf71648f9248052dc26a3163442179861098b8d5c37d"
+    },
+    "wall_seconds_including_input_and_output": 2.139999999984866
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.2.json",
+    "input_sha256": "83fa9a73a068e7905742d3477c0c047627d744775704bce0444782c31674971e",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.2.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E5r0.2.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 25,
+    "expansions": 3,
+    "seconds": 2.0003148,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.2.json": "83fa9a73a068e7905742d3477c0c047627d744775704bce0444782c31674971e",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall12.off": "7b97342577ca814daaac6de9383457f2298aa9e040d9b7f947d047e2c57a6d88",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall13.off": "a32e38a1541d0f171f5555de93e034929e80d15dd840331cab4863f4e29076c4",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall14.off": "6ddc3a3d18dbc8edee0ecf71648f9248052dc26a3163442179861098b8d5c37d"
+    },
+    "wall_seconds_including_input_and_output": 2.125
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.4.json",
+    "input_sha256": "8bef4c323e026659e6ebdf152c2c6c9f25cb9530d554c7f1bfe7846cdce0807b",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.4.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E5r0.4.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 17,
+    "expansions": 2,
+    "seconds": 2.0003413,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E5r0.4.json": "8bef4c323e026659e6ebdf152c2c6c9f25cb9530d554c7f1bfe7846cdce0807b",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall12.off": "7b97342577ca814daaac6de9383457f2298aa9e040d9b7f947d047e2c57a6d88",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall13.off": "a32e38a1541d0f171f5555de93e034929e80d15dd840331cab4863f4e29076c4",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall14.off": "6ddc3a3d18dbc8edee0ecf71648f9248052dc26a3163442179861098b8d5c37d"
+    },
+    "wall_seconds_including_input_and_output": 2.1559999999881256
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E6e0.1.json",
+    "input_sha256": "a010bbae97fc74b564229c84acc8bff05848f787403be68cfe53052058c4fa67",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E6e0.1.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E6e0.1.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 65,
+    "expansions": 8,
+    "seconds": 2.0008408,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E6e0.1.json": "a010bbae97fc74b564229c84acc8bff05848f787403be68cfe53052058c4fa67",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall_down.off": "8d54b1b2c253bbf4d022f3078e2a6745085b9a64fe22f52d10b206f23fa69ed0",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall_left.off": "48de4d30310fda1a511a26fc43e901c252267c589fd9f328535ab936f7378b80",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall_right.off": "26601932fc30f898ebf10d3ae0e69c6f1cb35540975981aff7495dabe0d07abb",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall_up.off": "0c444f5ee1ffa9c6bd0f0e3040772d3ce4b5dabc3ff40aa81bccacb68118c0c2"
+    },
+    "wall_seconds_including_input_and_output": 2.1719999999913853
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E7e0.1.json",
+    "input_sha256": "7d2940d45e5e95352d40252df16cb778af1331c924ad3fcc243b0252c34323c0",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E7e0.1.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\E7e0.1.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 69,
+    "expansions": 9,
+    "seconds": 2.0002734,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E7e0.1.json": "7d2940d45e5e95352d40252df16cb778af1331c924ad3fcc243b0252c34323c0",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\gate10.off": "6f065500e98aeaf0450d1083979d0196bb76a4c6f2fd04e8b15c4bb63d97097d",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\gate11.off": "5701d57ec67ace277dbb0b5766526739948173810d3b4917130a3a2cedf3a9f7",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\gate12.off": "1fefed8db609b6174ecd0118be295e26d064d1e130deec43c0911536baabea01",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\gate13.off": "535f0214a031b2c8bd009d915147bef82108e28e3fecd3461b25f28a2e370857"
+    },
+    "wall_seconds_including_input_and_output": 2.172000000020489
+  },
+  {
+    "input": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\example.json",
+    "input_sha256": "187d0a589224ca59814ac0da8b4a77dfa07bdb16d2c79d91473a3f4032db414e",
+    "command": [
+      "D:\\刘严烁\\keyanxunlian\\SE3_SSS_Paper_CPP_v1\\build\\local-msvc\\Release\\paper_sss.exe",
+      "--plan",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\example.json",
+      "--max-seconds",
+      "2.0",
+      "--output",
+      "logs\\reproducibility_reference\\example.json"
+    ],
+    "returncode": 6,
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "total_nodes": 41,
+    "expansions": 5,
+    "seconds": 2.0092261,
+    "path_certificate_valid": false,
+    "heuristic": {
+      "fairness": "every 32nd pop from eligible FIFO",
+      "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+      "name": "frontier_depth2_goal_chord_fair32",
+      "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+      "tie_break": "insertion order"
+    },
+    "source_sha256": {
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\example.json": "187d0a589224ca59814ac0da8b4a77dfa07bdb16d2c79d91473a3f4032db414e",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Environment\\Corredor.json": "76d5541ee82d2895781aec2706d7b983c3e981f246221d87402d177778274816",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GarageCeil.cube": "247bf312259b4ce97a9879452732699d13d4cb5740effb6ef21ee04b1cf33771",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GarageGround.cube": "672e98e836716d279ac47ebf1b2b10e6000268e8784ae2fe6e276c195e46d31f",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\PreCornerWall.cube": "294f3ec30b1d4840dba80f07ace9f39cf2879cd3c9fa41fcf8c31f4364e8ba34",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GaragePillar.cube": "64535996fcb3394dfac43dc2b0b813c9b65ac4c780cb132f00364f0fab7f46cb",
+      "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\GarageGate.cube": "1453dc91f3c28e111ca0d0110802721a5ab0316c9167141b2d2b10e3f3e4ad98"
+    },
+    "wall_seconds_including_input_and_output": 2.140999999974156
+  }
+]

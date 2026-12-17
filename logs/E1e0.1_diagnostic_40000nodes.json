@@ -1,0 +1,382 @@
+{
+  "budget_metric": "total materialized SE3 nodes including internal nodes and root",
+  "build_configuration": "Release",
+  "build_version": "1.0.0",
+  "certificate_cells": [],
+  "channel": [],
+  "compiler": "MSVC 19.51.36260.0",
+  "diagnostics": {
+    "R_splits": 1582,
+    "T_splits": 446,
+    "classification_seconds": 148.98496210000013,
+    "classifications": 11406,
+    "features_checked": 32688,
+    "goal_component_cells": 80,
+    "goal_free": true,
+    "goal_initialization_seconds": 0.1078711,
+    "heuristic_seconds": 0.07322489999999991,
+    "leaf_depths": [
+      {
+        "R_depth_minus1_means_whole": -1,
+        "T_depth": 2,
+        "marks": [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ]
+      },
+      {
+        "R_depth_minus1_means_whole": -1,
+        "T_depth": 3,
+        "marks": [
+          0,
+          112,
+          0,
+          259,
+          0,
+          0
+        ]
+      },
+      {
+        "R_depth_minus1_means_whole": -1,
+        "T_depth": 4,
+        "marks": [
+          0,
+          272,
+          0,
+          40,
+          0,
+          0
+        ]
+      },
+      {
+        "R_depth_minus1_means_whole": -1,
+        "T_depth": 5,
+        "marks": [
+          0,
+          1040,
+          0,
+          188,
+          0,
+          0
+        ]
+      },
+      {
+        "R_depth_minus1_means_whole": 0,
+        "T_depth": 5,
+        "marks": [
+          0,
+          0,
+          0,
+          4545,
+          0,
+          0
+        ]
+      },
+      {
+        "R_depth_minus1_means_whole": 1,
+        "T_depth": 5,
+        "marks": [
+          0,
+          190,
+          0,
+          1871,
+          0,
+          0
+        ]
+      },
+      {
+        "R_depth_minus1_means_whole": 2,
+        "T_depth": 5,
+        "marks": [
+          4,
+          97,
+          0,
+          755,
+          0,
+          0
+        ]
+      }
+    ],
+    "leaf_mark_order": [
+      "UNKNOWN",
+      "FREE",
+      "STUCK",
+      "MIXED",
+      "SMALL",
+      "UNRESOLVED"
+    ],
+    "leaf_marks": [
+      4,
+      1711,
+      0,
+      7666,
+      0,
+      0
+    ],
+    "neighbor_queries": 15079,
+    "neighbor_seconds": 0.880885499999998,
+    "start_component_cells": 1610,
+    "start_free": true,
+    "start_initialization_seconds": 0.1682628,
+    "stopped_phase": "frontier_search"
+  },
+  "effective_max_nodes": 40000,
+  "effective_max_seconds": 150.0,
+  "endpoint_semantics": "endpoint_reference uses the original input orientation; preview quaternion is an enclosed display value; interiors and portals are exact finite decimals",
+  "epsilon_exact": "1e-1",
+  "expansions": 2028,
+  "heuristic": {
+    "fairness": "every 32nd pop from eligible FIFO",
+    "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+    "name": "frontier_depth2_goal_chord_fair32",
+    "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+    "tie_break": "insertion order"
+  },
+  "method": "paper_SSS_TR_exact_soft_predicates",
+  "original_goal": {
+    "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES",
+    "orientation_exact": [
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "original_start": {
+    "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES",
+    "orientation_exact": [
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "path_certificate_valid": false,
+  "reason": "wall-clock budget exhausted; not a NO_PATH result",
+  "requested_max_nodes": 40000,
+  "robot_leg_exact": "1",
+  "scene_input_and_sources": {
+    "build_supports_SSS": true,
+    "collision_available": false,
+    "domain_exact": [
+      [
+        "-4",
+        "-4",
+        "-4"
+      ],
+      [
+        "4",
+        "4",
+        "4"
+      ]
+    ],
+    "epsilon_exact": "1e-1",
+    "goal": {
+      "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES_UNCONVERTED",
+      "orientation_exact": [
+        "0",
+        "0",
+        "0"
+      ],
+      "position_exact": [
+        "25e-1",
+        "25e-1",
+        "25e-1"
+      ]
+    },
+    "heuristic_implemented": false,
+    "max_boxes": 40000,
+    "meshes": [
+      {
+        "boundary_edges": 0,
+        "closed": true,
+        "components": 1,
+        "diagnostic_orientation_changes": 0,
+        "edges": 18,
+        "input_faces_preserved": true,
+        "input_orientation_consistent": true,
+        "name": "wall1",
+        "reoriented_faces": 0,
+        "self_intersections_checked": false,
+        "solid_semantics_verified": false,
+        "triangles": 12,
+        "unused_vertices": 0,
+        "vertices": 8
+      },
+      {
+        "boundary_edges": 0,
+        "closed": true,
+        "components": 1,
+        "diagnostic_orientation_changes": 0,
+        "edges": 18,
+        "input_faces_preserved": true,
+        "input_orientation_consistent": true,
+        "name": "wall5",
+        "reoriented_faces": 0,
+        "self_intersections_checked": false,
+        "solid_semantics_verified": false,
+        "triangles": 12,
+        "unused_vertices": 0,
+        "vertices": 8
+      }
+    ],
+    "module": 2,
+    "named_edges": 0,
+    "named_faces": 0,
+    "named_points": 0,
+    "numeric_policy": "exact finite decimals; orientation conversion deferred",
+    "operation": "input_inspection_only_not_a_plan_run",
+    "parameter_trace": [
+      {
+        "exact_value": "1e-1",
+        "field": "epsilon",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json:epsilon"
+      },
+      {
+        "exact_value": "1",
+        "field": "robot_leg",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json:edgeL"
+      },
+      {
+        "exact_value": "40000",
+        "field": "max_boxes",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json:ExpandLimit"
+      },
+      {
+        "exact_value": "-4",
+        "field": "domain.min[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "4",
+        "field": "domain.max[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "-4",
+        "field": "domain.min[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "4",
+        "field": "domain.max[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "-4",
+        "field": "domain.min[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "4",
+        "field": "domain.max[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "-25e-1",
+        "field": "start.position[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "-25e-1",
+        "field": "start.position[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "-25e-1",
+        "field": "start.position[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "start.orientation[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "start.orientation[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "start.orientation[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "25e-1",
+        "field": "goal.position[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "25e-1",
+        "field": "goal.position[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "25e-1",
+        "field": "goal.position[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "goal.orientation[0]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "goal.orientation[1]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "exact_value": "0",
+        "field": "goal.orientation[2]",
+        "source": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      }
+    ],
+    "planner_available": false,
+    "planning_input_complete": true,
+    "requested_heuristic_metadata": "rec",
+    "robot_leg_exact": "1",
+    "sources": [
+      {
+        "bytes": 684,
+        "fnv1a64_noncryptographic": "a142dc84554cc8e5",
+        "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\E1e0.1.json"
+      },
+      {
+        "bytes": 190,
+        "fnv1a64_noncryptographic": "0c84838df573c943",
+        "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall1.off"
+      },
+      {
+        "bytes": 171,
+        "fnv1a64_noncryptographic": "daacdb17ea6c1483",
+        "path": "D:\\刘严烁\\keyanxunlian\\6DOF_Robot-main\\Input\\Model\\wall5.off"
+      }
+    ],
+    "start": {
+      "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES_UNCONVERTED",
+      "orientation_exact": [
+        "0",
+        "0",
+        "0"
+      ],
+      "position_exact": [
+        "-25e-1",
+        "-25e-1",
+        "-25e-1"
+      ]
+    },
+    "warnings": [
+      "JSON // comments accepted and original bytes retained",
+      "Qtype retained as metadata; SSS uses documented frontier_depth2_goal_chord_fair32 heuristic"
+    ]
+  },
+  "seconds": 150.0009148,
+  "segments": [],
+  "status": "TIME_BUDGET_EXHAUSTED",
+  "total_nodes": 11409,
+  "waypoints": []
+}

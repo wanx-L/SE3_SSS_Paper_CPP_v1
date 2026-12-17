@@ -1,0 +1,16 @@
+CMake is re-running because D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc/CMakeFiles/generate.stamp is out-of-date.
+  the file 'D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/CMakeLists.txt'
+  is newer than 'D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc/CMakeFiles/generate.stamp.depend'
+  result='-1'
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
+-- Configuring done (0.1s)
+-- Generating done (0.5s)
+-- Build files have been written to: D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc
+适用于 .NET Framework MSBuild 版本 18.11.1-1.26513.3+940033be3
+
+  paper_sss_project.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Debug\paper_sss_project.lib
+  paper_sss.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Debug\paper_sss.exe
+  test_input.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Debug\test_input.exe
+  test_rotation.cpp
+  test_rotation.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Debug\test_rotation.exe
+  test_subdivision.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Debug\test_subdivision.exe

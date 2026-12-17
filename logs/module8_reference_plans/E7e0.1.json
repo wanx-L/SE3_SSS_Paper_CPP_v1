@@ -1,0 +1,38 @@
+{
+  "budget_metric": "total materialized SE3 nodes including internal nodes and root",
+  "channel": [],
+  "endpoint_semantics": "endpoint_reference uses the original input orientation; preview quaternion is an enclosed display value; interiors and portals are exact finite decimals",
+  "epsilon_exact": "1e-1",
+  "expansions": 12,
+  "heuristic": {
+    "fairness": "every 32nd pop from eligible FIFO",
+    "frontier_rank": "FREE-start-component neighbor before other cells, refreshed at enqueue/promotion",
+    "name": "frontier_depth2_goal_chord_fair32",
+    "score": "8*floor((Tlevel+Rlevel+(Rroot?0:1))/2) + squared_translation_goal_distance/world_width^2 + 0.25*(1-abs(unit_quaternion_dot_goal))",
+    "tie_break": "insertion order"
+  },
+  "method": "paper_SSS_TR_exact_soft_predicates",
+  "original_goal": {
+    "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES",
+    "orientation_exact": [
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "original_start": {
+    "orientation_encoding": "LEGACY_PHI_THETA_XI_DEGREES",
+    "orientation_exact": [
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "path_certificate_valid": false,
+  "reason": "wall-clock budget exhausted; not a NO_PATH result",
+  "seconds": 2.0001125,
+  "segments": [],
+  "status": "TIME_BUDGET_EXHAUSTED",
+  "total_nodes": 93,
+  "waypoints": []
+}

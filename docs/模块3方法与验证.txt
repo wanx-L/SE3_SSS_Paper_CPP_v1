@@ -1,0 +1,49 @@
+模块3实现说明（2026-11-27）
+
+一、授权与身份
+用户“继续”授权完成模块3。模块4近似footprint、模块5碰撞软谓词、模块6 SSS、模块7窗口和模块8实验仍未实现。本模块的TOPOLOGY_READY指图册、树和邻居拓扑可用，不代表论文认证规划器已完成。
+未复制、include或链接参考工程SO3.cpp、SE3Box.cpp等算法文件；新工程的第三方json.hpp来源不变。参考SO3三角度定义仅用于解释原Input文件字段，下面独立推导其等价旋转，未复用其矩阵转四元数分支。
+
+二、精确图册及姿态（include/paper_sss/subdivision.hpp；src/subdivision.cpp）
+依据论文3.1、6.1（正文64..65页/PDF76..77页）：四图册Cw、Cx、Cy、Cz依次固定第0、1、2、3分量=-1，其他分量属于[-1,1]；q与-q为相同旋转。exact_atlas输入非零齐次四元数，找出全部最大绝对值分量c，返回每个图册中的坐标h_j=-q_j/q_c。并列最大值保留全部图册；不选择任意一个、不用double容差打破并列。
+Ratio保存两个ExactDecimal，分母统一为正；四则运算和比较通过交叉乘法完成，未做浮点除法、sqrt或近似归一化。exact_rotation_matrix使用标准齐次四元数二次式除以n=sum(q_i^2)，例如R00=(w²+x²-y²-z²)/n、R01=2(xy-wz)/n；零四元数拒绝。未约分的分式有资源开销；超过ExactDecimal资源限制时抛错，不降级为double。
+
+三、模板树和乘积树
+TemplateTree(domain)建立3维平移根；split按各活动坐标中点(lo+hi)*0.5划分8个孩子。旋转TemplateTree()有单独总根，首次split创建4个图册subroots，此后每个图册按3个活动坐标八分。图册固定轴始终=-1。child_code按活动坐标递增顺序分配3个二进制位。端点均为精确十进制；不设置旧版深度8上限，实际可达深度受内存及明确的数值资源限制约束。
+ProductTree每个节点保存共享T节点和R节点索引；T/R split只扩展相应模板，已存在的模板孩子直接复用，再生成实际乘积孩子。对已细分的乘积节点再次split会拒绝。没有创建整棵笛卡尔积，也不把所有模板叶子的任意组合视作实际配置盒。
+TR规则严格用论文6.1（正文67页）的1/4：w(T)>1/4则T；否则w(R)>1/4则R；否则w(T)>=w(R)则T；否则R。初始平移域须为正边长立方体；不自动扩展或缩放输入。宽度取活动轴边长；构造器拒绝非立方体乘积域，避免把论文立方体前提隐式替换。未使用参考代码0.125、r0缩放。该规则只选择细分侧，不是搜索优先级或heuristic。
+
+四、接缝、主邻居和AllNeighbor
+依据6.2（正文68..75页/PDF80..87页）。相同图册内沿d轴移动一盒宽度得到同层邻居地址；其他轴有严格正长度交叠才算facet相邻。只接触边或点不算邻居。
+源图册Ci在q_j=s（s=±1）跨向Cj；目标代表q'=-s*q。因此目标固定j=-1、旧固定轴i在s侧，其他坐标在s=-1时保持、s=+1时翻转并交换区间端点。跨图册rev_Ci(s e_j)=s e_i；图册内部反向为-d。
+模板principal：根返回空；subroot取得其他图册的cousin；查询已存在同层地址（含sibling和cousin）；若无则递归父节点principal。采用现有模板树地址查找而非复制参考代码的childId表。缓存以模板分裂代数为有效期，避免后续细分仍使用旧principal。
+乘积principal：利用模板候选与保持不变的另一侧索引构造实际乘积节点键(t,r)，在materialized索引中查找；如果候选不是已物化的方向邻居，则递归实际乘积父节点。实际节点缓存以乘积节点数量为有效期。返回实际树节点，不返回隐式笛卡尔积的虚拟组合。未采用初稿的包络盒从根定位方案，该初稿未作为最终结果交付。
+AllNeighbor遍历±7个坐标方向，跳过图册固定轴及不存在方向；队列从该方向principal出发，按facet判定剪枝，叶子直接入集合，内部节点继续访问孩子。集合去重；从不在正式查询中扫全部叶盒。总根不是普通图册盒；R总根只用于旋转全集重叠。
+乘积邻接为(T facet且R有3维交叠)或(T有3维交叠且R facet)。叶子principal本身被收集，依据6.2.3完整定义，不称为修改论文。测试中的全叶扫描仅用于独立验证。
+
+五、旧格式角度的可靠转换（rotation_bounds.hpp/.cpp；exact_decimal.hpp/.cpp）
+原三角度(phi,theta,xi)对应主动旋转Rx(theta)*Rz(phi)*Rx(xi)，不是XYZ欧拉角。可以独立乘矩阵验证：首列=(cos(phi),sin(phi)cos(theta),sin(phi)sin(theta))，另外两列也与原字段几何定义一致。实现先构造三个轴的半角四元数，再用Hamilton乘积按上述顺序相乘；不调用参考矩阵转四元数算法。
+decimal_quotient_bounds采用十进制字符串长除法，对a/b返回10^-p网格上的floor和ceil，负数正确反向。区间乘法取四端点乘积极值，除以正标量时分别向外舍入。通用除法精度0..512，旋转接口precision=12..128，默认32，内部额外16位。
+角度通过精确floor除法模360规约到(-180,180]。半角为0或±90度时直接用精确sin/cos=0或±1。其余半角用x=degree*pi/360。
+pi通过Machin公式16atan(1/5)-4atan(1/239)计算；atan展开p+8项，余项绝对值界为下一项。sin/cos在|x|<=pi/2上展开p+8次递推；从该截断点起项绝对值递减，余项用下一项区间最大绝对值包围。所有舍入误差包含在区间运算中；不调用std::sin/cos或Eigen浮点旋转作为判据。该数值实现是工程后端选择，不声称论文指定了Machin/Taylor实现。
+返回齐次四元数分量区间、possible_charts、certified_charts和membership_resolved。若某c的绝对值上界小于其他分量下界，可排除；若c的绝对值下界>=其他所有上界且严格>0，可认证属于Cc。候选不等于认证。精度不足或三角函数恰好并列时保留未决，可用更高precision重算；不会强行分配图册或据此判断无路。原始精确四元数的并列能保留全部认证图册。
+限制：未实现任意三角代数恒等式的完全判定。90度单轴的半角sqrt(2)/2并列例会返回两个候选且未决；从89.99999999999999999999度的12位未决可在32位认证w图册。后续模块必须传播未决状态，不能把possible图册当已认证盒定位；这不等于碰撞分类或全套精确实数后端。
+
+六、可执行接口和状态
+src/main.cpp新增--inspect-rotation FILE，输出start/goal四元数区间和图册候选/认证，图册编号0=w、1=x、2=y、3=z。输入仍由模块2读取，不修改原文件。--inspect-input行为保持。--status中模块3为TOPOLOGY_READY；Planner和Collision仍NOT_IMPLEMENTED，不能输出PATH/NO_PATH。project_info.hpp/.cpp新增相应状态，CMakeLists.txt编译新源及测试。
+没有搜索heuristic；requested_heuristic仍为原输入元数据，不执行它。没有碰撞容差，没有仿造可用的窗口或路径播放。
+
+七、验证设计与实际发现
+1. tests/test_subdivision.cpp：独立oracle按区间交集的维数计算邻接；跨图册先做齐次接缝转换。oracle不调用生产代码facet_neighbor、principal或overlaps。对所有叶子对穷举，再和正式查询比较。覆盖模板八分、四图册、所有图册对及正负接缝、粗细不同的多层树、方向反向互易、缓存刷新；4棵随机种子42817的混合T/R树各22次细分并在中途与末尾验证。额外检查TR的1/4边界、精确并列、旋转总根4分、矩阵精确正交和det=1、反足不变性、零四元数拒绝。
+2. tests/generate_rotation_oracle.py与fixtures/rotation_oracle.txt：独立Python Decimal160位，固定高精度pi，直接标量半角公式；19组姿态，含巨大角度、临界两侧、原输入角度和固定随机样本。C++ test_rotation.cpp在12/32/64位检查区间包住参考值且宽度<=2*10^-p；参考数自身比较容许1e-145，仅用于测试，绝不进入正式判定。再检查精确象限、精确四元数多图册、真实三角并列未决、提高精度解决近接缝和有符号长除法不等式。
+3. 开发中失败如实记录：测试生成器初次保留Decimal零的超大负指数，超过输入资源限制；改为规范零。独立标量oracle的y项初写成相反符号；用Hamilton乘积和矩阵推导核对后更正为sin(phi/2)*(cos(theta/2)sin(xi/2)-sin(theta/2)cos(xi/2))。另一次负180度的半角代表与实现相差全局负号；将oracle角度规约统一到(-180,180]。这些是测试生成器问题，未通过放宽生产容差绕过。重跑生成脚本一度重复追加CMake目标，修复重复注册后重新构建。
+4. logs/module3_build.txt、module3_ctest.txt保存实际构建和CTest输出。tests/verify_rotation_inputs.py逐个读取参考Input的26个JSON，验证52个起终点报告及输入SHA256未改变，保存logs/module3_reference_rotations.json；全部默认32位已认证图册归属。该检查没有运行寻路或碰撞。
+5. 小规模拓扑oracle通过不构成全部规模的形式证明；本模块未做40万盒性能测量。cache代数失效可能有重算成本，分式未约分也有数值成本；不据本次结果承诺旧卡顿问题已经解决。
+
+八、下一模块边界
+模块4拟依据论文4.1、4.2逐式构造approximate footprint：先列几何组成、参数与退化分支，再实现并验证包围性质。须用户单独确认后开始。模块3完成不会自动授权模块4、碰撞或SSS实现。
+
+模块3最终实测补记（2026-11-27）
+MSVC Debug构建成功；CTest 38/38通过，总耗时40.31秒。拓扑独立oracle耗时20.35秒，可靠旋转区间测试耗时19.05秒。输出详见logs/module3_build.txt与module3_ctest.txt。
+26/26原始JSON的旋转检查通过，共52个起终点，在默认32位区间精度下全部图册归属已认证；源JSON前后SHA256一致。E4r0.2的旋转报告另存logs/module3_E4r0.2_rotation.json；这不是E4可达性或无路结论。
+日志脚本曾因Windows Python默认GBK读取UTF-8的README失败；显式指定UTF-8后完成写入，没有修改几何或算法。最终模块3状态TOPOLOGY_READY；模块4..8及Planner/Collision仍为NOT_IMPLEMENTED。下一模块须用户确认。

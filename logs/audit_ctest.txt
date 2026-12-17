@@ -1,0 +1,75 @@
+Test project D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc
+      Start  1: scaffold_status
+ 1/35 Test  #1: scaffold_status .....................   Passed    0.06 sec
+      Start  2: dependency_report
+ 2/35 Test  #2: dependency_report ...................   Passed    0.01 sec
+      Start  3: reject_unimplemented_scene_option
+ 3/35 Test  #3: reject_unimplemented_scene_option ...   Passed    0.01 sec
+      Start  4: input_vertices_object.json
+ 4/35 Test  #4: input_vertices_object.json ..........   Passed    0.07 sec
+      Start  5: input_faces_object.json
+ 5/35 Test  #5: input_faces_object.json .............   Passed    0.03 sec
+      Start  6: input_nested_duplicate.json
+ 6/35 Test  #6: input_nested_duplicate.json .........   Passed    0.03 sec
+      Start  7: input_preserve_input_orientation
+ 7/35 Test  #7: input_preserve_input_orientation ....   Passed    0.01 sec
+      Start  8: input_decimal_oracle
+ 8/35 Test  #8: input_decimal_oracle ................   Passed    0.03 sec
+      Start  9: input_decimal
+ 9/35 Test  #9: input_decimal .......................   Passed    0.01 sec
+      Start 10: input_integer
+10/35 Test #10: input_integer .......................   Passed    0.01 sec
+      Start 11: input_triangle
+11/35 Test #11: input_triangle ......................   Passed    0.01 sec
+      Start 12: input_tiny_triangle
+12/35 Test #12: input_tiny_triangle .................   Passed    0.02 sec
+      Start 13: input_noff
+13/35 Test #13: input_noff ..........................   Passed    0.01 sec
+      Start 14: input_cube
+14/35 Test #14: input_cube ..........................   Passed    0.01 sec
+      Start 15: input_exact_json
+15/35 Test #15: input_exact_json ....................   Passed    0.02 sec
+      Start 16: input_huge_json
+16/35 Test #16: input_huge_json .....................   Passed    0.01 sec
+      Start 17: input_override
+17/35 Test #17: input_override ......................   Passed    0.01 sec
+      Start 18: input_features
+18/35 Test #18: input_features ......................   Passed    0.01 sec
+      Start 19: input_zero.off
+19/35 Test #19: input_zero.off ......................   Passed    0.02 sec
+      Start 20: input_bad_index.off
+20/35 Test #20: input_bad_index.off .................   Passed    0.01 sec
+      Start 21: input_duplicate.off
+21/35 Test #21: input_duplicate.off .................   Passed    0.02 sec
+      Start 22: input_polygon.off
+22/35 Test #22: input_polygon.off ...................   Passed    0.01 sec
+      Start 23: input_fan.off
+23/35 Test #23: input_fan.off .......................   Passed    0.01 sec
+      Start 24: input_nonmanifold.off
+24/35 Test #24: input_nonmanifold.off ...............   Passed    0.02 sec
+      Start 25: input_degenerate.cube
+25/35 Test #25: input_degenerate.cube ...............   Passed    0.02 sec
+      Start 26: input_cube_trailing.cube
+26/35 Test #26: input_cube_trailing.cube ............   Passed    0.02 sec
+      Start 27: input_unknown_point.json
+27/35 Test #27: input_unknown_point.json ............   Passed    0.01 sec
+      Start 28: input_duplicate_key.json
+28/35 Test #28: input_duplicate_key.json ............   Passed    0.02 sec
+      Start 29: input_malformed.json
+29/35 Test #29: input_malformed.json ................   Passed    0.02 sec
+      Start 30: input_trailing.json
+30/35 Test #30: input_trailing.json .................   Passed    0.01 sec
+      Start 31: input_tag_string.json
+31/35 Test #31: input_tag_string.json ...............   Passed    0.02 sec
+      Start 32: input_zero_quaternion.json
+32/35 Test #32: input_zero_quaternion.json ..........   Passed    0.02 sec
+      Start 33: input_outside.json
+33/35 Test #33: input_outside.json ..................   Passed    0.02 sec
+      Start 34: input_bad_budget.json
+34/35 Test #34: input_bad_budget.json ...............   Passed    0.02 sec
+      Start 35: input_leading_zero.json
+35/35 Test #35: input_leading_zero.json .............   Passed    0.02 sec
+
+100% tests passed out of 35
+
+Total Test time (real) =   0.82 sec

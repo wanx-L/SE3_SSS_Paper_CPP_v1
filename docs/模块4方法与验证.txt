@@ -1,0 +1,59 @@
+模块4方法与验证（2026-11-27）
+
+一、授权、范围、实际状态
+用户在模块3交付后回复“继续”，授权模块4。修改在D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1；原6DOF_Robot-main及旧Python工程没有改动。开工契约先于footprint算法写入docs/模块4开工契约.txt和工作日志.txt。
+本次实现机器人单姿态、原始approximate footprint与附录E.1的符号求交结构。模块状态FOOTPRINT_READY表示几何表达可供后续使用，不等于完整论文认证规划器已经可用。碰撞/SSS/窗口模块5..8仍未实现。本次未选择或执行任何搜索heuristic；TR细分侧规则未改变。
+
+二、阅读和核对的依据
+重新读论文4.1/4.2（正文38..47页，PDF50..59页），并渲染查看PDF56/57页的公式、定义和退化图。核对式(4.1)、Remark4.1.4、4.2.1的8角点/两cluster/共用半径构造、Theorem4.2.1的三个球凸包。衔接时还核对6.1.2（正文65..66页）及附录E.1（正文121页/PDF133页）。不是从参考工程WtFp或Solid复制实现。
+论文4.1的单位机器人为填充直角等腰三角形△OAB；O=0、A=e1、B=e2。腿长lambda>0按Remark4.1.4统一缩放两条腿；精确姿态的顶点为t、t+lambda*R(q)e1、t+lambda*R(q)e2。机器人不是线框、长方体或仅两个采样端点；用这三个顶点定义其填充凸包。单姿态函数未输出三角形内每一点的离散样本。
+
+三、逐文件和函数的实现
+1. 新增include/paper_sss/footprint.hpp
+RationalPoint为3个Ratio；ExactRadius用两个非负有理数a,b表达sqrt(a)+sqrt(b)，不是把两个平方半径直接相加后开根。ExactBall为有理数球心和上述根式半径。
+RotationFootprint保存两个8点cluster、各自均值和共用半径平方；whole_rotation_space区分旋转总根。ApproximateFootprint保存乘积/T/R节点索引、腿长、旋转几何、平移球心与半径平方、按A/B/O顺序的三个球，以及只在能够精确证明时置true的single_ball和origin_ball_redundant标志。
+ReducedFootprint保存从根到选定盒的ancestor_hulls，集合语义为所有原始凸包的交集。它是精确符号集合表达，并非已算好的边界网格；不能对其沿用单个原始凸包的支持函数结果。
+FootprintBuilder引用共享ProductTree，以R节点ID缓存RotationFootprint；腿长在builder创建时固定。树节点区间创建后不改变，后续split只增加节点，因而缓存不随细分失效。builder必须比所引用的tree先销毁。cached_rotations提供复用检查。
+
+2. 新增src/footprint.cpp
+exact_robot_triangle(t,q,lambda)：检查lambda>0；使用模块3的精确齐次四元数旋转矩阵；直接构造O/A/B。不规范化到浮点单位四元数，不添加三角形厚度或容差。
+rotation_footprint(node,lambda)：旋转总根返回Ball(0,lambda)，即shared_radius_squared=lambda²、两均值为0、whole_rotation_space=true。普通图册要求固定轴上下界=-1，其他坐标位于[-1,1]、lo<=hi；因此允许退化零宽区间作数学检查，但不会把坏索引或错误图册当正常输入。
+普通图册按活动轴递增、三位child code遍历8角点，计算A_i=lambda*R(q_i)e1与B_i=lambda*R(q_i)e2。mA=sum(A_i)/8，mB=sum(B_i)/8，分母8用精确十进制0.125实现。然后遍历全部16点，d²=max{||A_i-mA||²,||B_i-mB||²}；这里使用同一个最大值，不是分别给两组独立半径，不是最小包围球，也不是盒中心姿态加经验旋转误差。
+FootprintBuilder::build(id)：平移球心mT_k=(lo_k+hi_k)/2；rT²=sum_k((hi_k-lo_k)/2)²，即半对角线平方，而非半边长。输出三个球：SA=(mT+mA,sqrt(d²)+sqrt(rT²))，SB=(mT+mB,sqrt(d²)+sqrt(rT²))，SO=(mT,sqrt(rT²))。返回几何集合为Chull{SA,SB,SO}，不是三个球的并集，也不是仅三个球心的三角形。
+当mA=mB=0时，两个大球同心且包含SO，single_ball=true；旋转总根和四个完整图册精确落入此情形，且旋转球半径为lambda。依然保留三个球记录，后续可按标志作等价展示。当||mA||²<=d²或||mB||²<=d²时，SO在对应大球内，origin_ball_redundant=true。这个标志只认证“被其中一个大球包含”的充分条件；false不证明SO在三球凸包中不可删除。没有为退化情况除以球心距离，也未用epsilon区分共点或共线。
+FootprintBuilder::build_reduced(id)：沿实际乘积父指针回溯到根，再按根到叶顺序调用build，保存完整祖先凸包链；不只保存直接父节点，不擅自把多个凸包的交集简化为当前三球凸包。旋转部分仍走相同缓存。
+
+3. 平方根与报告数值
+sqrt_ratio_bounds(x,p)：拒绝负数和p>128；先精确长除取floor(x*10^(2p))，再采用十进制逐两位的整数长开方算法。每步选择最大数字z使(20*root+z)*z<=remainder，然后更新remainder与root。由floor(sqrt(x)*10^p)=isqrt(floor(x*10^(2p)))得到下界；若下界平方精确等于x，上界相同，否则上界=下界+10^-p。没有调用sqrt(double)，也不是靠反复浮点二分猜端点。
+radius_bounds对两个根式分别向外包围后加端点，默认32位。正式集合仍保存根式和有理数，不用这些区间代替它。ExactDecimal的既有资源限制仍有效，超限抛错，不退回double。Ratio未约分，深层和巨大坐标时分子分母可能膨胀；本次不据小测试承诺40万盒性能。
+footprint_support_bounds(f,v,p)：原始凸包的支持函数为max_i{c_i·v+sqrt(a_i*||v||²)+sqrt(b_i*||v||²)}，用精确有理数和向外平方根界计算。零方向得到精确0。用途是显示范围及验证，不查询障碍物，也不是模块5碰撞检测。不能把它当ReducedFootprint交集的精确支持函数。
+footprint_report：输出方法标签、节点索引、腿长、共用旋转半径平方、平移半径平方、三个球及两cluster；所有正式有理数量用numerator/denominator十进制字符串保存，半径保持sum_of_two_square_roots结构。radius_bounds_32为辅助数值端点；外部若要保留该界保证，读取这些JSON数值须使用Decimal或等效精确解析，不可经过binary64再当原界。旋转总根没有8角点，clusters返回空数组。
+报告明确planner_available=false、collision_available=false、raw_hulls_nested_assumed=false；没有FREE、STUCK、PATH、NO_PATH等未实现结果。
+
+4. src/main.cpp
+新增--inspect-footprint FILE [--cell T0,R2,R5,...]。未提供cell时检查根盒；T0..T7按平移八分孩子索引，第一次R仅0..3为w/x/y/z图册，此后R0..R7按图册活动轴八分。中间空步、尾逗号、非法字符和第五图册均拒绝。每步只细分当前实际乘积节点，再选择孩子，不创建不存在的笛卡尔组合。
+这个手动选盒接口用于研究和验证，可任意指定T/R侧；它不是SSS搜索，不声称是TR规则生成的规划轨迹。场景必须包含domain和robot_leg；ProductTree仍要求立方体域，不静默改场景。CLI使用已有读取器，未改OFF/JSON解析或原输入面朝向。--help同步说明当前接口。
+示例：.\build\local-msvc\Debug\paper_sss.exe --inspect-footprint "..\6DOF_Robot-main\Input\E4r0.2.json" --cell T0,R0,R5,T3。
+E4r0.2该盒的报告已保存logs/module4_E4r0.2_cell.json；这个报告不能回答该样例是否有路。
+
+5. include/paper_sss/project_info.hpp、src/project_info.cpp、CMakeLists.txt
+新增FOOTPRINT_READY模块状态，模块4使用该状态；模块5..8及Planner/Collision保留NOT_IMPLEMENTED。CMake把footprint.cpp加入同一C++库，新增test_footprint目标和4项CTest；没有增加核心Python依赖。Python仅运行独立外部验证。
+
+四、父子包含与论文依据的边界
+论文6.1.2已说明w(Br)=1或2时原始包围体的继承关系有例外，小盒单调性以Conjecture6.1.1表述，不能把它当已证明定理。正文提出粗层扩大为更大球，但未在该段给出唯一具体半径。本模块不自行发明半径覆盖论文4.2构造，而采用附录E.1明确给出的reduced footprint符号定义：Fhat(root)=Ftilde(root)，Fhat(B)=Ftilde(B)∩Fhat(parent(B))。
+集合保守性的条件推导是：若每层Ftilde包住该层真实Fp，则对任意祖先A有Fp(B)⊆Fp(A)⊆Ftilde(A)，所以Fp(B)包含于这些祖先凸包的交集。交集按定义逐层嵌套，无需先证明原始三球凸包单调。测试还精确证实存在原始子盒凸包伸出根旋转Ball(1)的方向，因此不能忽略这个问题。
+本次只提供求交表达。如何对障碍特征与整个交集作查询、如何解释仅从父特征集筛选的语义、如何作FREE/STUCK判断，须在模块5核对，不将“同一特征分别与各层相交”直接宣称为“它与整交集相交”。没有在这里写一个未经核对的feature继承或碰撞算法。
+论文Theorem4.2.2的sigma=32D0是原论文对应条件下的结论；本次没有机器证明其全部前提、也没有为任意腿长lambda宣称相同常数。腿长缩放准确实现，Remark4.1.4的Lipschitz常数应为max(1,lambda)，后续分辨率常数必须相应核对。
+
+五、验证用例、实际结果及开发中失败
+1. tests/test_footprint.cpp（CTest footprint_exact_geometry）：精确检查旋转全集的lambda²、平移半对角线平方、四个完整图册同一球；同一R在8个T孩子中只缓存一次；四图册各连续三层细分的16点到均值距离不超过共用半径，且最大值恰好相等；lambda从1变2时均值乘2、半径平方乘4；零方向支持函数；两个带正负分量方向的支持上界包住精确角点机器人端点；0/1/2/1/9/1e-100/大整数/5/7在0、12、32位开方的平方不等式与宽度；拒绝负被开方数和非正腿长；零体积旋转区间精确半径0；恒等姿态及绕z半周的单姿态顶点。附录E.1链测试检查根/图册/子盒三层完整保留，并确认原始子盒不一定在旋转根球内。
+2. CTest另3项：CLI根报告存在根式结构；R4拒绝；R0,,T0拒绝。加上前38项回归，最终42/42通过，耗时40.80秒。footprint_exact_geometry为0.88秒。MSVC Debug构建成功，实际输出logs/module4_build.txt与module4_ctest.txt。
+3. tests/verify_footprint_oracle.py：使用独立Python Fraction及不同形式的旋转矩阵公式重新构造真值，不调用生产几何函数。角点枚举顺序不同，按集合比较。14个盒覆盖总根、全部四图册、混合T/R、各图册更深盒及12层R细分；逐项比较16角点、三球球心、共用d²、rT²和根式被开方数；使用平方两次的不等式精确检查报告半径上下界，而不是浮点sqrt。特意要求至少一个例子A/B单独最大半径不同，验证确实用了共同最大值。另作702次有理数内点端点检查：各活动轴取1/4、1/2、3/4，检查旋转后的A/B都在相应cluster球内。全部通过，详见logs/module4_independent_oracle.json。有限内点检查只是回归证据，不替代对全部连续姿态的论文论证。
+4. tests/verify_reference_footprints.py：读取原Input的26个JSON，各检查根和T0,R0,R5,T3研究盒，共52/52成功；确认3球结构、状态声明、源JSON SHA256前后相同。详见logs/module4_reference_footprints.json。没有调用寻路、旧Python程序或碰撞分类。
+5. 开发中一次独立oracle报告半径界检查失败，原因是Python json.loads默认把数值端点转成binary64，丢掉第32位边界。将验证读取明确设为parse_float=Decimal后，全部精确不等式通过；没有修改生产几何半径或放宽容差。另曾读取不存在的exact_json.json用于查找fixture，确认真实文件为exact.json；没有据此更改输入读取器。
+6. 初步探索曾对32个第一层图册孩子各抽200个浮点内点，未发现越界；这只是scratch研究，未作为认证依据。正式结果以上述独立Fraction和C++精确检查为准。
+7. PDF渲染工具对本机中文路径中的Poppler附属nameToUnicode文件发出警告；所需56/57页PNG实际生成，已人工视觉核对主要公式。没有修改论文或渲染文件作为论文替代品。
+
+六、剩余工作与下一模块确认范围
+模块4不包含Sigma2分解的圆柱、两截台、金字塔约束，也不包含分离查询、边界归约、求根/符号或自相交/多壳实体语义。这些仍是模块5待实现内容。
+模块5拟先列出论文5.1、5.2、5.3及附录D中每个几何原语、参数化分离查询和退化分支；明确可靠代数数比较及feature继承/ReducedFootprint语义；再逐项实现。不能以采样、AABB碰撞、固定double容差或旧参考实现替代。须用户确认模块5范围后开始，不提前写模块5算法。

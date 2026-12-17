@@ -1,0 +1,10 @@
+Test project D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc
+    Start 55: scalability_million_structure_and_GPU
+1/1 Test #55: scalability_million_structure_and_GPU ...   Passed    1.17 sec
+
+100% tests passed out of 1
+
+Label Time Summary:
+scalability    =   1.17 sec*proc (1 test)
+
+Total Test time (real) =   1.24 sec

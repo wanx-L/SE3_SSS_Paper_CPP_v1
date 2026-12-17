@@ -1,0 +1,11 @@
+Test project D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc
+    Start 1: scaffold_status
+1/3 Test #1: scaffold_status .....................   Passed    0.07 sec
+    Start 2: dependency_report
+2/3 Test #2: dependency_report ...................   Passed    0.02 sec
+    Start 3: reject_unimplemented_scene_option
+3/3 Test #3: reject_unimplemented_scene_option ...   Passed    0.02 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =   0.17 sec

@@ -1,0 +1,114 @@
+2026-11-27：模块6、7、8连续交付记录
+工程：D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1
+授权：用户“一次性做完剩下工作”替代此前逐模块等待确认的要求。本次没有修改旧工程或调用旧Python寻路器。
+
+一、模块6：SSS流程与路径证书
+1. 新增include/paper_sss/planner.hpp、src/planner.cpp。
+   SSSPlanner持有同一ProductTree、SoftClassifier、MIXED优先堆、FIFO、FREE邻接图和Union-Find。
+   run先定位起点；若盒为MIXED且不小于epsilon，按TR规则细分直到FREE；终点执行相同过程。STUCK起终点单列ENDPOINT_BLOCKED。
+   随后取MIXED队列，只细分仍为叶且w(B)>=epsilon的盒。w(B)=min(T边宽,R边宽)，对应正文1.4的最小边宽定义。small条件严格为w(B)<epsilon，等号仍可细分。
+   expand使用模块3的tr_rule：T宽>1/4先T；否则R宽>1/4先R；否则选择宽者，精确等宽先T。旋转全集根第一次产生四图册，其余侧拆分产生8孩子。
+   每个孩子调用模块5的classify，不用姿态采样代替盒分类。只有FREE叶进入图。all_neighbors给出的FREE邻居连边并Union-Find合并；MIXED邻居获得队列优先级提升。
+   不细分FREE/STUCK盒。只有起终点FREE盒连通才提取通道。BFS在已经认证的FREE图中取通道，不是在障碍物外先找roadmap候选路径。
+2. heuristic精确定义：frontier_depth2_goal_chord_fair32。
+   堆排序键为(frontierRank, h, insertionAge)，数值越小越先。
+   frontierRank=0：在入队/提升时，有邻居是起点FREE连通分量；其余为1。它不是额外碰撞结论。
+   h=8*floor((Tlevel+Rlevel+I(R不是全集根))/2)
+     +sum_k((Tcenter[k]-goalT[k])/worldSide)^2
+     +0.25*(1-|unit(qcenter) dot unit(qgoal)|)。
+   图册根level=0，额外I项计四图册第一层。worldSide为初始平移立方体边宽。四元数项使用旋转等价的绝对内积。
+   h只用double决定取队列顺序；TR、盒包含、碰撞、small、图册接缝和证书仍用精确数值。
+   新FREE盒会提升其MIXED邻居；旧堆项用ticket识别跳过，不会重复展开。并列用入队序号，过程不使用随机数。
+   每第32次pop从FIFO取最老的仍有效候选；其余从堆取。FIFO和过期条目都不会把已细分或已失效的盒再展开。
+   实际修正记录：第一版h只有目标平移距离和旋转项，中央立方体绕行测试15秒耗尽。它容易追逐障碍附近深层MIXED。改成上述每两层一个深度带后，该非平凡绕障测试通过；最早单测约1.64秒，最终耗时以logs/module8_ctest.txt为准。未改碰撞规则来促成PATH。
+3. canonical path：通道首尾保留原输入端点，中间经过每个FREE盒的中心和公共facet的精确中点。
+   同图册公共facet取精确区间交的中点。跨图册使用模块3的符号变换q'=-s*q；在两个图册各保存一个同一物理姿态的代表，接缝段不改变平移或旋转。
+   validate_path检查每个普通段的两端落入同一FREE盒，端点用原姿态的认证区间检查；接缝检查两侧FREE状态、平移相同和全部q_i*q'_j=q_j*q'_i。
+   因局部图册中的盒为凸盒，图册线性段留在FREE盒中。没有使用会越出受限旋转盒的任意SLERP。
+   sample_path在受限图册内按齐次坐标线性插值；旋转全集FREE时可先按精确内积决定翻号，避免q与-q线性穿零。绘图单位化只发生在显示层。
+4. 新增configuration.hpp/.cpp。
+   legacy三角度仍按参考输入的phi/theta/xi定义，以Rx(theta)*Rz(phi)*Rx(xi)组合；没有将旧Aphi/Atheta/Btheta误解为普通XYZ欧拉角。
+   45度整数倍用tan半角齐次值和Q(sqrt(2))精确Hamilton乘积：tan22.5=sqrt(2)-1，tan67.5=sqrt(2)+1，180度直接使用零实部齐次轴四元数。90度图册并列可精确识别。
+   其它角度继续使用模块3的可靠三角区间；只有已认证图册且整个坐标包围被当前叶盒包含才定位。无法认证时返回NUMERIC_UNRESOLVED，不以浮点正负选择一侧。
+   端点数学路径引用原输入姿态；报告内的endpoint preview仅供显示，不将有限小数伪装成一般三角函数的精确值。
+5. 状态：PATH、NO_PATH_AT_RESOLUTION、ENDPOINT_BLOCKED、BOX_BUDGET_EXHAUSTED、TIME_BUDGET_EXHAUSTED、CANCELLED、NUMERIC_UNRESOLVED、INPUT_ERROR、INTERNAL_ERROR分开。
+   节点预算计算总物化SE3节点，含根和内部节点；不是队列长度，也不是只数叶或展开次数。新增孩子前检查预算。
+   NO_PATH_AT_RESOLUTION指在此epsilon下未得到FREE通道或端点仍为small MIXED，不是无限精度几何无路证明。
+   时间预算覆盖run内计算；输入读取/网格合法性检查和输出不算在run秒数中。复现实验另外保存完整进程wall time。
+6. main.cpp新增--plan和--scene别名，支持--epsilon、--max-boxes、--max-seconds、--output。
+   plan_report保存有效预算、精确epsilon和腿长、原端点编码、原输入参数追踪和源文件FNV指纹、编译器/构建类型、heuristic公式、状态、节点数、通道、精确waypoints、段证书及通道每个FREE盒的精确T/R范围。
+   --inspect-input等旧检查命令仍不是执行寻路，历史planner_available=false字段保持其“该检查未执行规划”的语义；新增operation/build_supports_SSS说明，--status为当前构建的能力来源。
+
+二、精确数值性能与取消控制
+1. 新增detail/big_unsigned.hpp，ExactDecimal内部正整数由逐字符十进制运算改为10^9进位uint32块。
+   乘法逐块累加，使用uint64容纳单次小于10^18+2*10^9的值；除法先规格化最高位、逐位估商并精确回退；gcd为精确Euclid算法。没有使用浮点估值做最终谓词。
+   16384位系数和指数范围等原有资源限额不变；Ratio仍进行精确约分，保留向外舍入和相切处理。
+   独立Python整数生成240组乘、除、余数、gcd预期值，包含0、9/18/19位边界、整除、a<b和最长1000位输入；C++测试逐项比对，预期数据在tests/fixtures/big_unsigned_oracle.tsv。
+   深层真实生成盒测试在Release曾单独约1.25秒；旧Debug约46秒。此对比同时改变构建优化和整数实现，不能据此声称单项算法加速倍数。最终整套运行时间以CTest日志为准。
+2. 新增detail/computation_control.hpp。
+   ScopedComputationControl用线程局部回调实现取消/计时检查；ComputationInterrupted直接继承std::exception，避免被数值runtime_error的UNRESOLVED处理吞掉。
+   gcd、分类和展开有检查点；网格嵌入检查每256对三角形增加取消检查，射线退化重试增加检查。
+3. SoftClassifier/SSSPlanner允许共享只读ObstacleGeometry。导入时验证一次网格，单姿态查询、研究盒判定和寻路共享该对象，避免每次滑块移动重做整个网格检查。
+   soft_predicate.cpp新增碰撞来源字段，机器人原点在边界时继续查相交面，以便高亮真正接触的三角面；原点在实体内仍立即判碰撞，不虚构某个接触面。
+   模块5的四查询、D.3归约、相切规则、闭网格奇偶填充、开网格零厚度和祖先特征保守超集语义保持。没有以AABB或长方体取代任意三角网格碰撞。
+
+三、模块7：C++原生交互界面
+1. 新增src/native_viewer.cpp、src/native_gl.hpp，CMake新增paper_sss_viewer WIN32目标。
+   使用系统Win32/CommonControls/OpenGL/GLU，复用同一C++库、Eigen和模块5碰撞；不依赖Python服务、浏览器或尚未完整提供的libigl源码。
+   保留原可选libigl依赖验证开关供比较；本次界面不需要开启它，也未联网下载替换旧依赖。
+2. 左R3视窗占约62%，右侧四个独立视窗是SO3_hat四个立方体C0..C3，分别固定w/x/y/z=-1，另外三坐标在[-1,1]。
+   点击左侧显示盒，按保存的八分路径重建精确T范围；右侧与该T范围关联。鼠标拾取不把GPU浮点位置反馈为认证几何。
+   研究模式初始T均匀到3层、R图册内到2层；可单独细分所选T或R，选择区间，判定T×全部旋转或T×所选旋转盒。
+   规划模式右侧使用viewer_model.cpp的rotation_slice：先筛出与选中T区域有正体积交集的物化SE3叶，再按这些叶的实际R细分取共同旋转切分，粗于显示深度时停止。不会把其它T区域独有的旋转细分当作所选T的实际结果。
+   SO3聚合颜色只有覆盖项全部FREE才绿、全部STUCK才红；混合状态保留MIXED/未决/未判定。左侧规划R3投影的绿色仅表示存在FREE分支，不能推断全部旋转FREE。
+   手动追加旋转细分切换回研究模式，不修改规划器树或已认证路径。
+3. 三个滑块控制所选R盒三个自由齐次坐标，精确值lo+(hi-lo)*整数位置/1000。固定分量始终为-1。
+   标签显示坐标名、精确上下限和当前值。范围可切换“所选盒”或“整个图册”；深层小盒内旋转幅度小是区间本身缩小，切换整个图册可研究大范围碰撞/不碰撞。
+   左侧机器人以选中T盒中心为平移，使用当前齐次四元数真实绘制三角机器人；起点绿色、终点粉色半透明机器人独立显示；当前机器人默认显示。
+   旋转变化250ms后在独立线程精确检查当前姿态：蓝色待判定，绿色确认无碰撞，红色碰撞/接触。整个T×R盒分类与中心单姿态状态分开。
+4. 输入与参数修复：打开/拖入JSON/OFF/CUBE直接加载新Scene；旧mesh、路径、快照先清除，导入事件带版本号，旧异步结果不可覆盖新场景。
+   标题、当前完整路径、三角面数量、epsilon及起终点编辑框同时更新。实机从E4r0.2导入E1e0.2后，面数由48变为24，epsilon=0.2和新起终点同步更新。
+   开始SSS时read_form一次性解析当前编辑框并验证，生成不可变参数快照；没有使用打开时缓存的旧epsilon。GUI参数追踪追加editor来源。
+   改动epsilon、预算、腿长或起终点编辑框会使旧路径失效；避免用旧机器人的路径播放新腿长模型。保存场景也更新起终点显示缓存。
+   加载失败保留明确错误，取消/数值未决不冒充碰撞或无路。OFF仅含几何时显式生成预览工作域、腿长、起终点并提示先编辑。
+5. 新增viewer_model.hpp/.cpp：精确场景导出和视图快照。
+   scene_document把精确数值直接写为JSON数值词法串，不先转double；保留legacy angles_deg或q的区别。mesh完整顶点及三角面写入内嵌JSON；命名corner/edge/face也保留。
+   scene_input.cpp支持angles_deg和features；拒绝同一姿态同时写q和angles_deg。任意OFF三角网格按真实三角面绘制，命名点/边/面亦可显示，不要求障碍物是长方体。
+6. 显示数量与深度：显示上限默认200000，可编辑；显示深度滑块0..64。上限与规划节点预算是两项不同参数。
+   状态栏区分数据实际最大深度、当前显示深度、符合截面数量、按上限截取数量、实际绘制和像素省略数量。
+   显示深度只决定如何截取已有数据，不凭空创建深层盒。需要更多数据时用研究细分或继续规划。
+   批量glDrawArrays画线盒；缓存顶点/颜色，只有盒、相机、筛选或切片改变时重建。机器人播放和滑块变姿不再每帧重建所有盒。
+   视锥剔除和约1.1像素阈值省略不可见微盒；拖动中最多20000盒代理，松开后恢复正常显示。Z切片、状态过滤、定位所选盒用于研究窄区域。
+   拾取从原O(可见盒×所有盒)改成可见ID哈希集+单遍射线盒相交。
+   图形坐标使用double和局部浮点顶点，极深细分在普通全局视角仍受显示精度/像素限制；认证盒的精确坐标不受显示舍入影响。64层是当前研究拾取路径的显示支持界限，不声称普通屏幕能分辨每一层。
+7. 鼠标：左拖yaw+=0.4*dx，向左拖dx<0对应绕z顺时针；右拖平移，滚轮缩放。右边四图册共用相机，便于比较；定位所选盒同时放大选中的T和R区域。
+8. 播放沿sample_path经过认证盒及接缝。机器人位置/旋转每33ms更新，默认可见。播放结束/暂停后增加姿态版本并重新精确检查，旧姿态结果不能覆盖新位置。
+   默认速度一倍约20秒走完整通道段序列，倍速0.05..20；这是按段均匀时间，不声称物理匀速。无PATH时按钮明确提示，不播放空路径。
+   后台寻路/加载/研究分类与渲染解耦，可取消；每次运行写runtime_logs/viewer_时间.txt，记录文件、实际epsilon/预算、方法名、状态、研究细分和姿态判定。
+
+四、模块8：具体测试与实验
+1. test_planner.cpp新增planner_SSS_certificates：空环境根盒PATH、播放位置变化、90度图册并列、45度代数姿态、完全阻塞端点、中央立方体真实绕行、21个精确单姿态路径采样、盒预算/epsilon/取消状态分离。
+   另对四图册各细分一层的所有facet邻居检验shared_facet_portal：双方坐标范围、图册存在性及跨接缝投影等价，不仅测同一图册的平移路径。
+2. test_viewer_model.cpp：240组独立大整数预期值；高精度epsilon、legacy角度、四面体、命名点边面的保存再读入；原字节保留；20层T研究树的显示截取与限额；通过子路径重建精确选区；空规划的四图册真实旋转截面。
+3. native_viewer_end_to_end实际创建Win32窗口和OpenGL上下文，编辑epsilon=0.0625后调用实际SSS，T/R研究深度均到9，要求认证PATH、播放采样位置不同、机器人绘制次数>0及至少100个亮像素。输出logs/native_viewer_smoke.json。
+   本机OpenGL报告4.6.0，驱动32.0.101.7084。不是仅检查HTML文本或空窗口。
+4. 实际失败及修正：
+   首轮隐藏窗口不收WM_PAINT，原生测试45秒超时。self-test改为计时器直接调用draw，不依赖隐藏窗口重绘通知。
+   epsilon格式规范化为625e-4，字符串与0.0625比较错误；改成ExactDecimal数值比较。
+   Windows文本模式输出自动CRLF使“原字节与LF串”测试失败；测试导出改为binary，与实际保存场景一致。
+   首次编译发现碰撞结果未提供面来源，增加source并由精确相交分支填写。没有为了高亮随便把所有障碍面染红。
+   右侧最初仅有独立研究模板，后补上实际规划R截面，避免将研究数据冒充规划树。最终回归覆盖该接口。
+5. 最终构建及全部CTest输出：logs/module8_build.txt、logs/module8_ctest.txt。当前共54项；验收结论以最终文件为准。
+6. 原始26个场景均实际经C++执行2秒预算，汇总logs/module8_reference_plans.json，逐例报告logs/module8_reference_plans/。26项均TIME_BUDGET_EXHAUSTED；这批实验验证了读取、分类/搜索及停止状态，不是26项成功寻路，也不是论文性能复现。
+   E4r0.2额外12秒：173节点、22次展开；60秒：4341节点。均超时，没有得到PATH或分辨率无路结论。
+   E1e0.2额外90秒：10077节点，仍超时。不能说400000盒已经穷尽，也不能由该结果断言场景无路；严格精确分解在原场景仍有明显计算成本。
+   原E4r0.2输入ExpandLimit实际为40000，E1e0.2为100000000。界面会读原值，不能把旧讨论中的400000当成这两个文件当前值。
+7. tests/run_reproducibility.py为可交付复现实验入口。它只调用C++可执行文件，不在Python寻路。保存每次完整命令、原始输入/所有被引用源文件SHA256、结果、实际run与wall时间、可执行文件和全部C++源文件指纹。
+   --only-demos运行data/demo_empty.json和demo_detour.json，必须得到有效证书PATH，否则标记回归失败；可选择--seconds-per-case和--long-e4进行原26输入的限时复核。
+8. 范围与限制：当前为论文SSS、TR、四查询精确后端的研究实现，带明确资源上限和保守未决；不宣称所有输入在有限机器资源下必然出路，不以短时测试代替分辨率正确性证明，也没有完成与论文全部实验的同硬件性能复现。
+
+五、启动与交付
+双击工程根目录“启动可视化.cmd”；也可直接运行build/local-msvc/Release/paper_sss_viewer.exe。
+构建：cmake --preset local-msvc；cmake --build --preset local-msvc-release；ctest --preset local-msvc-release。
+注意local-msvc-release是build/test预设，configure预设名为local-msvc。一次误用configure预设已纠正。
+操作步骤见docs/可视化使用说明.txt。历史模块1..5日志保留，当前状态以README.txt顶部和--status为准。

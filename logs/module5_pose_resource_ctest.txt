@@ -1,0 +1,9 @@
+Test project D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc
+    Start 49: collision_soft_predicate_states
+1/2 Test #49: collision_soft_predicate_states ...   Passed    0.33 sec
+    Start 50: collision_classify_cli
+2/2 Test #50: collision_classify_cli ............   Passed    0.07 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   0.52 sec

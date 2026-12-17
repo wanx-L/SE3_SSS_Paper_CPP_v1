@@ -1,0 +1,1 @@
+此为独立诊断对照程序。只把深度项8*floor(depth/2)改成0.05*depth，其余SSS、TR、碰撞、FIFO、epsilon保持。无手工通路或障碍物特定提示。未链接到可视化程序，未替换默认启发式。对应差异见logs/E1_soft_priority_diff.txt。基准src/planner.cpp SHA256=68b4cf7cb3fbd5ca65fabd73c7cbe06cc824f704bcff85cdf1caf4e4a7e80c9d

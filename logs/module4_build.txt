@@ -1,0 +1,9 @@
+适用于 .NET Framework MSBuild 版本 18.11.1-1.26513.3+940033be3
+
+  paper_sss_project.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Debug\paper_sss_project.lib
+  main.cpp
+  paper_sss.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Debug\paper_sss.exe
+  test_footprint.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Debug\test_footprint.exe
+  test_input.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Debug\test_input.exe
+  test_rotation.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Debug\test_rotation.exe
+  test_subdivision.vcxproj -> D:\刘严烁\keyanxunlian\SE3_SSS_Paper_CPP_v1\build\local-msvc\Debug\test_subdivision.exe

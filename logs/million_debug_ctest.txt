@@ -1,0 +1,7 @@
+Test project D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc
+    Start 54: viewer_exact_roundtrip_and_bigint_oracle
+1/1 Test #54: viewer_exact_roundtrip_and_bigint_oracle ...   Passed    8.72 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   8.76 sec

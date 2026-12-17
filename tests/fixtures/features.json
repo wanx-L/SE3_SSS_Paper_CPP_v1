@@ -1,0 +1,1 @@
+{"corner": [{"name": "原点", "position": [0, 0, 0]}, {"name": "A", "position": [1, 0, 0]}, {"name": "B", "position": [0, 1, 0]}], "edge": [{"name": "OA", "p1": "原点", "p2": "A"}], "face": [{"name": "OAB", "p1": "原点", "p2": "A", "p3": "B"}]}

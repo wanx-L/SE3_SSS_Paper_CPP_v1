@@ -1,0 +1,13 @@
+Test project D:/刘严烁/keyanxunlian/SE3_SSS_Paper_CPP_v1/build/local-msvc
+    Start 43: collision_exact_foundations
+1/4 Test #43: collision_exact_foundations ..............   Passed    0.55 sec
+    Start 47: collision_icc_paper_boundary_reduction
+2/4 Test #47: collision_icc_paper_boundary_reduction ...   Passed    4.87 sec
+    Start 48: collision_four_query_decomposition
+3/4 Test #48: collision_four_query_decomposition .......   Passed   18.18 sec
+    Start 51: collision_deep_generated_cell
+4/4 Test #51: collision_deep_generated_cell ............   Passed   42.96 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =  66.80 sec

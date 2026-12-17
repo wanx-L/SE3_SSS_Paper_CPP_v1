@@ -1,0 +1,48 @@
+审计更新：第“五”节关于输入面自动重定向的历史描述已撤回。当前保留原始triangles；方向传播和有向体积仅用于临时诊断，不改变输入。报告含input_orientation_consistent、diagnostic_orientation_changes、input_faces_preserved=true、solid_semantics_verified=false。完整原因见模块1至3复核报告.txt。
+
+模块2：输入、基础几何与数值规则（2026-11-27）
+
+一、ExactDecimal的实际表示与运算
+值 = sign * digits * 10^(-scale)。digits是无前导零的十进制整数串；规范化时除零外去掉系数尾零，同时递减scale；零统一成正号、digits=0、scale=0。
+输入解析不调用stod/strtod，不通过double：识别符号、整数/小数部分、十进制e/E指数，得到digits与scale。
+加法：对齐到较大的scale，在较小scale的系数后补零；同号逐位进位相加，异号按绝对值比较后逐位借位相减。
+减法：翻转第二操作数符号后执行精确加法。乘法：十进制逐位乘积累加并从低位进位，scale相加。比较：精确相减后查看符号。没有几何浮点容差。
+unsigned_integer只允许非负整数，用uint64逐位溢出检查；拒绝负数、非整数及大于18446744073709551615。
+资源限制：输入token最多20000字符；规范化系数最多16384位；scale及输入指数受+/-4096限制。超限直接抛出输入/资源错误，不截断、不舍入、不把错误当作退化或安全。
+本类型只是有限十进制数环：没有实现一般有理数除法、平方根、三角函数、代数数隔离或区间可靠符号判定。后续图册/footprint/碰撞数值方案仍需分别确定；不能由模块2推断已具备论文全部理论保证。
+
+二、JSON数字保真方法
+使用参考工程自带的nlohmann/json 3.9.1（MIT许可）解析结构，但在解析前先扫描token：原始字符串解码后加S:标签，数字原文加N:标签，然后都编码为JSON字符串。结构解析器因此看不到浮点数字，不会先舍入或溢出。原始字符串也被单独标记，不能伪装成数值标签。
+数字token先用JSON数值文法校验，禁止00.1、NaN等；再由ExactDecimal解析。原始字符串中的//、转义引号和Unicode由字符串解析处理；不误识别为注释。
+结构解析拒绝重复键、尾随第二个JSON值、尾随逗号及超过128层的嵌套。兼容//行注释，接受时在warnings中注明；不扩展支持块注释。
+整个文件原始字节包含BOM/注释原样保留于Scene.sources；报告给出绝对路径、字节数和标明非密码学用途的FNV-1a64。批量验证记录另使用SHA256。
+单个输入文件最多64MiB；该限制不是几何精度或规划预算。
+
+三、支持的输入及姿态边界
+1. 原工程Input场景：startO/goalO、Aphi/Atheta/Btheta、envrange、epsilon、edgeL、ExpandLimit、Qtype及obstacle。
+   envrange精确转成[-r,r]^3平移域；角度以原始phi/theta/xi度数保存，不在模块2转换为四元数。
+2. obstacle为对象时直接读取；为名称时相对当前Input解析Environment/name.json。mesh与cuboid分别解析Model/name.off和Model/name.cube；也接受已带扩展名的引用。
+3. 独立Environment JSON读取几何，缺少规划参数时明确planning_input_complete=false，不制造默认起终点。
+4. 新版自包含JSON支持domain三组[min,max]、start/goal的t及q、epsilon、robot_leg、max_boxes、meshes的name/vertices/faces。
+   q按[w,x,y,z]精确保留，不归一化；零四元数拒绝。转换/归一化属于模块3。
+5. 独立OFF/CUBE只产生几何数据，不制造规划场景。扩展名大小写不敏感。
+6. --inspect-input FILE仅检查输入；可跟--epsilon DECIMAL及--max-boxes INTEGER。显式命令行覆盖文件对应参数；禁止重复覆盖选项。报告保留原文件参数和覆盖来源，并逐组件记录域及起终态的精确值来源。
+7. Qtype只是元数据，报告heuristic_implemented=false；heuristic在模块6确认前不选择、不运行。
+8. 旧Python TXT不是本模块承诺输入，当前明确只支持.json/.off/.cube；不调用旧Python转换器。
+
+四、网格与特征
+OFF接受空白、#注释、UTF8 BOM与三角面；不以扇形剖分猜测非三角面，遇到多边形报错。NOFF支持每顶点6分量（后三个法线分量只读取验证，不替代面方向）；对GuardFront/Back的NOFF标头但3分量顶点，按明确的旧格式兼容并给warning。
+顶点/面/索引解析设2000000资源界限；正索引范围必须在顶点数组内。尾随多余token拒绝。
+CUBE读取原点o、三基向量a/b/c，以o+i*a+j*b+k*c生成8点、12三角面；精确dot(a,cross(b,c))=0时报退化。不会把斜平行六面体替换为轴对齐包围盒。
+命名corner/edge/face保留独立点、边、三角面特征；命名引用必须存在，重复名称、精确零长边、零面积面拒绝。未来碰撞模块负责其谓词，不把独立点边静默丢弃。
+
+五、实际拓扑验证与朝向处理
+每面：检查索引、精确cross(v1-v0,v2-v0)非零、排序后三索引重复面拒绝。
+每边：以无向索引对建邻接，记录incident faces；多于两面是非流形边，拒绝；单面为边界边。
+每顶点：建立link邻接图；必须连通，度数要么全为2（环），要么恰有两个1、其余2（路径）。这能拒绝只在一个点相接的两个独立三角扇。
+面方向：沿共享边BFS传播翻转条件；矛盾时拒绝不可定向表面；使相邻面共享边方向相反。封闭分量对sum(dot(v0,cross(v1,v2)))做精确符号检查：零体积拒绝，负体积则翻转该分量。报告最终相对输入翻转面数。
+保存真实Mesh.edges（端点索引及邻接面）、vertex_faces和triangles，而不仅是计数；连通分量数、边界边、未使用顶点等同时报告。
+明确限制：未检查三角形之间的几何自相交，也未确定多个封闭分量的包含/空腔关系。self_intersections_checked始终false。拓扑通过不是可以直接执行实体内外判定的完整证明；模块5须在使用此类数据前明确语义和必要验证，不得擅自按并集填掉空腔。
+
+六、模块边界
+模块2不实现SO(3)映射、细分、近似footprint、碰撞检测、SSS或可视化。输入检查报告固定planner_available=false、collision_available=false。模块2输入报告是诊断格式，非声称可以直接重新导入的场景导出格式。

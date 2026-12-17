@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-27",
+  "ctest_passed": 54,
+  "ctest_total": 54,
+  "complete_suite_seconds": 27.07,
+  "original_short_cases": {
+    "TIME_BUDGET_EXHAUSTED": 26
+  },
+  "demo_cases": {
+    "PATH": 2
+  },
+  "E4r02_long": {
+    "status": "TIME_BUDGET_EXHAUSTED",
+    "max_seconds": 60,
+    "nodes": 4341
+  },
+  "details": "docs/模块6至8实现与验收.txt",
+  "launcher": "启动可视化.cmd"
+}
